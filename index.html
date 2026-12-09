@@ -489,8 +489,10 @@ $("#admForm").addEventListener("submit", e => {
   e.preventDefault();
   if (!CONFIG.registro){ $("#admErr").textContent = "Not connected to the sheet yet."; return; }
   $("#admGo").disabled = true; $("#admErr").textContent = "Checking…";
-  fetch(CONFIG.registro, { method:"POST", credentials:"omit", body: JSON.stringify({ action:"list", key: $("#admPass").value }) })
-    .then(r => r.json()).catch(() => null).then(d => {
+  const key = $("#admPass").value;
+  // la clave va por POST (oculta); si el script publicado aún no tiene doPost, se pide por GET
+  fetch(CONFIG.registro, { method:"POST", credentials:"omit", body: JSON.stringify({ action:"list", key }) })
+    .then(r => r.json()).catch(() => api({ action:"list", key })).then(d => {
     $("#admGo").disabled = false; $("#admPass").value = "";
     if (!d){ $("#admErr").textContent = "Couldn't reach the sheet."; return; }
     if (d.error){ $("#admErr").textContent = d.error === "bloqueado" ? "Too many tries. Wait 15 minutes." : d.error === "sin-clave" ? "No key set in the script yet." : "Wrong key."; return; }

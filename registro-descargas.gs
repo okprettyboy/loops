@@ -25,6 +25,20 @@ function doGet(e) {
   return responder(res, p.callback);
 }
 
+// el panel de la llave envía la clave por POST (no queda en el link ni en la consola)
+function doPost(e) {
+  let body = {};
+  try { body = JSON.parse((e && e.postData && e.postData.contents) || '{}'); } catch (err) {}
+  return responder(body.action === 'list' ? listar(body.key) : { error: 'accion' });
+}
+
+// ejecútala UNA vez desde el editor (▶ Ejecutar) para autorizar los permisos de la clave
+function autorizar() {
+  PropertiesService.getScriptProperties().getProperty('CLAVE');
+  CacheService.getScriptCache().get('fallos');
+  Logger.log(PropertiesService.getScriptProperties().getProperty('CLAVE') ? 'Listo: la clave está guardada.' : 'Falta crear la propiedad CLAVE.');
+}
+
 function hoja() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sh = ss.getSheetByName(HOJA);

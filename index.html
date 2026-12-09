@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -109,9 +109,9 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
 <body>
 
 <header class="top">
-  <input id="q" type="search" placeholder="Buscar loop, bpm o tono…" aria-label="Buscar">
-  <button class="ico" id="qBtn" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
-  <button class="ico" id="link" aria-label="Copiar enlace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button>
+  <input id="q" type="search" placeholder="Search loop, bpm or key…" aria-label="Search">
+  <button class="ico" id="qBtn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+  <button class="ico" id="link" aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button>
 </header>
 
 <main class="wrap">
@@ -127,25 +127,24 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
         <div class="meta" id="meta"></div>
       </div>
       <div class="ctl">
-        <button class="sh" id="shuf" aria-label="Aleatorio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
-        <button class="big" id="bigPlay" aria-label="Reproducir"></button>
+        <button class="sh" id="shuf" aria-label="Shuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
+        <button class="big" id="bigPlay" aria-label="Play"></button>
       </div>
     </div>
-    <div class="note" id="note">Toca un loop para escucharlo · toca ⋯ para descargar el WAV y cada MIDI por separado.</div>
     <div id="lists"></div>
   </section>
 </main>
 
 <div class="bar" id="bar">
   <div class="mini" id="mini"></div>
-  <div><div class="nm" id="nm">Elige un loop</div><div class="sub" id="sb"></div></div>
+  <div><div class="nm" id="nm">Pick a loop</div><div class="sub" id="sb"></div></div>
   <div class="seek"><div class="wave" id="wave"></div><span class="time" id="tm">0:00 / 0:00</span></div>
   <div class="btns">
-    <button id="prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 6v12L2 12zM21 6v12l-9-6z"/></svg></button>
-    <button id="play" aria-label="Reproducir"></button>
-    <button id="next" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 6v12l9-6zM3 6v12l9-6z"/></svg></button>
-    <button id="rep" class="hideS" aria-label="Repetir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></button>
-    <input id="vol" type="range" min="0" max="1" step="0.01" value="0.9" aria-label="Volumen">
+    <button id="prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 6v12L2 12zM21 6v12l-9-6z"/></svg></button>
+    <button id="play" aria-label="Play"></button>
+    <button id="next" aria-label="Next"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 6v12l9-6zM3 6v12l9-6z"/></svg></button>
+    <button id="rep" class="hideS" aria-label="Repeat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></button>
+    <input id="vol" type="range" min="0" max="1" step="0.01" value="0.9" aria-label="Volume">
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -165,20 +164,24 @@ const CONFIG = {
   artista: "ok pretty boy",
   portada: "",            // enlace de Drive de una imagen (opcional)
   tags: [
-    { nombre: "LEER: créditos y split", nota: "Si usas un loop: (prod. ok pretty boy) y 50/50 de publishing.", wav: "", preview: "" },
+    { nombre: "MUST CREDIT AND SPLIT", nota: "If you use a loop: credit (prod. ok pretty boy) and split publishing 50/50.", wav: "", preview: "" },
     { nombre: "ok pretty boy tag", nota: "", wav: "", preview: "" }
   ],
   loops: [
-    { nombre: "nebula", bpm: 140, tono: "C min", fecha: "2026-12-07", preview: "", wav: "",
-      midis: [ { nombre: "melodía", link: "" }, { nombre: "acordes", link: "" } ] },
-    { nombre: "glass halo", bpm: 128, tono: "A min", fecha: "2026-12-04", preview: "", wav: "",
-      midis: [ { nombre: "melodía", link: "" } ] },
-    { nombre: "cosmos drift", bpm: 96, tono: "Eb maj", fecha: "2026-12-01", preview: "", wav: "",
-      midis: [ { nombre: "pad", link: "" }, { nombre: "arp", link: "" } ] },
-    { nombre: "luv letters", bpm: 129, tono: "F min", fecha: "2026-11-29", preview: "", wav: "",
-      midis: [ { nombre: "melodía", link: "" } ] },
-    { nombre: "frozen city", bpm: 143, tono: "C# min", fecha: "2026-11-26", preview: "", wav: "",
-      midis: [ { nombre: "melodía", link: "" }, { nombre: "bajo", link: "" } ] }
+    { nombre: "okinawa", bpm: 126, tono: "B other dorian", fecha: "2026-12-09",
+      preview: "https://drive.google.com/file/d/1rit0xApWzerVopFcV0GUnG53N6-kvLcu/view?usp=drive_link",
+      wav: "https://drive.google.com/file/d/1BxzIMBMz5sIYODpZ__3kcDYkc2PlsDn8/view?usp=drive_link",
+      midis: [
+        { nombre: "koto", link: "https://drive.google.com/file/d/1o2ZRmPHgaILIkZv5xNRKVPPy8tRpXeHT/view?usp=drive_link" },
+        { nombre: "chords", link: "https://drive.google.com/file/d/1Hsa7yW2ASrLCuV4Ya_nrvwLtIaL6fAHU/view?usp=drive_link" }
+      ] },
+    { nombre: "clouds", bpm: 128, tono: "E other dorian", fecha: "2026-12-09",
+      preview: "https://drive.google.com/file/d/1RlqxoSo8drKL8pAoVS2-tFSaorvpyI9S/view?usp=drive_link",
+      wav: "https://drive.google.com/file/d/1wr5yChfDnZKYb7ATwM0M0JlyFIDL_I2F/view?usp=drive_link",
+      midis: [
+        { nombre: "chords", link: "https://drive.google.com/file/d/1nK6vPyfOoBZ7LP0H3NAx8jnddFe8nul0/view?usp=drive_link" },
+        { nombre: "flute", link: "https://drive.google.com/file/d/15mui1l6hNIq8004y3ew5Fr8TD99acQr8/view?usp=drive_link" }
+      ] }
   ]
 };
 /* ===================== fin de configuración ===================== */
@@ -203,7 +206,7 @@ const IC = {
 const pins = CONFIG.tags.map(t => ({...t, pin:true, midis:[]}));
 const loops = [...CONFIG.loops].sort((a,b) => (b.fecha||"").localeCompare(a.fecha||""));
 const all = [...pins, ...loops];
-const label = t => t.pin ? t.nombre : [t.nombre, t.bpm, t.tono && t.tono.toLowerCase()].filter(Boolean).join(" , ") + " . " + CONFIG.artista.split(" ").pop();
+const label = t => t.pin ? t.nombre : [t.nombre, t.bpm, t.tono && t.tono.toLowerCase()].filter(Boolean).join(" , ");
 
 let cur = -1, shuffle = false, repeat = false, openIdx = -1, query = "";
 const au = $("#au");
@@ -224,13 +227,13 @@ function rowHTML(t, i, n){
   const dl = [];
   if (t.wav) dl.push('<a class="wav" href="' + esc(dlUrl(t.wav)) + '" data-dl>' + IC.down + 'WAV</a>');
   (t.midis||[]).forEach(m => dl.push('<a href="' + esc(dlUrl(m.link)) + '" data-dl>' + IC.down + 'MIDI · ' + esc(m.nombre) + '</a>'));
-  if (!dl.length) dl.push('<span class="d">Aún no hay archivos enlazados para este loop.</span>');
+  if (!dl.length) dl.push('<span class="d">No files linked for this loop yet.</span>');
   if (t.nota) dl.unshift('<div class="d" style="flex-basis:100%">' + esc(t.nota) + '</div>');
   return '<li class="row' + (i===cur?' playing':'') + (i===openIdx?' open':'') + (au.paused?' paused':'') + '" data-i="' + i + '">' +
-    '<div class="line"><button class="n" data-play aria-label="Reproducir">' + (i===cur ? '<span class="eq"><i></i><i></i><i></i></span>' : n) + '</button>' +
+    '<div class="line"><button class="n" data-play aria-label="Play">' + (i===cur ? '<span class="eq"><i></i><i></i><i></i></span>' : n) + '</button>' +
     '<button data-play style="text-align:left;padding:0"><div class="t">' + esc(label(t)) + '</div>' +
-    '<div class="d">' + (t.pin ? '<span class="pin">FIJADO</span>' : '') + '<span>' + esc(fdate(t.fecha)) + '</span>' + ((t.midis||[]).length ? '<span>' + t.midis.length + ' MIDI</span>' : '') + '</div></button>' +
-    '<button class="more" data-more aria-label="Descargas">' + IC.dots + '</button></div>' +
+    '<div class="d">' + (t.pin ? '<span class="pin">PINNED</span>' : '') + '<span>' + esc(fdate(t.fecha)) + '</span>' + ((t.midis||[]).length ? '<span>' + t.midis.length + ' MIDI</span>' : '') + '</div></button>' +
+    '<button class="more" data-more aria-label="Downloads">' + IC.dots + '</button></div>' +
     '<div class="dl">' + dl.join("") + '</div></li>';
 }
 function render(){
@@ -239,9 +242,9 @@ function render(){
   let n = 0, html = "";
   const p = pins.map((t,i) => match(t) ? rowHTML(t, i, ++n) : "").join("");
   const l = loops.map((t,j) => match(t) ? rowHTML(t, pins.length + j, ++n) : "").join("");
-  if (p) html += '<div class="sec">Fijados</div><ul class="list">' + p + '</ul>';
+  if (p) html += '<div class="sec">Pinned</div><ul class="list">' + p + '</ul>';
   if (l) html += '<div class="sec">Loops</div><ul class="list">' + l + '</ul>';
-  $("#lists").innerHTML = html || '<div class="empty">Nada coincide con “' + esc(query) + '”.</div>';
+  $("#lists").innerHTML = html || '<div class="empty">Nothing matches “' + esc(query) + '”.</div>';
 }
 
 function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 2600); }
@@ -249,14 +252,14 @@ function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add
 function load(i){
   const t = all[i]; if (!t) return;
   const src = streamUrl(t);
-  if (!src){ toast("“" + t.nombre + "” todavía no tiene audio enlazado (demo)."); return; }
+  if (!src){ toast("“" + t.nombre + "” has no audio linked yet."); return; }
   cur = i; au.src = src;
   $("#nm").textContent = label(t); $("#sb").textContent = CONFIG.titulo;
-  au.play().catch(() => toast("No se pudo reproducir. Revisa que el archivo esté compartido."));
+  au.play().catch(() => toast("Couldn't play this file."));
   render();
 }
 function toggle(){
-  if (cur < 0){ const first = all.findIndex(t => streamUrl(t)); if (first < 0){ toast("Agrega enlaces de Drive en CONFIG para escuchar."); return; } load(first); return; }
+  if (cur < 0){ const first = all.findIndex(t => streamUrl(t)); if (first < 0){ toast("No loops with audio yet."); return; } load(first); return; }
   au.paused ? au.play() : au.pause();
 }
 function step(d){
@@ -279,13 +282,13 @@ $("#lists").addEventListener("click", e => {
   const i = +row.dataset.i;
   if (e.target.closest("[data-more]")){ openIdx = openIdx === i ? -1 : i; render(); return; }
   const a = e.target.closest("[data-dl]");
-  if (a){ if (!a.getAttribute("href")){ e.preventDefault(); toast("Este archivo aún no tiene enlace de Drive (demo)."); } else toast("Descargando…"); return; }
+  if (a){ if (!a.getAttribute("href")){ e.preventDefault(); toast("This file isn't available yet."); } else toast("Downloading…"); return; }
   if (e.target.closest("[data-play]")){ i === cur ? toggle() : load(i); }
 });
 $("#play").onclick = toggle; $("#bigPlay").onclick = toggle;
 $("#prev").onclick = () => au.currentTime > 3 ? (au.currentTime = 0) : step(-1);
 $("#next").onclick = () => step(1);
-$("#shuf").onclick = () => { shuffle = !shuffle; $("#shuf").classList.toggle("on", shuffle); toast(shuffle ? "Aleatorio activado" : "Aleatorio desactivado"); };
+$("#shuf").onclick = () => { shuffle = !shuffle; $("#shuf").classList.toggle("on", shuffle); toast(shuffle ? "Shuffle on" : "Shuffle off"); };
 $("#rep").onclick = () => { repeat = !repeat; $("#rep").classList.toggle("on", repeat); };
 $("#vol").oninput = e => au.volume = +e.target.value;
 au.volume = 0.9;
@@ -299,7 +302,7 @@ au.addEventListener("timeupdate", () => {
 });
 $("#qBtn").onclick = () => { const q = $("#q"); q.classList.toggle("on"); if (q.classList.contains("on")) q.focus(); };
 $("#q").oninput = e => { query = e.target.value; render(); };
-$("#link").onclick = () => navigator.clipboard?.writeText(location.href).then(() => toast("Enlace copiado"), () => toast(location.href));
+$("#link").onclick = () => navigator.clipboard?.writeText(location.href).then(() => toast("Link copied"), () => toast(location.href));
 document.addEventListener("keydown", e => { if (e.code === "Space" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)){ e.preventDefault(); toggle(); } });
 
 render(); sync();

@@ -320,10 +320,19 @@ const store = { get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(
 let user = store.get("opb_user");
 const mine = new Set(store.get("opb_mine") || []);
 const fmtN = n => n == null ? "—" : n >= 1000 ? (n/1000).toFixed(1).replace(/\.0$/,"") + "k" : String(n);
+/* la hoja se consulta con JSONP (<script>): fetch lo bloquea el navegador por CORS */
+let jsonpN = 0;
 function api(params){
   if (!CONFIG.registro) return Promise.resolve(null);
-  const u = CONFIG.registro + (CONFIG.registro.includes("?") ? "&" : "?") + new URLSearchParams(params);
-  return fetch(u).then(r => r.json()).then(d => { if (d && d.counts){ counts = d.counts; render(); } return d; }).catch(() => null);
+  return new Promise(res => {
+    const cb = "opbCb" + (++jsonpN) + "_" + Date.now(), sc = document.createElement("script");
+    const done = d => { clearTimeout(tm); delete window[cb]; sc.remove(); if (d && d.counts){ counts = d.counts; render(); } res(d || null); };
+    const tm = setTimeout(() => done(null), 8000);
+    window[cb] = done;
+    sc.onerror = () => done(null);
+    sc.src = CONFIG.registro + (CONFIG.registro.includes("?") ? "&" : "?") + new URLSearchParams({ ...params, callback: cb });
+    document.head.appendChild(sc);
+  });
 }
 
 function rowHTML(t, i, n){
@@ -412,8 +421,7 @@ let pending = null;
 function download(i, url, file){
   const t = all[i];
   // primero se guarda el registro en la hoja (máx. 3 s) y después empieza la descarga
-  const logUrl = CONFIG.registro ? CONFIG.registro + (CONFIG.registro.includes("?") ? "&" : "?") + new URLSearchParams({ action:"log", loop:t.nombre, file, name:user.name, email:user.email }) : "";
-  const saved = logUrl ? fetch(logUrl).then(r => r.json()).then(d => { if (d && d.counts){ counts = d.counts; render(); } }).catch(() => {}) : Promise.resolve();
+  const saved = api({ action:"log", loop:t.nombre, file, name:user.name, email:user.email });
   if (!mine.has(t.nombre)){ mine.add(t.nombre); store.set("opb_mine", [...mine]); counts[t.nombre] = (counts[t.nombre] || 0) + 1; render(); }
   toast("Downloading " + file + "…");
   Promise.race([saved, new Promise(r => setTimeout(r, 3000))]).then(() => { location.href = url; });

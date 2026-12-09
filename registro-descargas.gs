@@ -27,7 +27,14 @@ function doGet(e) {
     if (!vistos[clave]) { vistos[clave] = true; counts[loop] = (counts[loop] || 0) + 1; }
   });
 
-  return ContentService.createTextOutput(JSON.stringify({ counts: counts }))
+  const json = JSON.stringify({ counts: counts });
+  // la página pide los datos con ?callback=... (JSONP) para que el navegador no los bloquee
+  const cb = String(p.callback || '');
+  if (/^[A-Za-z_$][\w$]{0,40}$/.test(cb)) {
+    return ContentService.createTextOutput(cb + '(' + json + ');')
+      .setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  return ContentService.createTextOutput(json)
     .setMimeType(ContentService.MimeType.JSON);
 }
 

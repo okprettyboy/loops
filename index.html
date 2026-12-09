@@ -197,6 +197,12 @@ const CONFIG = {
     { nombre: "ok pretty boy tag", nota: "How to use: 1) Load the WAV. 2) Set Mode to Stretch. 3) Optional: trim it so only the \"ok\" plays.", wav: "https://drive.google.com/file/d/1Hi-iJTtIpnCOcUvPEvpj05YgM8t8qsVO/view?usp=drive_link", preview: "" }
   ],
   loops: [
+    { nombre: "mount fuji", bpm: 125, tono: "C# minor", fecha: "2026-12-09",
+      preview: "https://drive.google.com/file/d/1qM8rs7scEVo0KJwpIXTSYYmL7ko-EVXX/view?usp=drive_link",
+      wav: "https://drive.google.com/file/d/1-2HOBCH7pc0p-9Z_2Qou81D2T_MreCvu/view?usp=drive_link",
+      midis: [
+        { nombre: "", link: "https://drive.google.com/file/d/1PC6WlvS3hGdhAuRWE7-ttlNFtB4aG7SO/view?usp=drive_link" }
+      ] },
     { nombre: "okinawa", bpm: 126, tono: "B other dorian", fecha: "2026-12-09",
       preview: "https://drive.google.com/file/d/1rit0xApWzerVopFcV0GUnG53N6-kvLcu/view?usp=drive_link",
       wav: "https://drive.google.com/file/d/1BxzIMBMz5sIYODpZ__3kcDYkc2PlsDn8/view?usp=drive_link",
@@ -232,7 +238,8 @@ const IC = {
   down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>'
 };
 
-/* datos: tags fijados primero, luego loops (más nuevos arriba) */
+/* datos: tags fijados primero (sin número), luego loops numerados, más nuevos arriba.
+   Con la misma fecha, manda el orden de la lista: agrega los nuevos ARRIBA en CONFIG.loops */
 const pins = CONFIG.tags.map(t => ({...t, pin:true, midis:[]}));
 const loops = [...CONFIG.loops].sort((a,b) => (b.fecha||"").localeCompare(a.fecha||""));
 const all = [...pins, ...loops];
@@ -268,13 +275,13 @@ function api(params){
 function rowHTML(t, i, n){
   const dl = [];
   if (t.wav) dl.push('<a class="wav" href="' + esc(dlUrl(t.wav)) + '" data-dl data-f="WAV">' + IC.down + 'WAV</a>');
-  (t.midis||[]).forEach(m => dl.push('<a href="' + esc(dlUrl(m.link)) + '" data-dl data-f="MIDI ' + esc(m.nombre) + '">' + IC.down + 'MIDI · ' + esc(m.nombre) + '</a>'));
+  (t.midis||[]).forEach(m => dl.push('<a href="' + esc(dlUrl(m.link)) + '" data-dl data-f="' + esc(("MIDI " + (m.nombre||"")).trim()) + '">' + IC.down + 'MIDI' + (m.nombre ? ' · ' + esc(m.nombre) : '') + '</a>'));
   if (!dl.length && !t.nota) dl.push('<span class="d">No files yet.</span>');
   if (t.nota) dl.unshift('<div class="d" style="flex-basis:100%;font-size:14px">' + esc(t.nota) + '</div>');
   const c = CONFIG.registro ? fmtN(counts[t.nombre] || 0) : "—";
   return '<li class="row' + (i===cur?' playing':'') + (i===openIdx?' open':'') + (au.paused?' paused':'') + '" data-i="' + i + '">' +
     '<div class="line" data-row role="button" tabindex="0" aria-expanded="' + (i===openIdx) + '">' +
-      '<span class="n">' + (i===cur ? '<span class="eq"><i></i><i></i><i></i></span>' : n) + '</span>' +
+      '<span class="n">' + (i===cur ? '<span class="eq"><i></i><i></i><i></i></span>' : (t.pin ? '' : n)) + '</span>' +
       '<div><div class="t">' + esc(label(t)) + '</div>' + (t.pin ? '<div class="d"><span class="pin">PINNED</span></div>' : '') + '</div>' +
       '<span class="c hm">' + esc(fdate(t.fecha)) + '</span>' +
       '<span class="c hm">' + ((t.midis||[]).length ? t.midis.length + ' MIDI' : '') + '</span>' +
@@ -287,9 +294,9 @@ const colh = '<div class="colh"><span></span><span style="text-align:left">Loop<
 function render(){
   const q = query.trim().toLowerCase();
   const match = t => !q || label(t).toLowerCase().includes(q);
-  let n = 0, html = "";
-  const p = pins.map((t,i) => match(t) ? rowHTML(t, i, ++n) : "").join("");
-  const l = loops.map((t,j) => match(t) ? rowHTML(t, pins.length + j, ++n) : "").join("");
+  let html = "";
+  const p = pins.map((t,i) => match(t) ? rowHTML(t, i, 0) : "").join("");
+  const l = loops.map((t,j) => match(t) ? rowHTML(t, pins.length + j, j + 1) : "").join("");
   if (p) html += '<div class="sec">Pinned</div><ul class="list">' + p + '</ul>';
   if (l) html += colh + '<ul class="list">' + l + '</ul>';
   $("#lists").innerHTML = html || '<div class="empty">Nothing matches “' + esc(query) + '”.</div>';

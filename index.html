@@ -411,10 +411,11 @@ function sync(){
 let pending = null;
 function download(i, url, file){
   const t = all[i];
-  api({ action:"log", loop:t.nombre, file, name:user.name, email:user.email });
+  // keepalive: el registro llega a la hoja aunque la descarga cambie de página
+  if (CONFIG.registro) fetch(CONFIG.registro + (CONFIG.registro.includes("?") ? "&" : "?") + new URLSearchParams({ action:"log", loop:t.nombre, file, name:user.name, email:user.email }), { keepalive:true, mode:"no-cors" }).catch(() => {});
   if (!mine.has(t.nombre)){ mine.add(t.nombre); store.set("opb_mine", [...mine]); counts[t.nombre] = (counts[t.nombre] || 0) + 1; render(); }
   toast("Downloading " + file + "…");
-  location.href = url;
+  setTimeout(() => { location.href = url; }, 400);
 }
 function openModal(){ $("#modal").classList.add("on"); $("#fName").focus(); }
 function closeModal(){ $("#modal").classList.remove("on"); pending = null; }

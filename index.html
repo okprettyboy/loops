@@ -133,6 +133,20 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
 .box .acts button{height:44px;padding:0 18px;border-radius:12px;font-weight:600}
 .box .go{background:var(--acc);color:var(--accInk)}
 .box .no{background:var(--soft)}
+/* llave: panel privado de descargas */
+.adm{position:fixed;right:14px;bottom:14px;width:30px;height:30px;display:grid;place-items:center;border-radius:8px;color:var(--mute);opacity:.28;z-index:11}
+.adm:hover,.adm:focus-visible{opacity:.8}
+.adm svg{width:16px;height:16px}
+@media(max-width:900px){.adm{position:static;margin:8px 12px 0 auto}}
+@media(max-width:700px){body{padding-bottom:170px}}
+.box.wide{width:min(920px,100%);max-height:86vh;display:flex;flex-direction:column}
+.admHead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.admHead button{height:40px;padding:0 14px;border-radius:12px;background:var(--soft);font-weight:600}
+.admScroll{overflow:auto;border:1px solid var(--line);border-radius:12px}
+.admT{width:100%;border-collapse:collapse;font-size:14px}
+.admT th,.admT td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.admT th{position:sticky;top:0;background:var(--soft);font-size:12px;color:var(--mute)}
+.admErr{color:#d33;font-size:13px;min-height:18px;margin-top:8px}
 .toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:20;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -182,6 +196,23 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
     <button id="next" aria-label="Next"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 6v12l9-6zM3 6v12l9-6z"/></svg></button>
     <button id="rep" class="hideS" aria-label="Repeat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></button>
     <input id="vol" type="range" min="0" max="1" step="0.01" value="0.9" aria-label="Volume">
+  </div>
+</div>
+<button class="adm" id="adm" aria-label="Admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 9.2-9.2M17 6l3 3M15 8l2 2"/></svg></button>
+<div class="modal" id="admKey" role="dialog" aria-modal="true" aria-labelledby="aT">
+  <form class="box" id="admForm">
+    <h2 id="aT">Private</h2>
+    <label for="admPass">Key</label>
+    <input id="admPass" type="password" required autocomplete="current-password">
+    <div class="admErr" id="admErr"></div>
+    <div class="acts"><button type="button" class="no" id="admCancel">Cancel</button><button class="go" id="admGo">Open</button></div>
+  </form>
+</div>
+<div class="modal" id="admList" role="dialog" aria-modal="true" aria-labelledby="lT">
+  <div class="box wide">
+    <div class="admHead"><h2 id="lT">Downloads</h2><button type="button" id="admClose">Close</button></div>
+    <p id="admSum"></p>
+    <div class="admScroll"><table class="admT"><thead><tr><th>Date</th><th>Artist name</th><th>Email</th><th>Loop</th><th>File</th></tr></thead><tbody id="admRows"></tbody></table></div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -438,6 +469,30 @@ $("#form").addEventListener("submit", e => {
 });
 $("#fCancel").onclick = closeModal;
 $("#modal").addEventListener("click", e => { if (e.target.id === "modal") closeModal(); });
+
+/* llave: la clave la revisa el script de Google, nunca está en esta página */
+const admOpen = id => { $(id).classList.add("on"); };
+const admHide = id => { $(id).classList.remove("on"); };
+$("#adm").onclick = () => { $("#admErr").textContent = ""; $("#admPass").value = ""; admOpen("#admKey"); $("#admPass").focus(); };
+$("#admCancel").onclick = () => admHide("#admKey");
+$("#admClose").onclick = () => { admHide("#admList"); $("#admRows").innerHTML = ""; };
+["#admKey", "#admList"].forEach(id => $(id).addEventListener("click", e => { if (e.target === $(id)) { admHide(id); if (id === "#admList") $("#admRows").innerHTML = ""; } }));
+$("#admForm").addEventListener("submit", e => {
+  e.preventDefault();
+  if (!CONFIG.registro){ $("#admErr").textContent = "Not connected to the sheet yet."; return; }
+  $("#admGo").disabled = true; $("#admErr").textContent = "Checking…";
+  api({ action:"list", key: $("#admPass").value }).then(d => {
+    $("#admGo").disabled = false; $("#admPass").value = "";
+    if (!d){ $("#admErr").textContent = "Couldn't reach the sheet."; return; }
+    if (d.error){ $("#admErr").textContent = d.error === "bloqueado" ? "Too many tries. Wait 15 minutes." : d.error === "sin-clave" ? "No key set in the script yet." : "Wrong key."; return; }
+    const rows = d.rows || [];
+    const people = new Set(rows.map(r => String(r[2]).toLowerCase())).size;
+    $("#admSum").textContent = rows.length + " downloads · " + people + " people";
+    $("#admRows").innerHTML = rows.map(r => { const dt = new Date(r[0]); return "<tr><td>" + esc(isNaN(dt) ? r[0] : dt.toLocaleString()) + "</td><td>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td><td>" + esc(r[3]) + "</td><td>" + esc(r[4]) + "</td></tr>"; }).join("") || '<tr><td colspan="5">No downloads yet.</td></tr>';
+    admHide("#admKey"); admOpen("#admList");
+  });
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape"){ admHide("#admKey"); if ($("#admList").classList.contains("on")){ admHide("#admList"); $("#admRows").innerHTML = ""; } } });
 
 /* eventos */
 function rowClick(row){

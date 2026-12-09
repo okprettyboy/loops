@@ -351,19 +351,27 @@ const store = { get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(
 let user = store.get("opb_user");
 const mine = new Set(store.get("opb_mine") || []);
 const fmtN = n => n == null ? "—" : n >= 1000 ? (n/1000).toFixed(1).replace(/\.0$/,"") + "k" : String(n);
-/* la hoja se consulta con JSONP (<script>): fetch lo bloquea el navegador por CORS */
+/* la hoja se consulta sin enviar la sesión de Google del visitante (fetch sin cookies);
+   si el navegador lo bloquea, se intenta con JSONP (<script>) */
 let jsonpN = 0;
-function api(params){
-  if (!CONFIG.registro) return Promise.resolve(null);
+function apiUrl2(params){ return CONFIG.registro + (CONFIG.registro.includes("?") ? "&" : "?") + new URLSearchParams(params); }
+function jsonp(params){
   return new Promise(res => {
     const cb = "opbCb" + (++jsonpN) + "_" + Date.now(), sc = document.createElement("script");
-    const done = d => { clearTimeout(tm); delete window[cb]; sc.remove(); if (d && d.counts){ counts = d.counts; render(); } res(d || null); };
+    const done = d => { clearTimeout(tm); delete window[cb]; sc.remove(); res(d || null); };
     const tm = setTimeout(() => done(null), 8000);
     window[cb] = done;
     sc.onerror = () => done(null);
-    sc.src = CONFIG.registro + (CONFIG.registro.includes("?") ? "&" : "?") + new URLSearchParams({ ...params, callback: cb });
+    sc.src = apiUrl2({ ...params, callback: cb });
     document.head.appendChild(sc);
   });
+}
+function api(params){
+  if (!CONFIG.registro) return Promise.resolve(null);
+  return fetch(apiUrl2(params), { credentials: "omit", cache: "no-store" })
+    .then(r => r.json())
+    .catch(() => params.action === "log" ? null : jsonp(params))   // un log ya llegó aunque falle la lectura
+    .then(d => { if (d && d.counts){ counts = d.counts; render(); } return d || null; });
 }
 
 function rowHTML(t, i, n){

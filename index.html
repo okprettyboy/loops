@@ -19,8 +19,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* barra superior */
-.top{display:flex;justify-content:flex-end;gap:10px;padding:22px max(4vw,16px)}
-.ico{width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:22px max(4vw,16px);position:relative;z-index:15}
+.topR{display:flex;gap:10px;align-items:center}
+.ico{flex:none;width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center}
 .ico svg{width:20px;height:20px}
 #q{height:44px;border-radius:12px;border:0;background:var(--soft);padding:0 14px;font:16px Figtree,sans-serif;color:var(--ink);width:0;opacity:0;transition:.25s}
 #q.on{width:min(260px,50vw);opacity:1}
@@ -56,14 +57,15 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
 .sh{width:44px;height:44px;display:grid;place-items:center;color:var(--mute)}
 .sh.on{color:var(--ink)}
 /* Listen to me / Follow me */
-.soc{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
-.soc button{height:40px;padding:0 16px;border-radius:999px;background:var(--soft);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.socBox{position:relative}
+.soc{display:flex;gap:8px}
+.soc button{height:44px;white-space:nowrap;padding:0 16px;border-radius:999px;background:var(--soft);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px}
 .soc button svg{width:14px;height:14px;transition:transform .2s}
 .soc button[aria-expanded="true"]{background:var(--acc);color:var(--accInk)}
 .soc button[aria-expanded="true"] svg{transform:rotate(180deg)}
-.links{display:none;flex-direction:column;gap:8px;margin-top:10px}
+.links{display:none;flex-direction:column;gap:6px;position:absolute;left:0;top:calc(100% + 8px);width:min(280px,calc(100vw - 32px));padding:8px;border-radius:16px;background:var(--bg);border:1px solid var(--line);box-shadow:0 20px 50px -15px rgba(0,0,0,.35)}
 .links.on{display:flex}
-.links a{display:flex;justify-content:space-between;align-items:center;height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600}
+.links a{display:flex;justify-content:space-between;align-items:center;height:46px;padding:0 16px;border-radius:12px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600}
 .links a:hover{border-color:var(--ink)}
 .links a svg{width:16px;height:16px;color:var(--mute)}
 .note{margin:18px 0 6px;padding:12px 14px;border-radius:12px;background:var(--soft);color:var(--mute);font-size:14px}
@@ -116,6 +118,8 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
 .btns button:hover,.btns button.on{color:#fff;background:#26262b}
 .btns svg{width:20px;height:20px}
 #vol{width:80px;accent-color:#f2f2f4}
+@media(max-width:480px){.soc{gap:6px}.soc button{padding:0 11px;font-size:13px;gap:4px}.top{padding:16px 12px;gap:6px}.topR{gap:6px}}
+@media(max-width:380px){.soc button svg{display:none}.soc button{padding:0 10px}.ico{width:40px}#q.on{position:absolute;left:12px;right:112px;top:16px;width:auto;z-index:2}}
 @media(max-width:700px){.bar{grid-template-columns:44px minmax(0,1fr) auto;gap:10px}.seek{grid-column:1/-1;order:3}#vol,.hideS{display:none}}
 
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;z-index:30;padding:16px}
@@ -136,9 +140,15 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
 <body>
 
 <header class="top">
+  <div class="socBox">
+    <div class="soc" id="soc"></div>
+    <div class="links" id="socLinks"></div>
+  </div>
+  <div class="topR">
   <input id="q" type="search" placeholder="Search loop, bpm or key…" aria-label="Search">
   <button class="ico" id="qBtn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
   <button class="ico" id="link" aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button>
+  </div>
 </header>
 
 <main class="wrap">
@@ -158,8 +168,6 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
         <button class="big" id="bigPlay" aria-label="Play"></button>
       </div>
     </div>
-    <div class="soc" id="soc"></div>
-    <div class="links" id="socLinks"></div>
     <div id="lists"></div>
   </section>
 </main>
@@ -295,7 +303,9 @@ function renderSoc(){
   $("#socLinks").classList.toggle("on", !!r);
   $("#socLinks").innerHTML = r ? r.links.map(l => '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.nombre) + extArrow + '</a>').join("") : "";
 }
-$("#soc").onclick = e => { const b = e.target.closest("[data-s]"); if (!b) return; const i = +b.dataset.s; socOpen = socOpen === i ? -1 : i; renderSoc(); };
+$("#soc").onclick = e => { e.stopPropagation(); const b = e.target.closest("[data-s]"); if (!b) return; const i = +b.dataset.s; socOpen = socOpen === i ? -1 : i; renderSoc(); };
+document.addEventListener("click", e => { if (socOpen >= 0 && !e.target.closest(".socBox")){ socOpen = -1; renderSoc(); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && socOpen >= 0){ socOpen = -1; renderSoc(); } });
 renderSoc();
 $("#lbl").innerHTML = cover ? '<img alt="" src="' + esc(cover) + '">' : '';
 

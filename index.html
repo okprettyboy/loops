@@ -411,11 +411,12 @@ function sync(){
 let pending = null;
 function download(i, url, file){
   const t = all[i];
-  // keepalive: el registro llega a la hoja aunque la descarga cambie de página
-  if (CONFIG.registro) fetch(CONFIG.registro + (CONFIG.registro.includes("?") ? "&" : "?") + new URLSearchParams({ action:"log", loop:t.nombre, file, name:user.name, email:user.email }), { keepalive:true, mode:"no-cors" }).catch(() => {});
+  // primero se guarda el registro en la hoja (máx. 3 s) y después empieza la descarga
+  const logUrl = CONFIG.registro ? CONFIG.registro + (CONFIG.registro.includes("?") ? "&" : "?") + new URLSearchParams({ action:"log", loop:t.nombre, file, name:user.name, email:user.email }) : "";
+  const saved = logUrl ? fetch(logUrl).then(r => r.json()).then(d => { if (d && d.counts){ counts = d.counts; render(); } }).catch(() => {}) : Promise.resolve();
   if (!mine.has(t.nombre)){ mine.add(t.nombre); store.set("opb_mine", [...mine]); counts[t.nombre] = (counts[t.nombre] || 0) + 1; render(); }
   toast("Downloading " + file + "…");
-  setTimeout(() => { location.href = url; }, 400);
+  Promise.race([saved, new Promise(r => setTimeout(r, 3000))]).then(() => { location.href = url; });
 }
 function openModal(){ $("#modal").classList.add("on"); $("#fName").focus(); }
 function closeModal(){ $("#modal").classList.remove("on"); pending = null; }

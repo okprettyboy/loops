@@ -55,6 +55,17 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
 .big svg,.sh svg{width:22px;height:22px}
 .sh{width:44px;height:44px;display:grid;place-items:center;color:var(--mute)}
 .sh.on{color:var(--ink)}
+/* Listen to me / Follow me */
+.soc{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.soc button{height:40px;padding:0 16px;border-radius:999px;background:var(--soft);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.soc button svg{width:14px;height:14px;transition:transform .2s}
+.soc button[aria-expanded="true"]{background:var(--acc);color:var(--accInk)}
+.soc button[aria-expanded="true"] svg{transform:rotate(180deg)}
+.links{display:none;flex-direction:column;gap:8px;margin-top:10px}
+.links.on{display:flex}
+.links a{display:flex;justify-content:space-between;align-items:center;height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600}
+.links a:hover{border-color:var(--ink)}
+.links a svg{width:16px;height:16px;color:var(--mute)}
 .note{margin:18px 0 6px;padding:12px 14px;border-radius:12px;background:var(--soft);color:var(--mute);font-size:14px}
 
 /* lista */
@@ -147,6 +158,8 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
         <button class="big" id="bigPlay" aria-label="Play"></button>
       </div>
     </div>
+    <div class="soc" id="soc"></div>
+    <div class="links" id="socLinks"></div>
     <div id="lists"></div>
   </section>
 </main>
@@ -192,6 +205,23 @@ const CONFIG = {
   apiKey: "AIzaSyAM04OekSbwO1R4sxf5T95HFq8r1zPG5EA",             // clave de Google (para que suene el audio desde Drive)
   registro: "",           // URL del Apps Script (registro de descargas + contadores)
   portada: "",            // enlace de Drive de una imagen (opcional)
+  // botones bajo el título (reemplazan el linktree), en este orden
+  redes: [
+    { boton: "Listen to me", links: [
+      { nombre: "Spotify", url: "https://open.spotify.com/intl-es/artist/4bKY4ptwAPzU6BDTO0EPVt?si=W89gbiOMTCuGYkIyLaoeFA" },
+      { nombre: "Apple Music", url: "https://music.apple.com/us/artist/ok-pretty-boy/1566528216" },
+      { nombre: "YouTube Music", url: "https://music.youtube.com/channel/UCLidBM-3AK-IkLu2rQIgrKA" },
+      { nombre: "YouTube", url: "https://www.youtube.com/channel/UC80P6g8mn8vU8Xn2alH8_WQ" },
+      { nombre: "BeatStars", url: "https://www.beatstars.com/okprettyboy" },
+      { nombre: "YouTube 2", url: "https://www.youtube.com/@evil_ok" }
+    ] },
+    { boton: "Follow me", links: [
+      { nombre: "Instagram", url: "https://www.instagram.com/ok_pretty_boy" },
+      { nombre: "TikTok", url: "https://www.tiktok.com/@ok.pretty.boy" },
+      { nombre: "YouTube", url: "https://www.youtube.com/channel/UC80P6g8mn8vU8Xn2alH8_WQ" },
+      { nombre: "YouTube 2", url: "https://www.youtube.com/@evil_ok" }
+    ] }
+  ],
   tags: [
     { nombre: "MUST CREDIT AND SPLIT", nota: "If you use a loop: credit (prod. ok pretty boy) and split 50/50.", wav: "", preview: "" },
     { nombre: "ok pretty boy tag", nota: "How to use: 1) Load the WAV. 2) Set Mode to Stretch. 3) Optional: trim it so only the \"ok\" plays.", wav: "https://drive.google.com/file/d/1Hi-iJTtIpnCOcUvPEvpj05YgM8t8qsVO/view?usp=drive_link", preview: "" }
@@ -253,6 +283,20 @@ $("#title").textContent = CONFIG.titulo;
 document.title = CONFIG.titulo;
 $("#meta").textContent = CONFIG.artista + " · " + loops.length + " loops";
 const cover = imgUrl(CONFIG.portada);
+
+/* Listen to me / Follow me: un botón abre su lista, solo una abierta a la vez */
+const redes = CONFIG.redes || [];
+let socOpen = -1;
+const socArrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>';
+const extArrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+function renderSoc(){
+  $("#soc").innerHTML = redes.map((r,i) => '<button type="button" data-s="' + i + '" aria-expanded="' + (i===socOpen) + '" aria-controls="socLinks">' + esc(r.boton) + socArrow + '</button>').join("");
+  const r = redes[socOpen];
+  $("#socLinks").classList.toggle("on", !!r);
+  $("#socLinks").innerHTML = r ? r.links.map(l => '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.nombre) + extArrow + '</a>').join("") : "";
+}
+$("#soc").onclick = e => { const b = e.target.closest("[data-s]"); if (!b) return; const i = +b.dataset.s; socOpen = socOpen === i ? -1 : i; renderSoc(); };
+renderSoc();
 $("#lbl").innerHTML = cover ? '<img alt="" src="' + esc(cover) + '">' : '';
 
 /* forma de onda decorativa (Drive no permite leer el audio para dibujarla real) */

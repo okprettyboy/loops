@@ -110,9 +110,10 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
 .nm{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sub{font-size:12px;color:#9a9aa3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .seek{display:flex;align-items:center;gap:10px}
-.wave{flex:1;height:34px;display:flex;align-items:center;gap:2px;cursor:pointer;position:relative}
-.wave i{flex:1;background:#55555c;border-radius:2px}
-.wave i.p{background:#f2f2f4}
+.wave{flex:1;width:100%;height:34px;display:block;cursor:pointer}
+/* botón para elegir el tipo de visual: Waveform / Osciloscopio / Espectrograma */
+.vmode{flex:none;height:26px;padding:0 9px;border-radius:8px;background:#26262b;color:#c9c9d0;font:700 10px/26px ui-monospace,monospace;letter-spacing:.06em}
+.vmode:hover{color:#fff}
 .time{font-size:12px;color:#c9c9d0;font-variant-numeric:tabular-nums;white-space:nowrap}
 .btns{display:flex;gap:2px}
 .btns button{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;color:#c9c9d0}
@@ -206,7 +207,7 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
 <div class="bar" id="bar">
   <div class="mini" id="mini"></div>
   <div><div class="nm" id="nm">Pick a loop</div><div class="sub" id="sb"></div></div>
-  <div class="seek"><div class="wave" id="wave"></div><span class="time" id="tm">0:00 / 0:00</span></div>
+  <div class="seek"><button class="vmode" id="vmode" aria-label="Change visual" title="Waveform / Oscilloscope / Spectrogram">WAVE</button><canvas class="wave" id="wave" aria-label="Seek"></canvas><span class="time" id="tm">0:00 / 0:00</span></div>
   <div class="btns">
     <button id="prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 6v12L2 12zM21 6v12l-9-6z"/></svg></button>
     <button id="play" aria-label="Play"></button>
@@ -254,6 +255,7 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
 </div>
 <audio id="au" preload="none"></audio>
 
+<script src="waveform.js"></script>
 <script>
 {
 /* =========================================================
@@ -365,31 +367,55 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && socOpen >=
 renderSoc();
 $("#lbl").innerHTML = cover ? '<img alt="" src="' + esc(cover) + '">' : '';
 
-/* forma de onda decorativa (Drive no permite leer el audio para dibujarla real) */
-const NB = 64;
-$("#wave").innerHTML = Array.from({length:NB}, (_, i) => '<i style="height:' + (25 + Math.abs(Math.sin(i*1.7)*45 + Math.sin(i*.37)*30)) + '%"></i>').join("");
-const bars = [...document.querySelectorAll("#wave i")];
-const fakeH = bars.map(b => b.style.height);
+/* visuales con WaveKit (waveform.js): Waveform, Osciloscopio y Espectrograma.
+   El audio ya descargado se decodifica UNA vez por loop y se dibuja siguiendo au.currentTime. */
+const VMODES = [
+  { id:"overview",    label:"WAVE", name:"Waveform",     opts:{ waveStyle:"bars", barWidth:2.5, glow:0, alpha:1 } },
+  { id:"osc",         label:"OSC",  name:"Oscilloscope", opts:{ oscStyle:"line", lineWidth:1.5, glow:0.6, alpha:1, oscMs:40 } },
+  { id:"spectrogram", label:"SPEC", name:"Spectrogram",  opts:{ sgMap:"mono", span:4, dir:"right", glow:0, alpha:1, bands:64 } }
+];
+const lsGet = k => { try { return localStorage.getItem(k); } catch(e){ return null; } };
+let vIdx = Math.max(0, VMODES.findIndex(m => m.id === lsGet("opb_vmode")));
+const vis = window.WaveKit ? WaveKit.createVisualizer($("#wave"), null, { color:"#f2f2f4", ...VMODES[vIdx].opts, mode:VMODES[vIdx].id }) : null;
+function setVMode(i){
+  vIdx = (i + VMODES.length) % VMODES.length; const m = VMODES[vIdx];
+  if (vis) vis.set({ ...DEF_OPTS, ...m.opts, mode:m.id });
+  $("#vmode").textContent = m.label; try { localStorage.setItem("opb_vmode", m.id); } catch(e){}
+}
+const DEF_OPTS = window.WaveKit ? { ...WaveKit.DEFAULTS, color:"#f2f2f4" } : {};
+setVMode(vIdx);
+$("#vmode").onclick = () => { setVMode(vIdx + 1); toast(VMODES[vIdx].name); };
 
-/* forma de onda REAL: se decodifica el audio ya descargado y se toma el pico de cada barra
-   (misma idea que analyze() de WaveKit, resumida a NB barras) */
-const peakCache = new Map();
+const anCache = new Map();
 function decodeAudio(ab){
   const C = window.OfflineAudioContext || window.webkitOfflineAudioContext;
   const ctx = new C(1, 1, 44100);
   return new Promise((res, rej) => { const p = ctx.decodeAudioData(ab, res, rej); if (p && p.then) p.then(res, rej); });
 }
-function peaksFor(src, blob){
-  if (!peakCache.has(src)) peakCache.set(src, blob.arrayBuffer().then(decodeAudio).then(buf => {
-    const L = buf.getChannelData(0), R = buf.numberOfChannels > 1 ? buf.getChannelData(1) : L, n = L.length, per = Math.max(1, Math.floor(n / NB));
-    const stride = Math.max(1, Math.floor(per / 2000)), pk = new Array(NB).fill(0);
-    for (let k = 0; k < NB; k++){ let m = 0; for (let i = k*per, e = Math.min(n, i+per); i < e; i += stride){ const v = Math.abs(L[i] + R[i]) * 0.5; if (v > m) m = v; } pk[k] = m; }
-    const top = Math.max(...pk) || 1;
-    return pk.map(v => v / top);
-  }).catch(() => null));
-  return peakCache.get(src);
+function analysisFor(src, blob){
+  if (!anCache.has(src)) anCache.set(src, blob.arrayBuffer().then(decodeAudio).then(buf => WaveKit.analyze(buf)).catch(() => null));
+  return anCache.get(src);
 }
-function setWave(pk){ bars.forEach((b, i) => b.style.height = pk ? (12 + pk[i] * 88) + "%" : fakeH[i]); }
+let hasAn = false;
+function setAnalysis(an){ hasAn = !!an; if (vis) vis.setAnalysis(an); }
+
+/* reloj suave: currentTime se actualiza a saltos, así que entre saltos se calcula con el tiempo real */
+let ctBase = 0, ctAt = 0, lastFrame = performance.now();
+function nowTime(){
+  const ct = au.currentTime || 0;
+  if (ct !== ctBase || au.paused){ ctBase = ct; ctAt = performance.now(); return ct; }
+  return ct + (performance.now() - ctAt) / 1000 * (au.playbackRate || 1);
+}
+function frame(ts){
+  const dt = Math.min(0.1, (ts - lastFrame) / 1000); lastFrame = ts;
+  if (vis){
+    if (hasAn && !au.src.startsWith("data:")) vis.draw(nowTime(), dt);
+    else { const c = $("#wave"), x = c.getContext("2d"), r = c.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+      c.width = Math.max(2, r.width * d); c.height = Math.max(2, r.height * d); x.fillStyle = "#55555c"; x.fillRect(0, c.height / 2 - d / 2, c.width, d); }
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
 
 /* pitch / velocidad estilo vinilo: ±5 semitonos cambian tono y velocidad juntos */
 let semis = 0;
@@ -504,12 +530,12 @@ function load(i){
   au.src = SILENT; au.play().catch(() => {});
   $("#nm").textContent = label(t) + " · loading…";
   render();
-  setWave(null);
+  setAnalysis(null);
   getAudio(src).then(({url, blob}) => {
     if (seq !== loadSeq) return;
     $("#nm").textContent = label(t);
     au.src = url; applyPitch();
-    peaksFor(src, blob).then(pk => { if (seq === loadSeq) setWave(pk); });
+    if (vis) analysisFor(src, blob).then(an => { if (seq === loadSeq) setAnalysis(an); });
     au.play().catch(() => toast("Tap play again."));
     render();
   }).catch(() => { if (seq === loadSeq){ $("#nm").textContent = label(t); toast("Couldn't play this file."); } });
@@ -614,8 +640,6 @@ au.addEventListener("play", sync); au.addEventListener("pause", sync);
 au.addEventListener("ended", () => au.src.startsWith("data:") ? null : repeat ? (au.currentTime = 0, au.play()) : step(1));
 au.addEventListener("timeupdate", () => {
   $("#tm").textContent = fmt(au.currentTime) + " / " + fmt(au.duration);
-  const k = au.duration ? au.currentTime / au.duration * NB : 0;
-  bars.forEach((b, j) => b.classList.toggle("p", j < k));
 });
 $("#qBtn").onclick = () => { const q = $("#q"); q.classList.toggle("on"); if (q.classList.contains("on")) q.focus(); };
 $("#q").oninput = e => { query = e.target.value; render(); };

@@ -13,6 +13,7 @@
 /* Página de loops: disco completo girando + lista + descargas sueltas (WAV y MIDI) desde Google Drive */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e10);--ink:light-dark(#111114,#f2f2f4);--mute:light-dark(#7a7a82,#8d8d96);--soft:light-dark(#f1f1f3,#1b1b1f);--line:light-dark(#e7e7ea,#26262b);--acc:light-dark(#111114,#f2f2f4);--accInk:light-dark(#fff,#111)}
 *{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:120px}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:8px}
@@ -118,6 +119,22 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
 .btns button:hover,.btns button.on{color:#fff;background:#26262b}
 .btns svg{width:20px;height:20px}
 #vol{width:80px;accent-color:#f2f2f4}
+/* pitch "OK": clic abre el control, doble clic vuelve a 0 */
+.pitW{position:relative}
+.btns button.pit{width:auto;min-width:44px;padding:0 8px;font:700 13px Figtree,sans-serif;letter-spacing:.02em;gap:4px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.btns button.pit.mod{color:#fff;background:#26262b}
+.pit b{font-weight:600;font-variant-numeric:tabular-nums}
+.pitPop{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%);background:#1d1d21;border:1px solid #2c2c32;border-radius:16px;padding:12px 14px;display:none;flex-direction:column;align-items:center;gap:10px;width:230px;box-shadow:0 14px 40px -10px rgba(0,0,0,.6);z-index:12}
+.pitPop.on{display:flex}
+.pitVal{background:#f2f2f4;color:#111;border-radius:10px;padding:3px 12px;font:600 13px ui-monospace,monospace}
+.pitRow{display:flex;align-items:center;gap:8px;width:100%}
+.pitRow button{width:30px!important;height:30px!important;border-radius:8px;background:#26262b;color:#fff!important;font:700 16px Figtree,sans-serif}
+.pitRow input{flex:1;accent-color:#f2f2f4}
+.pitHint{font-size:11px;color:#8d8d96}
+@media(max-width:700px){.pitW{position:static}.pitPop{bottom:calc(100% + 10px)}}
+@media(max-width:400px){.btns .hideS{display:none}.btns button{width:36px}.btns button.pit{min-width:40px;padding:0 6px}}
+.pitHint .tch{display:none}
+@media(hover:none){.pitHint .ms{display:none}.pitHint .tch{display:inline}}
 @media(max-width:480px){.soc{gap:6px}.soc button{padding:0 11px;font-size:13px;gap:4px}.top{padding:16px 12px;gap:6px}.topR{gap:6px}}
 @media(max-width:380px){.soc button svg{display:none}.soc button{padding:0 10px}.ico{width:40px}#q.on{position:absolute;left:12px;right:112px;top:16px;width:auto;z-index:2}}
 @media(max-width:700px){.bar{grid-template-columns:44px minmax(0,1fr) auto;gap:10px}.seek{grid-column:1/-1;order:3}#vol,.hideS{display:none}}
@@ -194,6 +211,14 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
     <button id="prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 6v12L2 12zM21 6v12l-9-6z"/></svg></button>
     <button id="play" aria-label="Play"></button>
     <button id="next" aria-label="Next"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 6v12l9-6zM3 6v12l9-6z"/></svg></button>
+    <div class="pitW">
+      <button id="pit" class="pit" aria-label="Pitch and speed. Double click to reset" title="Pitch / speed · double click = 0">OK<b id="pitN"></b></button>
+      <div class="pitPop" id="pitPop" role="dialog" aria-label="Pitch and speed">
+        <span class="pitVal" id="pitVal">0 st</span>
+        <div class="pitRow"><button type="button" id="pitDn" aria-label="Down one semitone">−</button><input id="pitR" type="range" min="-5" max="5" step="1" value="0" aria-label="Semitones"><button type="button" id="pitUp" aria-label="Up one semitone">+</button></div>
+        <span class="pitHint"><span class="ms">Double click</span><span class="tch">Double tap</span> OK to reset</span>
+      </div>
+    </div>
     <button id="rep" class="hideS" aria-label="Repeat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></button>
     <input id="vol" type="range" min="0" max="1" step="0.01" value="0.9" aria-label="Volume">
   </div>
@@ -344,6 +369,56 @@ $("#lbl").innerHTML = cover ? '<img alt="" src="' + esc(cover) + '">' : '';
 const NB = 64;
 $("#wave").innerHTML = Array.from({length:NB}, (_, i) => '<i style="height:' + (25 + Math.abs(Math.sin(i*1.7)*45 + Math.sin(i*.37)*30)) + '%"></i>').join("");
 const bars = [...document.querySelectorAll("#wave i")];
+const fakeH = bars.map(b => b.style.height);
+
+/* forma de onda REAL: se decodifica el audio ya descargado y se toma el pico de cada barra
+   (misma idea que analyze() de WaveKit, resumida a NB barras) */
+const peakCache = new Map();
+function decodeAudio(ab){
+  const C = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  const ctx = new C(1, 1, 44100);
+  return new Promise((res, rej) => { const p = ctx.decodeAudioData(ab, res, rej); if (p && p.then) p.then(res, rej); });
+}
+function peaksFor(src, blob){
+  if (!peakCache.has(src)) peakCache.set(src, blob.arrayBuffer().then(decodeAudio).then(buf => {
+    const L = buf.getChannelData(0), R = buf.numberOfChannels > 1 ? buf.getChannelData(1) : L, n = L.length, per = Math.max(1, Math.floor(n / NB));
+    const stride = Math.max(1, Math.floor(per / 2000)), pk = new Array(NB).fill(0);
+    for (let k = 0; k < NB; k++){ let m = 0; for (let i = k*per, e = Math.min(n, i+per); i < e; i += stride){ const v = Math.abs(L[i] + R[i]) * 0.5; if (v > m) m = v; } pk[k] = m; }
+    const top = Math.max(...pk) || 1;
+    return pk.map(v => v / top);
+  }).catch(() => null));
+  return peakCache.get(src);
+}
+function setWave(pk){ bars.forEach((b, i) => b.style.height = pk ? (12 + pk[i] * 88) + "%" : fakeH[i]); }
+
+/* pitch / velocidad estilo vinilo: ±5 semitonos cambian tono y velocidad juntos */
+let semis = 0;
+function applyPitch(){
+  const r = Math.pow(2, semis / 12);
+  au.preservesPitch = false; au.mozPreservesPitch = false; au.webkitPreservesPitch = false;
+  au.defaultPlaybackRate = r; au.playbackRate = r;
+  const txt = (semis > 0 ? "+" : semis < 0 ? "−" : "") + Math.abs(semis);
+  $("#pitN").textContent = semis ? " " + txt : "";
+  $("#pit").classList.toggle("mod", semis !== 0);
+  $("#pitVal").textContent = txt + " st";
+  $("#pitR").value = semis;
+}
+function setPitch(v){ semis = Math.max(-5, Math.min(5, Math.round(v))); applyPitch(); }
+let pitLast = 0, pitTimer = 0;
+$("#pit").addEventListener("click", e => {
+  e.stopPropagation();
+  const now = Date.now();
+  if (now - pitLast < 400){ clearTimeout(pitTimer); pitLast = 0; setPitch(0); $("#pitPop").classList.remove("on"); toast("Pitch reset"); return; }   // doble clic / doble toque
+  pitLast = now;
+  pitTimer = setTimeout(() => $("#pitPop").classList.toggle("on"), 260);
+});
+$("#pitPop").addEventListener("click", e => e.stopPropagation());
+$("#pitR").oninput = e => setPitch(+e.target.value);
+$("#pitDn").onclick = () => setPitch(semis - 1);
+$("#pitUp").onclick = () => setPitch(semis + 1);
+document.addEventListener("click", () => $("#pitPop").classList.remove("on"));
+au.addEventListener("loadedmetadata", applyPitch);
+au.addEventListener("play", applyPitch);
 
 /* contadores de descargas y datos del visitante (se pide una sola vez) */
 let counts = {};
@@ -415,7 +490,7 @@ let loadSeq = 0;
 function getAudio(src){
   if (!blobs.has(src)) blobs.set(src, fetch(src, {referrerPolicy: "no-referrer-when-downgrade"})
     .then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
-    .then(b => URL.createObjectURL(b))
+    .then(b => ({ url: URL.createObjectURL(b), blob: b }))
     .catch(e => { blobs.delete(src); throw e; }));
   return blobs.get(src);
 }
@@ -429,10 +504,12 @@ function load(i){
   au.src = SILENT; au.play().catch(() => {});
   $("#nm").textContent = label(t) + " · loading…";
   render();
-  getAudio(src).then(url => {
+  setWave(null);
+  getAudio(src).then(({url, blob}) => {
     if (seq !== loadSeq) return;
     $("#nm").textContent = label(t);
-    au.src = url;
+    au.src = url; applyPitch();
+    peaksFor(src, blob).then(pk => { if (seq === loadSeq) setWave(pk); });
     au.play().catch(() => toast("Tap play again."));
     render();
   }).catch(() => { if (seq === loadSeq){ $("#nm").textContent = label(t); toast("Couldn't play this file."); } });

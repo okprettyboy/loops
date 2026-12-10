@@ -102,28 +102,55 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
 .empty{color:var(--mute);padding:30px 6px}
 @media(max-width:520px){.dl{padding-left:10px}}
 
-/* reproductor inferior */
-.bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(800px,calc(100% - 20px));background:#151517;color:#f2f2f4;border-radius:22px;padding:10px 14px;display:grid;grid-template-columns:44px minmax(0,170px) minmax(0,1fr) auto;gap:12px;align-items:center;box-shadow:0 14px 40px -10px rgba(0,0,0,.5);z-index:10}
-.mini{width:44px;height:44px;border-radius:50%;background:repeating-radial-gradient(circle,#2a2a2e 0 2px,#1a1a1d 3px);position:relative;animation:spin 3.2s linear infinite;animation-play-state:paused}
+/* reproductor inferior: disco · controles · WAVE/LINE/SPEC · nombre + onda · OK · repetir · volumen */
+.bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(800px,calc(100% - 20px));background:#151517;color:#f2f2f4;border-radius:22px;padding:10px 14px;display:grid;
+ grid-template-columns:44px minmax(0,1fr) auto auto;grid-template-areas:"disc info ctrls ok" "vm wave wave rep";column-gap:10px;row-gap:8px;align-items:center;box-shadow:0 14px 40px -10px rgba(0,0,0,.5);z-index:10}
+.mini{grid-area:disc}.ctrls{grid-area:ctrls}.vmode{grid-area:vm}.info{grid-area:info}.wave{grid-area:wave}.pitW{grid-area:ok}.rep{grid-area:rep}.volW{grid-area:vol;display:none}
+@media(min-width:701px){
+ .bar{width:min(980px,calc(100% - 24px));grid-template-columns:52px auto auto minmax(0,1fr) auto auto auto;grid-template-areas:"disc ctrls vm info ok rep vol" "disc ctrls vm wave ok rep vol";row-gap:2px;column-gap:14px;padding:12px 18px}
+ .volW{display:flex}
+ .info{align-self:end}.wave{align-self:start}
+}
+@media(min-width:901px){.bar{width:calc(min(1340px,100%) - 2*max(3vw,16px));bottom:18px;padding:14px 22px;border-radius:24px}body{padding-bottom:140px}}
+/* vinilo de colores (toca el disco para cambiarlo); gira mientras suena */
+.mini{--v:#3a8fb7;--lb:#121214;width:100%;aspect-ratio:1;border-radius:50%;position:relative;padding:0;cursor:pointer;
+ background:radial-gradient(circle,transparent 0 30%,rgba(0,0,0,.22) 30.5%,transparent 32.5%),repeating-radial-gradient(circle,rgba(0,0,0,.13) 0 .6px,transparent .6px 2.4px),var(--v);
+ box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.28),0 4px 12px -4px rgba(0,0,0,.6);animation:spin 3.2s linear infinite;animation-play-state:paused}
+.mini::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 25deg,transparent 0 9%,rgba(255,255,255,.38) 14%,transparent 21% 54%,rgba(255,255,255,.22) 61%,transparent 69%)}
+.mini i{position:absolute;inset:31%;border-radius:50%;background:radial-gradient(circle at 50% 50%,#f2f2f4 0 12%,transparent 13%),conic-gradient(from 0deg,rgba(255,255,255,.18) 0 8%,transparent 8% 100%),var(--lb)}
 .mini.on{animation-play-state:running}
-.mini::after{content:"";position:absolute;inset:34%;border-radius:50%;background:#dfe4f2}
-.nm{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sub{font-size:12px;color:#9a9aa3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.seek{display:flex;align-items:center;gap:10px}
-.wave{flex:1;width:100%;height:34px;display:block;cursor:pointer}
-/* botón para elegir el tipo de visual: Waveform / Osciloscopio / Espectrograma */
-.vmode{flex:none;height:26px;padding:0 9px;border-radius:8px;background:#26262b;color:#c9c9d0;font:700 10px/26px ui-monospace,monospace;letter-spacing:.06em}
+.ctrls{display:flex;gap:2px;align-items:center}
+.bb{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;color:#c9c9d0;position:relative}
+.bb:hover,.bb.on{color:#fff;background:#26262b}
+.bb svg{width:20px;height:20px}
+.bb.pl{width:46px;height:46px;border-radius:50%;background:#f2f2f4;color:#111}
+.bb.pl:hover{background:#fff;color:#000}
+.bb.pl svg{width:20px;height:20px}
+.info{display:flex;align-items:baseline;gap:8px;min-width:0}
+.nm{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.sub{font-size:12px;color:#9a9aa3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+.time{font-size:12px;color:#c9c9d0;font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:auto;flex:none}
+.wave{width:100%;height:36px;display:block;cursor:pointer}
+@media(min-width:901px){.wave{height:40px}}
+/* botón para elegir el visual: WAVE / LINE / SPEC */
+.vmode{flex:none;height:28px;padding:0 9px;border-radius:8px;background:#26262b;color:#c9c9d0;font:700 10px/28px ui-monospace,monospace;letter-spacing:.06em}
 .vmode:hover{color:#fff}
-.time{font-size:12px;color:#c9c9d0;font-variant-numeric:tabular-nums;white-space:nowrap}
-.btns{display:flex;gap:2px}
-.btns button{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;color:#c9c9d0}
-.btns button:hover,.btns button.on{color:#fff;background:#26262b}
-.btns svg{width:20px;height:20px}
-#vol{width:80px;accent-color:#f2f2f4}
+/* repetir este loop: muestra un 1 cuando está activo */
+.rep .one{position:absolute;right:5px;top:5px;min-width:13px;height:13px;border-radius:7px;background:#f2f2f4;color:#111;font:800 9px/13px Figtree,sans-serif;text-align:center;display:none}
+.rep.on .one{display:block}
+/* volumen con cohete */
+.volW{align-items:center}
+#vol{-webkit-appearance:none;appearance:none;width:104px;height:24px;background:transparent;cursor:pointer;--p:90%}
+#vol:focus-visible{outline:2px solid #f2f2f4;outline-offset:2px}
+#vol::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,#d9d9de var(--p),#3a3a40 var(--p))}
+#vol::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:36px;height:20px;margin-top:-8.5px;border:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 20'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.5' stop-color='%23f3f3f5'/%3E%3Cstop offset='1' stop-color='%23b4b4bc'/%3E%3C/linearGradient%3E%3ClinearGradient id='f' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23dcdce1'/%3E%3Cstop offset='1' stop-color='%238f8f98'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M7 7 L2 1.5 Q1.2 1 1.6 2 L4 7Z' fill='url(%23f)'/%3E%3Cpath d='M7 13 L2 18.5 Q1.2 19 1.6 18 L4 13Z' fill='url(%23f)'/%3E%3Cpath d='M4 10 L1.5 8.4 L1.5 11.6Z' fill='%23a3a3ab'/%3E%3Cpath d='M4 6.6 H23 C29 6.6 33 8.6 35 10 C33 11.4 29 13.4 23 13.4 H4 C3.3 11.4 3.3 8.6 4 6.6Z' fill='url(%23b)' stroke='%239c9ca5' stroke-width='.5'/%3E%3Crect x='9' y='6.7' width='1.3' height='6.6' fill='%23cfcfd5'/%3E%3Ccircle cx='21' cy='10' r='2.1' fill='%23c4c8d0' stroke='%238f8f98' stroke-width='.5'/%3E%3Ccircle cx='20.4' cy='9.4' r='.6' fill='%23fff'/%3E%3Cpath d='M27.5 7.3 Q31 8.4 35 10' stroke='%23c9c9cf' stroke-width='.5' fill='none'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+#vol::-moz-range-track{height:3px;border-radius:2px;background:#3a3a40}
+#vol::-moz-range-progress{height:3px;border-radius:2px;background:#d9d9de}
+#vol::-moz-range-thumb{width:36px;height:20px;border:0;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 20'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.5' stop-color='%23f3f3f5'/%3E%3Cstop offset='1' stop-color='%23b4b4bc'/%3E%3C/linearGradient%3E%3ClinearGradient id='f' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23dcdce1'/%3E%3Cstop offset='1' stop-color='%238f8f98'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M7 7 L2 1.5 Q1.2 1 1.6 2 L4 7Z' fill='url(%23f)'/%3E%3Cpath d='M7 13 L2 18.5 Q1.2 19 1.6 18 L4 13Z' fill='url(%23f)'/%3E%3Cpath d='M4 10 L1.5 8.4 L1.5 11.6Z' fill='%23a3a3ab'/%3E%3Cpath d='M4 6.6 H23 C29 6.6 33 8.6 35 10 C33 11.4 29 13.4 23 13.4 H4 C3.3 11.4 3.3 8.6 4 6.6Z' fill='url(%23b)' stroke='%239c9ca5' stroke-width='.5'/%3E%3Crect x='9' y='6.7' width='1.3' height='6.6' fill='%23cfcfd5'/%3E%3Ccircle cx='21' cy='10' r='2.1' fill='%23c4c8d0' stroke='%238f8f98' stroke-width='.5'/%3E%3Ccircle cx='20.4' cy='9.4' r='.6' fill='%23fff'/%3E%3Cpath d='M27.5 7.3 Q31 8.4 35 10' stroke='%23c9c9cf' stroke-width='.5' fill='none'/%3E%3C/svg%3E") center/contain no-repeat}
 /* pitch "OK": clic abre el control, doble clic vuelve a 0 */
 .pitW{position:relative}
-.btns button.pit{width:auto;min-width:44px;padding:0 8px;font:700 13px Figtree,sans-serif;letter-spacing:.02em;gap:4px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.btns button.pit.mod{color:#fff;background:#26262b}
+.pit{height:40px;border-radius:10px;color:#c9c9d0;width:auto;min-width:44px;padding:0 8px;font:700 13px Figtree,sans-serif;letter-spacing:.02em;gap:4px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.pit:hover,.pit.mod{color:#fff;background:#26262b}
 .pit b{font-weight:600;font-variant-numeric:tabular-nums}
 .pitPop{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%);background:#1d1d21;border:1px solid #2c2c32;border-radius:16px;padding:12px 14px;display:none;flex-direction:column;align-items:center;gap:10px;width:230px;box-shadow:0 14px 40px -10px rgba(0,0,0,.6);z-index:12}
 .pitPop.on{display:flex}
@@ -133,12 +160,12 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
 .pitRow input{flex:1;accent-color:#f2f2f4}
 .pitHint{font-size:11px;color:#8d8d96}
 @media(max-width:700px){.pitW{position:static}.pitPop{bottom:calc(100% + 10px)}}
-@media(max-width:400px){.btns .hideS{display:none}.btns button{width:36px}.btns button.pit{min-width:40px;padding:0 6px}}
+@media(max-width:400px){.bb{width:34px}.bb.pl{width:40px;height:40px}.pit{min-width:38px;padding:0 5px!important}.bar{column-gap:8px;padding:10px 12px}}
 .pitHint .tch{display:none}
 @media(hover:none){.pitHint .ms{display:none}.pitHint .tch{display:inline}}
 @media(max-width:480px){.soc{gap:6px}.soc button{padding:0 11px;font-size:13px;gap:4px}.top{padding:16px 12px;gap:6px}.topR{gap:6px}}
 @media(max-width:380px){.soc button svg{display:none}.soc button{padding:0 10px}.ico{width:40px}#q.on{position:absolute;left:12px;right:112px;top:16px;width:auto;z-index:2}}
-@media(max-width:700px){.bar{grid-template-columns:44px minmax(0,1fr) auto;gap:10px}.seek{grid-column:1/-1;order:3}#vol,.hideS{display:none}}
+@media(max-width:700px){.info{flex-direction:column;align-items:stretch;gap:0}.info .time{margin-left:0;font-size:11px}.sub{display:none}}
 
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;z-index:30;padding:16px}
 .modal.on{display:grid}
@@ -205,24 +232,25 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
 </main>
 
 <div class="bar" id="bar">
-  <div class="mini" id="mini"></div>
-  <div><div class="nm" id="nm">Pick a loop</div><div class="sub" id="sb"></div></div>
-  <div class="seek"><button class="vmode" id="vmode" aria-label="Change visual" title="Waveform / Oscilloscope / Spectrogram">WAVE</button><canvas class="wave" id="wave" aria-label="Seek"></canvas><span class="time" id="tm">0:00 / 0:00</span></div>
-  <div class="btns">
-    <button id="prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 6v12L2 12zM21 6v12l-9-6z"/></svg></button>
-    <button id="play" aria-label="Play"></button>
-    <button id="next" aria-label="Next"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 6v12l9-6zM3 6v12l9-6z"/></svg></button>
-    <div class="pitW">
-      <button id="pit" class="pit" aria-label="Pitch and speed. Double click to reset" title="Pitch / speed · double click = 0">OK<b id="pitN"></b></button>
-      <div class="pitPop" id="pitPop" role="dialog" aria-label="Pitch and speed">
-        <span class="pitVal" id="pitVal">0 st</span>
-        <div class="pitRow"><button type="button" id="pitDn" aria-label="Down one semitone">−</button><input id="pitR" type="range" min="-5" max="5" step="1" value="0" aria-label="Semitones"><button type="button" id="pitUp" aria-label="Up one semitone">+</button></div>
-        <span class="pitHint"><span class="ms">Double click</span><span class="tch">Double tap</span> OK to reset</span>
-      </div>
-    </div>
-    <button id="rep" class="hideS" aria-label="Repeat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></button>
-    <input id="vol" type="range" min="0" max="1" step="0.01" value="0.9" aria-label="Volume">
+  <button class="mini" id="mini" aria-label="Change vinyl color" title="Change vinyl color"><i></i></button>
+  <div class="ctrls">
+    <button class="bb" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 6v12L2 12zM21 6v12l-9-6z"/></svg></button>
+    <button class="bb pl" id="play" aria-label="Play"></button>
+    <button class="bb" id="next" aria-label="Next"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 6v12l9-6zM3 6v12l9-6z"/></svg></button>
   </div>
+  <button class="vmode" id="vmode" aria-label="Change visual" title="Waveform / Line / Spectrogram">WAVE</button>
+  <div class="info"><span class="nm" id="nm">Pick a loop</span><span class="sub" id="sb"></span><span class="time" id="tm">0:00 / 0:00</span></div>
+  <canvas class="wave" id="wave" aria-label="Seek"></canvas>
+  <div class="pitW">
+    <button id="pit" class="pit" aria-label="Pitch and speed. Double click to reset" title="Pitch / speed · double click = 0">OK<b id="pitN"></b></button>
+    <div class="pitPop" id="pitPop" role="dialog" aria-label="Pitch and speed">
+      <span class="pitVal" id="pitVal">0 st</span>
+      <div class="pitRow"><button type="button" id="pitDn" aria-label="Down one semitone">−</button><input id="pitR" type="range" min="-5" max="5" step="1" value="0" aria-label="Semitones"><button type="button" id="pitUp" aria-label="Up one semitone">+</button></div>
+      <span class="pitHint"><span class="ms">Double click</span><span class="tch">Double tap</span> OK to reset</span>
+    </div>
+  </div>
+  <button class="bb rep" id="rep" aria-label="Repeat this loop" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg><span class="one">1</span></button>
+  <div class="volW"><input id="vol" type="range" min="0" max="1" step="0.01" value="0.9" aria-label="Volume"></div>
 </div>
 <button class="adm" id="adm" aria-label="Admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 9.2-9.2M17 6l3 3M15 8l2 2"/></svg></button>
 <div class="modal" id="admKey" role="dialog" aria-modal="true" aria-labelledby="aT">
@@ -253,7 +281,6 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
     <div class="acts"><button type="button" class="no" id="fCancel">Cancel</button><button class="go">Download</button></div>
   </form>
 </div>
-<audio id="au" preload="none"></audio>
 
 <script src="waveform.js"></script>
 <script>
@@ -271,6 +298,7 @@ const CONFIG = {
   apiKey: "AIzaSyAM04OekSbwO1R4sxf5T95HFq8r1zPG5EA",             // clave de Google (para que suene el audio desde Drive)
   registro: "https://script.google.com/macros/s/AKfycbzC3Mc3QLvdCwULz1cnM4IFXf9CbRsA9qjAVz2QnCM515jJYcpy26O__HwCsw9Xn3Q1/exec",           // URL del Apps Script (registro de descargas + contadores)
   portada: "",            // enlace de Drive de una imagen (opcional)
+  vinilo: "Blue",         // color inicial del disco pequeño: Blue, Yellow, Red, Black, White, Purple, Green, Pink
   // botones bajo el título (reemplazan el linktree), en este orden
   redes: [
     { boton: "Listen to me", links: [
@@ -342,7 +370,46 @@ const all = [...pins, ...loops];
 const label = t => t.pin ? t.nombre : [t.nombre, t.bpm, t.tono && t.tono.toLowerCase()].filter(Boolean).join(" , ");
 
 let cur = -1, shuffle = false, repeat = false, openIdx = -1, query = "";
-const au = $("#au");
+/* Motor de audio (Web Audio): reproduce el audio ya decodificado. Así el pitch cambia sin cortes
+   (playbackRate de un AudioBufferSourceNode) y el mismo audio sirve para dibujar la onda.
+   "au" imita lo que la página usaba del <audio>: paused, currentTime, duration, play(), pause(), volume, eventos. */
+const au = (() => {
+  const AC = window.AudioContext || window.webkitAudioContext, ev = document.createElement("span");
+  let ctx = null, gain = null, buf = null, node = null, playing = false, pos = 0, t0 = 0, rate = 1, vol = 0.9, tick = 0;
+  const fire = n => ev.dispatchEvent(new Event(n));
+  const now = () => !buf ? 0 : playing ? Math.min(buf.duration, pos + (ctx.currentTime - t0) * rate) : pos;
+  function start(){
+    const n = ctx.createBufferSource(); n.buffer = buf; n.playbackRate.value = rate; n.connect(gain);
+    n.onended = () => { if (node !== n) return; node = null; playing = false; pos = buf.duration; clearInterval(tick); fire("pause"); fire("ended"); };
+    n.start(0, Math.min(pos, Math.max(0, buf.duration - 0.001))); node = n; t0 = ctx.currentTime; playing = true;
+    clearInterval(tick); tick = setInterval(() => fire("timeupdate"), 250);
+  }
+  function stop(){ if (node){ const n = node; node = null; n.onended = null; try { n.stop(); } catch(e){} n.disconnect(); } playing = false; clearInterval(tick); }
+  return {
+    /* se llama dentro del toque del usuario: crea o despierta el audio (necesario en iPhone) */
+    unlock(){
+      if (!ctx){ ctx = new AC(); gain = ctx.createGain(); gain.gain.value = vol; gain.connect(ctx.destination);
+        try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch(e){} }   // iPhone: suena aunque esté en silencio
+      if (ctx.state !== "running") ctx.resume();
+      return ctx;
+    },
+    decode(ab){ const c = this.unlock(); return new Promise((res, rej) => { const p = c.decodeAudioData(ab, res, rej); if (p && p.then) p.then(res, rej); }); },
+    load(b){ stop(); buf = b; pos = 0; fire("timeupdate"); },
+    clear(){ const was = playing; stop(); buf = null; pos = 0; if (was) fire("pause"); fire("timeupdate"); },
+    play(){ if (buf && !playing){ this.unlock(); if (pos >= buf.duration - 0.01) pos = 0; start(); fire("play"); } return Promise.resolve(); },
+    pause(){ if (playing){ pos = now(); stop(); fire("pause"); } },
+    get paused(){ return !playing; },
+    get loaded(){ return !!buf; },
+    get duration(){ return buf ? buf.duration : NaN; },
+    get currentTime(){ return now(); },
+    set currentTime(v){ if (!buf) return; const was = playing; stop(); pos = Math.max(0, Math.min(buf.duration, v)); if (was) start(); fire("timeupdate"); },
+    get playbackRate(){ return rate; },
+    set playbackRate(r){ if (r === rate) return; if (playing){ pos = now(); t0 = ctx.currentTime; node.playbackRate.setValueAtTime(r, ctx.currentTime); } rate = r; },
+    get volume(){ return vol; },
+    set volume(v){ vol = v; if (gain) gain.gain.setTargetAtTime(v, ctx.currentTime, 0.015); },
+    addEventListener: (n, f) => ev.addEventListener(n, f)
+  };
+})();
 
 /* cabecera y disco */
 $("#title").textContent = CONFIG.titulo;
@@ -370,46 +437,39 @@ $("#lbl").innerHTML = cover ? '<img alt="" src="' + esc(cover) + '">' : '';
 /* visuales con WaveKit (waveform.js): Waveform, Osciloscopio y Espectrograma.
    El audio ya descargado se decodifica UNA vez por loop y se dibuja siguiendo au.currentTime. */
 const VMODES = [
-  { id:"overview",    label:"WAVE", name:"Waveform",     opts:{ waveStyle:"bars", barWidth:2.5, glow:0, alpha:1 } },
-  { id:"osc",         label:"OSC",  name:"Oscilloscope", opts:{ oscStyle:"line", lineWidth:1.5, glow:0.6, alpha:1, oscMs:40 } },
-  { id:"spectrogram", label:"SPEC", name:"Spectrogram",  opts:{ sgMap:"mono", span:4, dir:"right", glow:0, alpha:1, bands:64 } }
+  // WAVE: barras con más sensibilidad (curva) para que se noten los cambios de volumen
+  { id:"overview",   label:"WAVE", name:"Waveform",    opts:{ waveStyle:"bars", barWidth:2.5, metric:"peak", curve:1.6, dimAlpha:0.32, glow:0, alpha:1 } },
+  // LINE: onda continua rellena (como en un DAW), en lugar del osciloscopio
+  { id:"overview",   label:"LINE", name:"Line",        opts:{ waveStyle:"fill", metric:"peak", curve:1.4, dimAlpha:0.32, glow:0, alpha:1 } },
+  // SPEC: espectrograma de todo el loop, se va pintando de blanco
+  { id:"sgOverview", label:"SPEC", name:"Spectrogram", opts:{ sgMap:"mono", bands:64, dimAlpha:0.35, glow:0, alpha:1, sgContrast:0.8 } }
 ];
 const lsGet = k => { try { return localStorage.getItem(k); } catch(e){ return null; } };
-let vIdx = Math.max(0, VMODES.findIndex(m => m.id === lsGet("opb_vmode")));
+let vIdx = Math.max(0, VMODES.findIndex(m => m.label === lsGet("opb_vmode")));
 const vis = window.WaveKit ? WaveKit.createVisualizer($("#wave"), null, { color:"#f2f2f4", ...VMODES[vIdx].opts, mode:VMODES[vIdx].id }) : null;
 function setVMode(i){
   vIdx = (i + VMODES.length) % VMODES.length; const m = VMODES[vIdx];
   if (vis) vis.set({ ...DEF_OPTS, ...m.opts, mode:m.id });
-  $("#vmode").textContent = m.label; try { localStorage.setItem("opb_vmode", m.id); } catch(e){}
+  $("#vmode").textContent = m.label; try { localStorage.setItem("opb_vmode", m.label); } catch(e){}
 }
 const DEF_OPTS = window.WaveKit ? { ...WaveKit.DEFAULTS, color:"#f2f2f4" } : {};
 setVMode(vIdx);
 $("#vmode").onclick = () => { setVMode(vIdx + 1); toast(VMODES[vIdx].name); };
 
 const anCache = new Map();
-function decodeAudio(ab){
-  const C = window.OfflineAudioContext || window.webkitOfflineAudioContext;
-  const ctx = new C(1, 1, 44100);
-  return new Promise((res, rej) => { const p = ctx.decodeAudioData(ab, res, rej); if (p && p.then) p.then(res, rej); });
-}
-function analysisFor(src, blob){
-  if (!anCache.has(src)) anCache.set(src, blob.arrayBuffer().then(decodeAudio).then(buf => WaveKit.analyze(buf)).catch(() => null));
+function analysisFor(src, buf){
+  if (!anCache.has(src)) anCache.set(src, new Promise(r => setTimeout(r, 30)).then(() => WaveKit.analyze(buf)).catch(() => null));
   return anCache.get(src);
 }
 let hasAn = false;
 function setAnalysis(an){ hasAn = !!an; if (vis) vis.setAnalysis(an); }
 
-/* reloj suave: currentTime se actualiza a saltos, así que entre saltos se calcula con el tiempo real */
-let ctBase = 0, ctAt = 0, lastFrame = performance.now();
-function nowTime(){
-  const ct = au.currentTime || 0;
-  if (ct !== ctBase || au.paused){ ctBase = ct; ctAt = performance.now(); return ct; }
-  return ct + (performance.now() - ctAt) / 1000 * (au.playbackRate || 1);
-}
+function nowTime(){ return au.currentTime; }
+let lastFrame = performance.now();
 function frame(ts){
   const dt = Math.min(0.1, (ts - lastFrame) / 1000); lastFrame = ts;
   if (vis){
-    if (hasAn && !au.src.startsWith("data:")) vis.draw(nowTime(), dt);
+    if (hasAn && au.loaded) vis.draw(nowTime(), dt);
     else { const c = $("#wave"), x = c.getContext("2d"), r = c.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
       c.width = Math.max(2, r.width * d); c.height = Math.max(2, r.height * d); x.fillStyle = "#55555c"; x.fillRect(0, c.height / 2 - d / 2, c.width, d); }
   }
@@ -421,8 +481,7 @@ requestAnimationFrame(frame);
 let semis = 0;
 function applyPitch(){
   const r = Math.pow(2, semis / 12);
-  au.preservesPitch = false; au.mozPreservesPitch = false; au.webkitPreservesPitch = false;
-  au.defaultPlaybackRate = r; au.playbackRate = r;
+  au.playbackRate = r;   // Web Audio: cambia sin cortar el sonido
   const txt = (semis > 0 ? "+" : semis < 0 ? "−" : "") + Math.abs(semis);
   $("#pitN").textContent = semis ? " " + txt : "";
   $("#pit").classList.toggle("mod", semis !== 0);
@@ -443,8 +502,8 @@ $("#pitR").oninput = e => setPitch(+e.target.value);
 $("#pitDn").onclick = () => setPitch(semis - 1);
 $("#pitUp").onclick = () => setPitch(semis + 1);
 document.addEventListener("click", () => $("#pitPop").classList.remove("on"));
-au.addEventListener("loadedmetadata", applyPitch);
-au.addEventListener("play", applyPitch);
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("#pitPop").classList.remove("on"); });
+
 
 /* contadores de descargas y datos del visitante (se pide una sola vez) */
 let counts = {};
@@ -507,10 +566,8 @@ function render(){
 
 function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 2600); }
 
-/* En el celular el reproductor del sistema pide el audio sin enviar la dirección de la página,
-   y la clave de Google lo bloquea. Por eso la página descarga el audio (fetch sí la envía)
-   y lo reproduce desde memoria. El sonido mudo "desbloquea" el audio dentro del toque (iPhone). */
-const SILENT = "data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
+/* El audio se descarga con fetch (envía la dirección de la página, que la clave de Google exige)
+   y se decodifica para reproducirlo con Web Audio. */
 const blobs = new Map();
 let loadSeq = 0;
 function getAudio(src){
@@ -520,32 +577,37 @@ function getAudio(src){
     .catch(e => { blobs.delete(src); throw e; }));
   return blobs.get(src);
 }
+/* audio decodificado: se guardan los últimos 4 para no gastar memoria */
+const decoded = new Map();
+function decodedFor(src, blob){
+  if (!decoded.has(src)){ decoded.set(src, blob.arrayBuffer().then(ab => au.decode(ab)).catch(e => { decoded.delete(src); throw e; }));
+    if (decoded.size > 4){ const k = decoded.keys().next().value; decoded.delete(k); anCache.delete(k); } }
+  return decoded.get(src);
+}
 function load(i){
   const t = all[i]; if (!t) return;
   const src = streamUrl(t);
   if (!src) return;
   const seq = ++loadSeq;
   cur = i;
-  $("#nm").textContent = label(t); $("#sb").textContent = CONFIG.artista;
-  au.src = SILENT; au.play().catch(() => {});
-  $("#nm").textContent = label(t) + " · loading…";
+  au.unlock();            // dentro del toque: despierta el audio (iPhone)
+  au.clear(); setAnalysis(null);
+  $("#nm").textContent = label(t) + " · loading…"; $("#sb").textContent = CONFIG.artista;
   render();
-  setAnalysis(null);
-  getAudio(src).then(({url, blob}) => {
+  getAudio(src).then(({blob}) => decodedFor(src, blob)).then(buf => {
     if (seq !== loadSeq) return;
     $("#nm").textContent = label(t);
-    au.src = url; applyPitch();
-    if (vis) analysisFor(src, blob).then(an => { if (seq === loadSeq) setAnalysis(an); });
-    au.play().catch(() => toast("Tap play again."));
+    au.load(buf); applyPitch(); au.play();
+    if (vis) analysisFor(src, buf).then(an => { if (seq === loadSeq) setAnalysis(an); });
     render();
   }).catch(() => { if (seq === loadSeq){ $("#nm").textContent = label(t); toast("Couldn't play this file."); } });
 }
 function toggle(){
-  if (cur < 0){ const first = all.findIndex(t => streamUrl(t)); if (first >= 0) load(first); return; }
+  if (cur < 0){ let first = all.findIndex(t => !t.pin && streamUrl(t)); if (first < 0) first = all.findIndex(t => streamUrl(t)); if (first >= 0) load(first); return; }   // empieza por el primer loop
   au.paused ? au.play() : au.pause();
 }
 function step(d){
-  const playable = all.map((t,i) => streamUrl(t) ? i : -1).filter(i => i >= 0);
+  const playable = all.map((t,i) => !t.pin && streamUrl(t) ? i : -1).filter(i => i >= 0);   // solo loops, el tag no entra
   if (!playable.length) return;
   if (shuffle){ load(playable[Math.floor(Math.random()*playable.length)]); return; }
   const k = playable.indexOf(cur);
@@ -632,12 +694,28 @@ $("#play").onclick = toggle; $("#bigPlay").onclick = toggle;
 $("#prev").onclick = () => au.currentTime > 3 ? (au.currentTime = 0) : step(-1);
 $("#next").onclick = () => step(1);
 $("#shuf").onclick = () => { shuffle = !shuffle; $("#shuf").classList.toggle("on", shuffle); toast(shuffle ? "Shuffle on" : "Shuffle off"); };
-$("#rep").onclick = () => { repeat = !repeat; $("#rep").classList.toggle("on", repeat); };
-$("#vol").oninput = e => au.volume = +e.target.value;
+$("#rep").onclick = () => { repeat = !repeat; $("#rep").classList.toggle("on", repeat); $("#rep").setAttribute("aria-pressed", repeat); toast(repeat ? "Repeating this loop" : "Repeat off"); };
+$("#vol").oninput = e => { au.volume = +e.target.value; e.target.style.setProperty("--p", (+e.target.value * 100) + "%"); };
+
+/* vinilo de colores: toca el disco pequeño para cambiarlo (se recuerda) */
+const VINYLS = [
+  { n:"Blue",   v:"#3a8fb7", lb:"#121214" },
+  { n:"Yellow", v:"#f2b134", lb:"#2f5fd0" },
+  { n:"Red",    v:"#d8323c", lb:"#121214" },
+  { n:"Black",  v:"#1b1b1e", lb:"#dfe4f2" },
+  { n:"White",  v:"#e8e8ec", lb:"#121214" },
+  { n:"Purple", v:"#7b4fd6", lb:"#f2f2f4" },
+  { n:"Green",  v:"#2fae6b", lb:"#121214" },
+  { n:"Pink",   v:"#f08fb8", lb:"#121214" }
+];
+let vin = Math.max(0, VINYLS.findIndex(x => x.n === (lsGet("opb_vinyl") || CONFIG.vinilo)));
+function paintVinyl(){ const x = VINYLS[vin], m = $("#mini"); m.style.setProperty("--v", x.v); m.style.setProperty("--lb", x.lb); m.title = "Vinyl: " + x.n + " (tap to change)"; }
+$("#mini").onclick = () => { vin = (vin + 1) % VINYLS.length; paintVinyl(); try { localStorage.setItem("opb_vinyl", VINYLS[vin].n); } catch(e){} toast(VINYLS[vin].n + " vinyl"); };
+paintVinyl();
 au.volume = 0.9;
 $("#wave").onclick = e => { const r = e.currentTarget.getBoundingClientRect(); if (au.duration) au.currentTime = (e.clientX - r.left) / r.width * au.duration; };
 au.addEventListener("play", sync); au.addEventListener("pause", sync);
-au.addEventListener("ended", () => au.src.startsWith("data:") ? null : repeat ? (au.currentTime = 0, au.play()) : step(1));
+au.addEventListener("ended", () => repeat ? (au.currentTime = 0, au.play()) : (all[cur] && all[cur].pin ? null : step(1)));
 au.addEventListener("timeupdate", () => {
   $("#tm").textContent = fmt(au.currentTime) + " / " + fmt(au.duration);
 });

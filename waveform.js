@@ -1,6 +1,6 @@
 /* WaveKit — waveforms (versión para okprettyboy loops).
    Extraído de Estela MIDI. Aquí solo va la parte que DIBUJA: análisis + visualizador
-   (overview, wave, osc, spectrum, spectrogram). El reproductor con semitonos y Tempo
+   (overview, wave, osc, spectrum, spectrogram, sgOverview). El reproductor con semitonos y Tempo
    del WaveKit original no se usan en esta página.
    Uso: <script src="waveform.js"></script> → window.WaveKit
 */
@@ -76,7 +76,9 @@ const DEFAULTS={
   oscMs:55, oscStyle:'line', oscChan:'mono', oscSmooth:0, oscTrail:0, trigger:true,
   range:'full', scale:'log', gainDb:0,
   specBars:48, specStyle:'bars', specFall:0.85,
-  sgMap:'fire', sgContrast:1, bands:96
+  sgMap:'fire', sgContrast:1, bands:96,
+  curve:1,                    // overview: >1 exagera las diferencias de volumen (onda menos pareja)
+  dimAlpha:0.4                // overview y sgOverview: brillo de lo que aún no suena
 };
 function rrPath(c,x,y,w,h,r){ c.beginPath(); if(c.roundRect&&r>0) c.roundRect(x,y,Math.max(0,w),Math.max(0,h),Math.max(0,Math.min(r,w/2,h/2))); else c.rect(x,y,w,h); }
 
@@ -145,11 +147,14 @@ function createVisualizer(canvas,analysis,opts){
 
   function drawOverview(t){
     const bx=box(), cols=colsFor(bx), cw=bx.bw/cols, colDur=an.dur/cols;
-    const key=cols+':'+o.metric+':'+an.len;
-    if(key!==ovKey){ ovKey=key; ovCols=[]; const lp=o.loop; o.loop=false; for(let c=0;c<cols;c++) ovCols.push(waveStats(c*colDur,(c+1)*colDur)); o.loop=lp; }
+    const key=cols+':'+o.metric+':'+an.len+':'+o.curve;
+    if(key!==ovKey){ ovKey=key; ovCols=[]; const lp=o.loop; o.loop=false; for(let c=0;c<cols;c++) ovCols.push(waveStats(c*colDur,(c+1)*colDur)); o.loop=lp;
+      if(o.curve!==1){   // sensibilidad: normaliza al pico y aplica la curva
+        let m=1e-6; for(const q of ovCols) m=Math.max(m,Math.abs(q[0]),Math.abs(q[1]));
+        const full=0.95/an.gain; ovCols=ovCols.map(([mn,mx])=>[-Math.pow(Math.abs(mn)/m,o.curve)*full,Math.pow(Math.abs(mx)/m,o.curve)*full]); } }
     const ph=o.loop?mod(t,an.dur):clamp(t,0,an.dur), cur=ph/an.dur*cols, A=[], Bp=[];
     for(let c=0;c<cols;c++){ const q=[bx.x0+c*cw,bx.x0+(c+1)*cw,ovCols[c][0],ovCols[c][1]]; (c<cur?A:Bp).push(q); }
-    lx.clearRect(0,0,W,H); renderGroups([{dim:1,c:A},{dim:0.4,c:Bp}],bx);
+    lx.clearRect(0,0,W,H); renderGroups([{dim:1,c:A},{dim:o.dimAlpha,c:Bp}],bx);
     lx.fillStyle=o.color; lx.fillRect(bx.x0+cur*cw-DPR,bx.y0,2*DPR,bx.bh);
     layerOut(lay);
   }
@@ -272,13 +277,32 @@ function createVisualizer(canvas,analysis,opts){
     vx.restore();
   }
 
+  /* --- sgOverview: espectrograma de TODO el loop; lo que ya sonó se ve brillante, lo que falta tenue --- */
+  let sgoKey='', sgoCv=null;
+  function drawSgOverview(t){
+    const bx=box(), {x0,y0,bw,bh}=bx, pr=sgParams(), cols=Math.max(16,Math.min(1600,Math.floor(bw/(2*DPR))));
+    const key=cols+':'+pr.nb+':'+pr.f0+':'+pr.f1+':'+an.len+':'+o.sgMap+o.gainDb+o.sgContrast+o.color;
+    if(key!==sgoKey){ sgoKey=key; const lut=getLut(), NB=pr.nb, edges=freqEdges(NB,pr.f0,pr.f1,pr.lin), tmp=new Float32Array(NB);
+      sgoCv=document.createElement('canvas'); sgoCv.width=cols; sgoCv.height=NB;
+      const cx=sgoCv.getContext('2d'), img=cx.createImageData(cols,NB), px=img.data;
+      for(let c=0;c<cols;c++){ const db=bandDb(spectrumAt(an,(c+0.5)/cols*an.dur,2048,false),2048,an.sr,edges,tmp);
+        for(let i=0;i<NB;i++){ const l=(clamp((db[i]+120)/120,0,1)*255|0)*4, q=((NB-1-i)*cols+c)*4; px[q]=lut[l]; px[q+1]=lut[l+1]; px[q+2]=lut[l+2]; px[q+3]=lut[l+3]; } }
+      cx.putImageData(img,0,0); }
+    const xp=x0+(o.loop?mod(t,an.dur):clamp(t,0,an.dur))/an.dur*bw;
+    vx.save(); vx.imageSmoothingEnabled=true;
+    vx.globalAlpha=o.alpha*o.dimAlpha; vx.drawImage(sgoCv,x0,y0,bw,bh);
+    vx.beginPath(); vx.rect(x0,y0,xp-x0,bh); vx.clip(); vx.globalAlpha=o.alpha; vx.drawImage(sgoCv,x0,y0,bw,bh);
+    vx.restore();
+    vx.fillStyle=o.color; vx.fillRect(xp-DPR,y0,2*DPR,bh);
+  }
+
   return {
     options:o,
     draw(t,dt){ size(); vx.clearRect(0,0,W,H); if(!an) return; dt=dt||1/60;
       if(o.mode==='wave') drawWave(t); else if(o.mode==='osc') drawOsc(t,dt); else if(o.mode==='spectrum') drawSpectrum(t,dt);
-      else if(o.mode==='spectrogram') drawSpectrogram(t); else drawOverview(t); },
+      else if(o.mode==='spectrogram') drawSpectrogram(t); else if(o.mode==='sgOverview') drawSgOverview(t); else drawOverview(t); },
     set(p){ Object.assign(o,p); if(p&&('oscTrail' in p||'mode' in p)) tx.clearRect(0,0,trl.width,trl.height); },
-    setAnalysis(a){ an=a; sgCache.clear(); sgKey=''; ovKey=''; specPrev=null; tx.clearRect(0,0,trl.width,trl.height); },
+    setAnalysis(a){ an=a; sgCache.clear(); sgKey=''; ovKey=''; sgoKey=''; specPrev=null; tx.clearRect(0,0,trl.width,trl.height); },
     timeAtX(clientX){ const r=canvas.getBoundingClientRect(), b=o.box; return clamp(((clientX-r.left)/r.width-b.x)/b.w,0,1)*(an?an.dur:0); }
   };
 }

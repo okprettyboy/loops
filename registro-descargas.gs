@@ -1,8 +1,8 @@
 // Registro de descargas para okprettyboy loops
 // Pega este código en Extensiones → Apps Script de tu hoja de Google (cuenta Gmail personal).
 // Guarda cada descarga (fecha, nombre artístico, correo, loop, archivo),
-// devuelve cuántas personas distintas descargaron cada loop
-// y, con la clave correcta, la lista completa para el panel de la llave 🔑.
+// y, con la clave correcta, devuelve la lista completa para el panel de la llave 🔑
+// (ahí también se ven los totales por loop; ya no son públicos).
 //
 // LA CLAVE NO VA AQUÍ: ponla en Apps Script → ⚙️ Configuración del proyecto →
 // Propiedades de la secuencia de comandos → Agregar propiedad:  CLAVE = tu clave
@@ -20,7 +20,7 @@ function doGet(e) {
     if (p.action === 'log' && p.loop) {
       sh.appendRow([new Date(), limpio(p.name, 80), limpio(p.email, 120).toLowerCase(), limpio(p.loop, 120), limpio(p.file, 60)]);
     }
-    res = { counts: contar(filas(sh)) };
+    res = { ok: true };   // los totales ya no son públicos: solo se ven en el panel de la llave
   }
   return responder(res, p.callback);
 }
@@ -51,17 +51,6 @@ function hoja() {
 
 function filas(sh) {
   return sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, 5).getValues() : [];
-}
-
-// contador = personas distintas (por correo) que descargaron cada loop
-function contar(rows) {
-  const vistos = {}, counts = {};
-  rows.forEach(function (r) {
-    const loop = String(r[3]).replace(/^'/, '');
-    const clave = loop + '|' + String(r[2]).toLowerCase();
-    if (!vistos[clave]) { vistos[clave] = true; counts[loop] = (counts[loop] || 0) + 1; }
-  });
-  return counts;
 }
 
 // lista completa, solo con la clave correcta. Tras 10 intentos fallidos se bloquea 15 minutos.

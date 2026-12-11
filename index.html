@@ -78,12 +78,12 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
 .list{list-style:none;margin:0;padding:0}
 .row{border-radius:12px}
 .row.open{background:var(--soft)}
-.line{display:grid;grid-template-columns:38px minmax(0,1fr) 70px 70px 90px 28px;align-items:center;gap:12px;padding:12px 8px;width:100%;text-align:left;border-radius:12px;cursor:pointer}
+.line{display:grid;grid-template-columns:38px minmax(0,1fr) 80px 80px 28px;align-items:center;gap:12px;padding:12px 8px;width:100%;text-align:left;border-radius:12px;cursor:pointer}
 .c{color:var(--mute);font-size:14px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 .chev{color:var(--mute);transition:transform .2s;display:grid;place-items:center}.chev svg{width:18px;height:18px}
 .row.open .chev{transform:rotate(180deg)}
-.colh{display:grid;grid-template-columns:38px minmax(0,1fr) 70px 70px 90px 28px;gap:12px;padding:0 8px;font-size:12px;color:var(--mute);margin-top:22px}.colh span{text-align:right}
-@media(max-width:640px){.line{grid-template-columns:30px minmax(0,1fr) 64px 20px}.line .hm,.colh .hm{display:none}.colh{grid-template-columns:30px minmax(0,1fr) 64px 20px}.line .dt,.colh .dt{display:block}.line .dn,.colh .dn{display:none}}
+.colh{display:grid;grid-template-columns:38px minmax(0,1fr) 80px 80px 28px;gap:12px;padding:0 8px;font-size:12px;color:var(--mute);margin-top:22px}.colh span{text-align:right}
+@media(max-width:640px){.line{grid-template-columns:30px minmax(0,1fr) 64px 20px}.line .hm,.colh .hm{display:none}.colh{grid-template-columns:30px minmax(0,1fr) 64px 20px}.line .dt,.colh .dt{display:block}}
 .line:hover{background:var(--soft)}
 .n{color:var(--mute);text-align:center;font-variant-numeric:tabular-nums}
 .row.playing .n{color:var(--ink)}
@@ -189,6 +189,8 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
 .box.wide{width:min(920px,100%);max-height:86vh;display:flex;flex-direction:column}
 .admHead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
 .admHead button{height:40px;padding:0 14px;border-radius:12px;background:var(--soft);font-weight:600}
+.admTabs{display:flex;gap:6px;margin-bottom:10px}.admTabs button{height:36px;padding:0 14px;border-radius:999px;background:var(--soft);font-weight:600;font-size:14px}.admTabs button.on{background:var(--ink);color:var(--bg)}
+.admT .r{text-align:right;font-variant-numeric:tabular-nums}
 .admScroll{overflow:auto;border:1px solid var(--line);border-radius:12px}
 .admT{width:100%;border-collapse:collapse;font-size:14px}
 .admT th,.admT td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -267,8 +269,10 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
 <div class="modal" id="admList" role="dialog" aria-modal="true" aria-labelledby="lT">
   <div class="box wide">
     <div class="admHead"><h2 id="lT">Downloads</h2><button type="button" id="admClose">Close</button></div>
+    <div class="admTabs" role="tablist"><button type="button" role="tab" class="on" data-tab="who" aria-selected="true">Downloads</button><button type="button" role="tab" data-tab="tot" aria-selected="false">Per loop</button></div>
     <p id="admSum"></p>
-    <div class="admScroll"><table class="admT"><thead><tr><th>Date</th><th>Artist name</th><th>Email</th><th>Loop</th><th>File</th></tr></thead><tbody id="admRows"></tbody></table></div>
+    <div class="admScroll" data-pane="who"><table class="admT"><thead><tr><th>Date</th><th>Artist name</th><th>Email</th><th>Loop</th><th>File</th></tr></thead><tbody id="admRows"></tbody></table></div>
+    <div class="admScroll" data-pane="tot" hidden><table class="admT"><thead><tr><th>Loop</th><th class="r">Downloads</th><th class="r">People</th></tr></thead><tbody id="admTot"></tbody></table></div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -518,11 +522,8 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") $("#pitPop")
 
 
 /* contadores de descargas y datos del visitante (se pide una sola vez) */
-let counts = {};
 const store = { get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
 let user = store.get("opb_user");
-const mine = new Set(store.get("opb_mine") || []);
-const fmtN = n => n == null ? "—" : n >= 1000 ? (n/1000).toFixed(1).replace(/\.0$/,"") + "k" : String(n);
 /* la hoja se consulta sin enviar la sesión de Google del visitante (fetch sin cookies);
    si el navegador lo bloquea, se intenta con JSONP (<script>) */
 let jsonpN = 0;
@@ -543,7 +544,7 @@ function api(params){
   return fetch(apiUrl2(params), { credentials: "omit", cache: "no-store" })
     .then(r => r.json())
     .catch(() => params.action === "log" ? null : jsonp(params))   // un log ya llegó aunque falle la lectura
-    .then(d => { if (d && d.counts){ counts = d.counts; render(); } return d || null; });
+    .then(d => d || null);
 }
 
 function rowHTML(t, i, n){
@@ -552,19 +553,17 @@ function rowHTML(t, i, n){
   (t.midis||[]).forEach(m => dl.push('<a href="' + esc(dlUrl(m.link)) + '" data-dl data-f="' + esc(("MIDI " + (m.nombre||"")).trim()) + '">' + IC.down + 'MIDI' + (m.nombre ? ' · ' + esc(m.nombre) : '') + '</a>'));
   if (!dl.length && !t.nota) dl.push('<span class="d">No files yet.</span>');
   if (t.nota) dl.unshift('<div class="d" style="flex-basis:100%;font-size:14px">' + esc(t.nota) + '</div>');
-  const c = CONFIG.registro ? fmtN(counts[t.nombre] || 0) : "—";
   return '<li class="row' + (i===cur?' playing':'') + (i===openIdx?' open':'') + (au.paused?' paused':'') + '" data-i="' + i + '">' +
     '<div class="line" data-row role="button" tabindex="0" aria-expanded="' + (i===openIdx) + '">' +
       '<span class="n">' + (i===cur ? '<span class="eq"><i></i><i></i><i></i></span>' : (t.pin ? '' : n)) + '</span>' +
       '<div><div class="t">' + esc(label(t)) + '</div>' + (t.pin ? '<div class="d"><span class="pin">PINNED</span></div>' : '') + '</div>' +
       '<span class="c hm dt">' + esc(fdate(t.fecha)) + '</span>' +
       '<span class="c hm">' + ((t.midis||[]).length ? t.midis.length + ' MIDI' : '') + '</span>' +
-      '<span class="c dn" title="Downloads">' + (t.pin ? '' : '↓ ' + c) + '</span>' +
       '<span class="chev">' + IC.chev + '</span>' +
     '</div>' +
     '<div class="dl">' + dl.join("") + '</div></li>';
 }
-const colh = '<div class="colh"><span></span><span style="text-align:left">Loop</span><span class="hm dt">Date</span><span class="hm">MIDI</span><span class="dn">Downloads</span><span></span></div>';
+const colh = '<div class="colh"><span></span><span style="text-align:left">Loop</span><span class="hm dt">Date</span><span class="hm">MIDI</span><span></span></div>';
 function render(){
   const q = query.trim().toLowerCase();
   const match = t => !q || label(t).toLowerCase().includes(q);
@@ -640,7 +639,6 @@ function download(i, url, file){
   const t = all[i];
   // primero se guarda el registro en la hoja (máx. 3 s) y después empieza la descarga
   const saved = api({ action:"log", loop:t.nombre, file, name:user.name, email:user.email });
-  if (!mine.has(t.nombre)){ mine.add(t.nombre); store.set("opb_mine", [...mine]); counts[t.nombre] = (counts[t.nombre] || 0) + 1; render(); }
   toast("Downloading " + file + "…");
   Promise.race([saved, new Promise(r => setTimeout(r, 3000))]).then(() => { location.href = url; });
 }
@@ -662,6 +660,8 @@ const admOpen = id => { $(id).classList.add("on"); };
 const admHide = id => { $(id).classList.remove("on"); };
 $("#adm").onclick = () => { $("#admErr").textContent = ""; $("#admPass").value = ""; admOpen("#admKey"); $("#admPass").focus(); };
 $("#admCancel").onclick = () => admHide("#admKey");
+function admTab(k){ document.querySelectorAll(".admTabs [data-tab]").forEach(b => { const on = b.dataset.tab === k; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); }); document.querySelectorAll("#admList [data-pane]").forEach(d => d.hidden = d.dataset.pane !== k); }
+document.querySelectorAll(".admTabs [data-tab]").forEach(b => b.onclick = () => admTab(b.dataset.tab));
 $("#admClose").onclick = () => { admHide("#admList"); $("#admRows").innerHTML = ""; };
 ["#admKey", "#admList"].forEach(id => $(id).addEventListener("click", e => { if (e.target === $(id)) { admHide(id); if (id === "#admList") $("#admRows").innerHTML = ""; } }));
 $("#admForm").addEventListener("submit", e => {
@@ -678,6 +678,12 @@ $("#admForm").addEventListener("submit", e => {
     const rows = d.rows || [];
     const people = new Set(rows.map(r => String(r[2]).toLowerCase())).size;
     $("#admSum").textContent = rows.length + " downloads · " + people + " people";
+    // totales por loop: descargas y personas distintas, en el orden de la lista
+    const tot = {};
+    rows.forEach(r => { const k = String(r[3]); (tot[k] = tot[k] || { n:0, p:new Set() }).n++; tot[k].p.add(String(r[2]).toLowerCase()); });
+    const order = all.filter(t => !t.pin || tot[t.nombre]).map(t => t.nombre).concat(Object.keys(tot).filter(k => !all.some(t => t.nombre === k)));
+    $("#admTot").innerHTML = order.map(k => { const v = tot[k] || { n:0, p:new Set() }; return "<tr><td>" + esc(k) + '</td><td class="r">' + v.n + '</td><td class="r">' + v.p.size + "</td></tr>"; }).join("");
+    admTab("who");
     $("#admRows").innerHTML = rows.map(r => { const dt = new Date(r[0]); return "<tr><td>" + esc(isNaN(dt) ? r[0] : dt.toLocaleString()) + "</td><td>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td><td>" + esc(r[3]) + "</td><td>" + esc(r[4]) + "</td></tr>"; }).join("") || '<tr><td colspan="5">No downloads yet.</td></tr>';
     admHide("#admKey"); admOpen("#admList");
   });
@@ -743,7 +749,6 @@ document.addEventListener("keydown", e => {
 });
 
 render(); sync();
-api({ action:"counts" });
 }
 </script>
 </body>

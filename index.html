@@ -5,7 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- la clave de Google está restringida a okprettyboy.github.io/loops/*: hay que enviar la URL completa como referer -->
 <meta name="referrer" content="no-referrer-when-downgrade">
-<title>okprettyboy loops</title>
+<title>Ok Pretty Boy — free ambient trap loops & MIDI</title>
+<meta name="description" content="Ok Pretty Boy is an ambient trap producer from Guatemala. Free ambient trap loops and MIDI: ethereal pads, bells and emotional lofi melodies for trap beats.">
+<link rel="canonical" href="https://okprettyboy.github.io/loops/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ok Pretty Boy — free ambient trap loops & MIDI">
+<meta property="og:description" content="Ambient trap producer from Guatemala. Free loops and MIDI with ethereal pads, bells and emotional lofi melodies.">
+<meta property="og:url" content="https://okprettyboy.github.io/loops/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MusicGroup",
+  "name": "Ok Pretty Boy",
+  "description": "Ambient trap producer from Guatemala. Ethereal pads, violins and bells blended with nostalgic samples: emotional lofi with trap drums.",
+  "genre": ["Ambient trap", "Cloud rap", "Lofi hip hop", "Trap beats"],
+  "foundingLocation": { "@type": "Place", "name": "Guatemala City, Guatemala" },
+  "url": "https://okprettyboy.github.io/loops/",
+  "sameAs": [
+    "https://open.spotify.com/artist/4bKY4ptwAPzU6BDTO0EPVt",
+    "https://music.apple.com/us/artist/ok-pretty-boy/1566528216",
+    "https://music.youtube.com/channel/UCLidBM-3AK-IkLu2rQIgrKA",
+    "https://www.youtube.com/channel/UC80P6g8mn8vU8Xn2alH8_WQ",
+    "https://www.instagram.com/ok_pretty_boy",
+    "https://www.tiktok.com/@ok.pretty.boy",
+    "https://www.beatstars.com/okprettyboy"
+  ]
+}
+</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.6' stop-color='%23cfe7ef'/%3E%3Cstop offset='1' stop-color='%23a9c9d6'/%3E%3C/radialGradient%3E%3ClinearGradient id='s' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.9'/%3E%3Cstop offset='.5' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)' stroke='%238fb4c3' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23s)'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23ffffff' stroke-opacity='.6' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23e8eef2' stroke='%238fb4c3' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%2390a4ae'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -196,6 +222,10 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
 .admT th,.admT td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
 .admT th{position:sticky;top:0;background:var(--soft);font-size:12px;color:var(--mute)}
 .admErr{color:#d33;font-size:13px;min-height:18px;margin-top:8px}
+/* about: texto fijo en el HTML para que buscadores e IA lo lean */
+.about{margin:44px 4px 0;padding-top:22px;border-top:1px solid var(--line);color:var(--mute);font-size:15px;max-width:640px}
+.about h2{color:var(--ink);font-size:18px;margin:0 0 8px}
+.about p{margin:0 0 10px}
 .toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:20;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -223,7 +253,7 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
   <section>
     <div class="head">
       <div>
-        <h1 id="title"></h1>
+        <h1 id="title">okprettyboy loops</h1>
         <div class="meta" id="meta"></div>
       </div>
       <div class="ctl">
@@ -232,6 +262,12 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
       </div>
     </div>
     <div id="lists"></div>
+    <section class="about" aria-labelledby="aboutT">
+      <h2 id="aboutT">About Ok Pretty Boy</h2>
+      <p>Ok Pretty Boy is an ambient trap producer from Guatemala City. Inspired by Adrian, ADTurnUp, Pi'erre Bourne and Playboi Carti, he makes ethereal pads, violins and bells blended with nostalgic samples: emotional lofi melodies with soft trap drums, made for late nights, studying and long drives.</p>
+      <p>His most played songs include Lone Rain, Star Appeal, astrophilia., Some Memories (with Zuurkey Beatz) and Calmness. He has collaborated with Zuurkey Beatz, Purplexed, Vita, Medusa KB and prod. night.</p>
+      <p>These free ambient trap loops and MIDI files are for producers. If you use one, credit "prod. ok pretty boy".</p>
+    </section>
   </section>
 </main>
 
@@ -455,7 +491,6 @@ const au = (() => {
 
 /* cabecera y disco */
 $("#title").textContent = CONFIG.titulo;
-document.title = CONFIG.titulo;
 $("#meta").textContent = CONFIG.artista + " · " + loops.length + " loops";
 const cover = imgUrl(CONFIG.portada);
 

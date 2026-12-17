@@ -84,7 +84,12 @@ p{margin:0 0 16px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips a{font-size:13px;font-weight:600;text-decoration:none;padding:5px 11px;border-radius:999px;background:var(--soft)}
 .chips a:hover{background:var(--line)}
-.others{color:var(--mute);font-style:italic}
+.card .tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:10px;background:linear-gradient(90deg,var(--sky1),var(--sky2));color:var(--ink)}
+.card.pillar{border:1.5px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(135deg,#9db8ff,#c7a6ff,var(--orange)) border-box}
+.card.pillar h3{font-size:21px}
+.card.pillar p{font-size:16px}
+.card.watch{background:var(--soft);border-color:transparent}
+.sub{font-size:19px;margin:30px 0 12px}
 .embed{width:100%;height:380px;border:0;border-radius:16px;display:block;margin:6px 0 16px;background:var(--soft)}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
 .btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:14px;font-weight:600;font-size:16px;text-decoration:none;background:var(--soft)}
@@ -144,28 +149,34 @@ details p{padding:0 2px 6px;color:var(--mute)}
     <p>It sits between <strong>lofi hip hop</strong> (calm, made for focus) and <strong>cloud rap / plugg</strong> (trap drums, dreamy production), but it is usually more emotional and more atmospheric than either.</p>
 
     <h2 id="artists">Key artists</h2>
+    <p><strong>Adrian</strong> and <strong>ADTurnUp</strong> are the two pillars of ambient trap: one created the sound, the other carried it to millions of listeners.</p>
     <div class="cards">
-      <div class="card">
-        <h3>Adrian (ProdAdrian)</h3>
-        <p>Widely considered the creator of the sound. Still active, releasing instrumental ambient trap regularly.</p>
+      <div class="card pillar">
+        <span class="tag">Pillar of the genre</span>
+        <h3>Adrian</h3>
+        <p>The producer most credited with creating the sound. His early beats, from "7AM in Calabasas" to "9AM in Calabasas", set the dreamy, sky-and-butterflies mood the whole genre grew from, and he is still releasing instrumental ambient trap today.</p>
         <div class="chips">
           <a href="https://open.spotify.com/artist/5uK6fW2LmljRHZEmHKv9tA" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/@ProdAdrian" target="_blank" rel="noopener">YouTube</a>
           <a href="https://music.apple.com/us/artist/adrian/1691786019" target="_blank" rel="noopener">Apple Music</a>
         </div>
       </div>
-      <div class="card">
+      <div class="card pillar">
+        <span class="tag">Pillar of the genre</span>
         <h3>ADTurnUp</h3>
-        <p>One of the most-streamed producers in the genre, known for "Palace" and for years of consistent releases.</p>
+        <p>The second pillar and one of the most-streamed producers in the genre. Songs like "Palace" and years of steady releases turned ambient trap into a sound millions listen to, and his collaborations connect much of the scene.</p>
         <div class="chips">
           <a href="https://open.spotify.com/artist/4RRmL81NhhouCKGo8I6GaU" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/@adturnupmusic" target="_blank" rel="noopener">YouTube</a>
           <a href="https://music.apple.com/us/artist/adturnup/1637507929" target="_blank" rel="noopener">Apple Music</a>
         </div>
       </div>
+    </div>
+    <h3 class="sub">More artists who shape the sound</h3>
+    <div class="cards">
       <div class="card">
         <h3>Medusa KB</h3>
-        <p>Known for uploading a beat a day and for long "heavenly" compilations of the style, including one of the most-watched ambient trap compilations on YouTube. Collaborates with many producers in the scene.</p>
+        <p>A central figure in the community. His long "heavenly" compilations brought countless listeners into the genre, and his collaborations, like <em>Neon Nirvana</em> with MPM Beats, reach across the whole scene.</p>
         <div class="chips">
           <a href="https://open.spotify.com/artist/1WWfBZZQBQRzWn0huzaygk" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/@medusakb" target="_blank" rel="noopener">YouTube</a>
@@ -174,16 +185,119 @@ details p{padding:0 2px 6px;color:var(--mute)}
       </div>
       <div class="card">
         <h3>Ok Pretty Boy</h3>
-        <p>Ambient trap producer from Guatemala City, releasing since 2020. Known for the albums <em>Space Atmosphere, Vol. 1</em> and <em>Vol. 2</em>, <em>minimalist.</em> and <em>Heavenly Language</em>, and for curating ambient trap playlists. Shares free ambient trap loops and MIDI for producers on <a href="../">his loops page</a>.</p>
+        <p>Ambient trap producer from Guatemala City, releasing since 2020. Known for the albums <em>Space Atmosphere, Vol. 2</em>, <em>minimalist.</em> and <em>Heavenly Language</em>, for songs like "Lone Rain", and for curating ambient trap playlists. Shares free ambient trap loops and MIDI for producers on <a href="../">his loops page</a>.</p>
         <div class="chips">
           <a href="https://open.spotify.com/artist/4bKY4ptwAPzU6BDTO0EPVt" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/channel/UC80P6g8mn8vU8Xn2alH8_WQ" target="_blank" rel="noopener">YouTube</a>
           <a href="https://music.apple.com/us/artist/ok-pretty-boy/1566528216" target="_blank" rel="noopener">Apple Music</a>
         </div>
       </div>
+      <div class="card">
+        <h3>Zuurkey Beatz</h3>
+        <p>Maybe the most adventurous producer in the genre: always pushing the sound somewhere new without ever leaving it. Start with "Alone At 6AM" and "Some Memories" with Ok Pretty Boy.</p>
+        <div class="chips">
+          <a href="https://open.spotify.com/artist/2LP8pN69dWmdM1CLfbMRZp" target="_blank" rel="noopener">Spotify</a>
+          <a href="https://www.youtube.com/@prodzuurkey" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://music.apple.com/us/artist/zuurkey-beatz/1685960122" target="_blank" rel="noopener">Apple Music</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>neiren!</h3>
+        <p>A versatile producer who moves between many styles and works with rappers and producers alike. In ambient trap: the albums <em>Golden Hours</em> and <em>Nights in Hong Kong</em>, and "summer sunset" with ADTurnUp.</p>
+        <div class="chips">
+          <a href="https://open.spotify.com/artist/68IyrxpP4uGigtDCJN2Elz" target="_blank" rel="noopener">Spotify</a>
+          <a href="https://www.youtube.com/channel/UCFZoU4hGAEfqBhXQahI24qg" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://music.apple.com/us/artist/neiren/1761921611" target="_blank" rel="noopener">Apple Music</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Purplexed</h3>
+        <p>Calm, heavenly and patient. The albums <em>This Is What Heaven Sounds Like</em> and <em>Awake at 4AM</em> are full journeys through the genre, and "moongazing" with ADTurnUp is a favorite.</p>
+        <div class="chips">
+          <a href="https://open.spotify.com/artist/0RvYyGJNFYVDgXGKyEjk4z" target="_blank" rel="noopener">Spotify</a>
+          <a href="https://www.youtube.com/@ProdPurplexed" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://music.apple.com/us/artist/purplexed/1760086771" target="_blank" rel="noopener">Apple Music</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Vita</h3>
+        <p>A perfectionist with a sound of his own: clean, carefully mastered and instantly recognizable. Especially loved on YouTube. Albums <em>The Vision</em> and <em>Ambient Love</em>, and "7:30PM" with ADTurnUp.</p>
+        <div class="chips">
+          <a href="https://open.spotify.com/artist/3b2KwRXixHGUJUFOrK5aVJ" target="_blank" rel="noopener">Spotify</a>
+          <a href="https://www.youtube.com/@prod_vita" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://music.apple.com/us/artist/vita/1660990735" target="_blank" rel="noopener">Apple Music</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>MPM Beats</h3>
+        <p>Brings an energy few others do: a brighter, faster take on ambient trap. Albums <em>Neon Nirvana</em> (with Medusa KB), <em>Sunsets</em> and the <em>A Heavenly Trip</em> series, and the song "3 AM In Paris".</p>
+        <div class="chips">
+          <a href="https://open.spotify.com/artist/7hLvK0B43aKk2K4g0DROhx" target="_blank" rel="noopener">Spotify</a>
+          <a href="https://www.youtube.com/@moproducemusic" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://music.apple.com/us/artist/mpm-beats/1694989791" target="_blank" rel="noopener">Apple Music</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>nandooxz</h3>
+        <p>The hip hop side of the genre: hard-hitting drums and rich samples under the ambient textures. "clouds (slowed + reverb)" is one of the most-played tracks in the scene.</p>
+        <div class="chips">
+          <a href="https://open.spotify.com/artist/3XQcfKwJ2V7A953V4BbI0H" target="_blank" rel="noopener">Spotify</a>
+          <a href="https://www.youtube.com/@prod.nandooxz" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://music.apple.com/us/artist/nandooxz/1692371792" target="_blank" rel="noopener">Apple Music</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>NIWA 亮</h3>
+        <p>Explores many shades of trap, and the ambient work shines: start with <em>(432Hz) Suburban Summer Tape</em> and "L.I.W.V.".</p>
+        <div class="chips">
+          <a href="https://open.spotify.com/artist/2kZglF682kHSbAHIcfcybB" target="_blank" rel="noopener">Spotify</a>
+          <a href="https://www.youtube.com/@prod.Dreambwoy" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://music.apple.com/us/artist/niwa-%E4%BA%AE/1575206049" target="_blank" rel="noopener">Apple Music</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Kitt Katt</h3>
+        <p>One of the early names of the scene and a master of romance and nostalgia. Known for "4AM (sped up)"; "city lights burn my eyes" is a great place to start.</p>
+        <div class="chips">
+          <a href="https://open.spotify.com/artist/6QAJp6lo205mHCr0QNsX6s" target="_blank" rel="noopener">Spotify</a>
+          <a href="https://www.youtube.com/@prodbykittkatt_" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://music.apple.com/us/artist/kitt-katt/527277820" target="_blank" rel="noopener">Apple Music</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Jordyn</h3>
+        <p>For many, the closest touch to Adrian's original sound: warm, dreamy and full of feeling. A producer who truly holds the key to the genre.</p>
+        <div class="chips">
+          <a href="https://www.youtube.com/channel/UCS3zKijvhfwv32GX5DtsIfg" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://music.apple.com/us/artist/jordyn/1669190571" target="_blank" rel="noopener">Apple Music</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>tsikuni</h3>
+        <p>A steady presence who keeps the music coming, with many tracks alongside ADTurnUp and favorites like "blue lights".</p>
+        <div class="chips">
+          <a href="https://open.spotify.com/artist/1abngYSyNa1MBbpMRpQgyS" target="_blank" rel="noopener">Spotify</a>
+          <a href="https://www.youtube.com/channel/UCYKNwVP6jSNV5pwqDtCaQqg" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://music.apple.com/us/artist/tsikuni/1673185211" target="_blank" rel="noopener">Apple Music</a>
+        </div>
+      </div>
     </div>
-    <!-- TODO: links de los demás productores, cuando estén -->
-    <p class="others">Other producers in the scene include Zuurkey Beatz, Purplexed, Kyran, neiren!, Vita, MPM Beats, prod. night, nandooxz and NIWA 亮.</p>
+    <h3 class="sub">Rising producers</h3>
+    <div class="cards">
+      <div class="card">
+        <h3>Martin Chmod</h3>
+        <p>One of the most active new producers in the genre, already releasing alongside ADTurnUp on tracks like "starry skies".</p>
+        <div class="chips">
+          <a href="https://open.spotify.com/artist/6YeBNf3eNJUVMFOrxeJK75" target="_blank" rel="noopener">Spotify</a>
+          <a href="https://www.youtube.com/@MartinChmod" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://music.apple.com/us/artist/martin-chmod/6773506871" target="_blank" rel="noopener">Apple Music</a>
+        </div>
+      </div>
+      <div class="card watch">
+        <h3>Names to watch</h3>
+        <p>cheezmsk, 66gravecinder, imano, prod. uxq, prodbystage, hysenn, hoodiedae, sky'e and yrrah.</p>
+      </div>
+    </div>
 
     <h2 id="listen">Listen</h2>
     <p>Start with <strong>"ambient trap 2027 | Mixed Playlist"</strong>, a curated playlist ordered by BPM so the transitions feel smooth.</p>

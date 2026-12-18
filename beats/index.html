@@ -123,8 +123,16 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
 .c{color:var(--mute);font-size:14px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 .chev{color:var(--mute);transition:transform .2s;display:grid;place-items:center}.chev svg{width:18px;height:18px}
 .row.open .chev{transform:rotate(180deg)}
+.keys{margin-top:18px;display:grid;gap:6px}
+.keys .kr{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.keys .kl{width:44px;font-size:12px;color:var(--mute)}
+.keys button{min-width:36px;height:30px;padding:0 9px;border-radius:999px;background:var(--soft);font-weight:600;font-size:13px}
+.keys button.on{background:#7b4fd6;color:#fff}
+.keys button:disabled{opacity:.3;cursor:default}
+.colh button{font:inherit;color:inherit;text-align:right;padding:0;background:none;cursor:pointer}
+.colh button.on{color:var(--ink);font-weight:700}
 .colh{display:grid;grid-template-columns:38px minmax(0,1fr) 80px 80px 28px;gap:12px;padding:0 8px;font-size:12px;color:var(--mute);margin-top:22px}.colh span{text-align:right}
-@media(max-width:640px){.line{grid-template-columns:30px minmax(0,1fr) 64px 20px}.line .hm,.colh .hm{display:none}.colh{grid-template-columns:30px minmax(0,1fr) 64px 20px}.line .dt,.colh .dt{display:block}}
+@media(max-width:640px){.line,.colh{grid-template-columns:26px minmax(0,1fr) 78px 44px 18px;gap:8px}.keys .kl{width:100%}}
 .line:hover{background:var(--soft)}
 .n{color:var(--mute);text-align:center;font-variant-numeric:tabular-nums}
 .row.playing .n{color:var(--ink)}
@@ -293,6 +301,7 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
         <button class="big" id="bigPlay" aria-label="Play"></button>
       </div>
     </div>
+    <div class="keys" id="keys" aria-label="Filter by key"></div>
     <div id="lists">
       <!-- vista inicial escrita en el HTML (la reemplaza la lista interactiva). ✏️ agrega aquí el nombre de cada beat nuevo -->
       <div class="sec">Pinned</div>
@@ -464,10 +473,32 @@ const loops = [...CONFIG.beats].sort((a,b) => (b.fecha||"").localeCompare(a.fech
 const all = [...pins, ...loops];
 const label = t => t.nombre;
 const details = t => [t.bpm ? t.bpm + " BPM" : "", t.tono ? t.tono.toLowerCase() : ""].filter(Boolean).join(" · ");
-const searchText = t => [t.nombre, t.estilo, t.bpm, t.tono].filter(Boolean).join(" ").toLowerCase();
+/* tonalidad → { pc: 0-11, m: "maj"|"min" }  (acepta C#, Db, B♭, "c minor", "Am"…) */
+const KEYN = ["C","C♯","D","E♭","E","F","F♯","G","A♭","A","B♭","B"];
+const keyOf = t => {
+  const m = String(t.tono || "").trim().match(/^([a-g])\s*([#♯b♭]?)\s*(.*)$/i); if (!m) return null;
+  let pc = {c:0,d:2,e:4,f:5,g:7,a:9,b:11}[m[1].toLowerCase()];
+  if (/[#♯]/.test(m[2])) pc++; if (/[b♭]/.test(m[2])) pc--;
+  return { pc:(pc+12)%12, m: /^(m|min|minor|menor)\b/i.test(m[3]) ? "min" : "maj" };
+};
+const keyId = t => { const k = keyOf(t); return k ? k.pc + k.m : ""; };
+const keyLabel = t => { const k = keyOf(t); return k ? KEYN[k.pc] + (k.m === "min" ? " minor" : " major") : (t.tono || ""); };
+function renderKeys(){
+  const has = {}; loops.forEach(t => { const id = keyId(t); if (id) has[id] = (has[id] || 0) + 1; });
+  const row = (m, name) => '<div class="kr"><span class="kl">' + name + '</span>' + KEYN.map((n, pc) => { const id = pc + m, c = has[id] || 0;
+    return '<button type="button" data-key="' + id + '"' + (keyF === id ? ' class="on"' : '') + (c ? '' : ' disabled') + ' title="' + n + (m === "min" ? " minor" : " major") + (c ? " · " + c + " beats" : "") + '">' + (m === "min" ? n.toLowerCase() : n) + '</button>'; }).join("") + '</div>';
+  $("#keys").innerHTML = row("maj", "Major") + row("min", "Minor");
+}
+function resort(){   // reordena la lista (por BPM o por fecha) sin perder lo que suena
+  const c = all[cur], o = all[openIdx];
+  loops.sort((a,b) => bpmSort ? ((+a.bpm||0) - (+b.bpm||0)) * bpmSort : (b.fecha||"").localeCompare(a.fecha||""));
+  all.splice(pins.length, loops.length, ...loops);
+  cur = c ? all.indexOf(c) : -1; openIdx = o ? all.indexOf(o) : -1;
+}
+const searchText = t => [t.nombre, t.estilo, t.bpm, t.tono, keyLabel(t)].filter(Boolean).join(" ").toLowerCase();
 const ytId = v => { const s = String(v || "").trim(); const m = s.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(s) ? s : ""); };
 
-let cur = -1, shuffle = false, repeat = false, openIdx = -1, query = "";
+let cur = -1, shuffle = false, repeat = false, openIdx = -1, query = "", keyF = "", bpmSort = 0;   // bpmSort: 0 = más nuevos, 1 = BPM ↑, -1 = BPM ↓
 /* Motor de audio (Web Audio): reproduce el audio ya decodificado. Así el pitch cambia sin cortes
    (playbackRate de un AudioBufferSourceNode) y el mismo audio sirve para dibujar la onda.
    "au" imita lo que la página usaba del <audio>: paused, currentTime, duration, play(), pause(), volume, eventos. */
@@ -643,23 +674,24 @@ function rowHTML(t, i, n){
   return '<li class="row' + (i===cur?' playing':'') + (i===openIdx?' open':'') + (au.paused?' paused':'') + '" data-i="' + i + '">' +
     '<div class="line" data-row role="button" tabindex="0" aria-expanded="' + (i===openIdx) + '">' +
       '<span class="n">' + (i===cur ? '<span class="eq"><i></i><i></i><i></i></span>' : (t.pin ? '' : n)) + '</span>' +
-      '<div><div class="t">' + esc(label(t)) + '</div>' + (t.pin ? '<div class="d"><span class="pin">PINNED</span></div>' : '<div class="st">' + esc([t.estilo, details(t)].filter(Boolean).join(" · ")) + '</div>') + '</div>' +
-      '<span class="c hm dt">' + esc(fdate(t.fecha)) + '</span>' +
+      '<div><div class="t">' + esc(label(t)) + '</div>' + (t.pin ? '<div class="d"><span class="pin">PINNED</span></div>' : '') + '</div>' +
+      '<span class="c dt">' + esc(keyLabel(t)) + '</span>' +
       '<span class="c hm">' + (t.bpm ? esc(t.bpm) : '') + '</span>' +
       '<span class="chev">' + IC.chev + '</span>' +
     '</div>' +
     '<div class="dl">' + dl.join("") + '</div></li>';
 }
-const colh = '<div class="colh"><span></span><span style="text-align:left">Beat</span><span class="hm dt">Date</span><span class="hm">BPM</span><span></span></div>';
+const colh = () => '<div class="colh"><span></span><span style="text-align:left">Beat</span><span class="dt">Key</span><span class="hm"><button type="button" id="bpmSort"' + (bpmSort ? ' class="on"' : '') + ' title="Sort by BPM">BPM ' + (bpmSort > 0 ? "↑" : bpmSort < 0 ? "↓" : "↕") + '</button></span><span></span></div>';
 function render(){
   const q = query.trim().toLowerCase();
-  const match = t => !q || (t.pin ? label(t).toLowerCase() : searchText(t)).includes(q);
+  const match = t => (!q || (t.pin ? label(t).toLowerCase() : searchText(t)).includes(q)) && (t.pin || !keyF || keyId(t) === keyF);
   let html = "";
   const p = pins.map((t,i) => match(t) ? rowHTML(t, i, 0) : "").join("");
   const l = loops.map((t,j) => match(t) ? rowHTML(t, pins.length + j, j + 1) : "").join("");
   if (p) html += '<div class="sec">Pinned</div><ul class="list">' + p + '</ul>';
-  if (l) html += colh + '<ul class="list">' + l + '</ul>';
+  if (l) html += colh() + '<ul class="list">' + l + '</ul>';
   $("#lists").innerHTML = html || '<div class="empty">Nothing matches “' + esc(query) + '”.</div>';
+  renderKeys();
 }
 
 function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 2600); }
@@ -791,6 +823,7 @@ function rowClick(row){
   render();
 }
 $("#lists").addEventListener("click", e => {
+  if (e.target.closest("#bpmSort")){ bpmSort = bpmSort === 0 ? 1 : bpmSort === 1 ? -1 : 0; resort(); render(); return; }
   const row = e.target.closest(".row"); if (!row) return;
   const y = e.target.closest("[data-yt]");
   if (y){ e.stopPropagation(); y.outerHTML = '<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/' + y.dataset.yt + '?autoplay=1&rel=0" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'; if (!au.paused) au.pause(); return; }
@@ -837,6 +870,7 @@ au.addEventListener("timeupdate", () => {
 });
 $("#qBtn").onclick = () => { const q = $("#q"); q.classList.toggle("on"); if (q.classList.contains("on")) q.focus(); };
 $("#q").oninput = e => { query = e.target.value; render(); };
+$("#keys").onclick = e => { const k = e.target.closest("[data-key]"); if (!k || k.disabled) return; keyF = keyF === k.dataset.key ? "" : k.dataset.key; render(); };
 $("#link").onclick = () => navigator.clipboard?.writeText(location.href).then(() => toast("Link copied"), () => toast(location.href));
 document.addEventListener("keydown", e => {
   if (e.key === "Escape" && $("#modal").classList.contains("on")) closeModal();

@@ -115,6 +115,7 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
 .row.playing .n{color:var(--ink)}
 .t{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .d{color:var(--mute);font-size:13px;display:flex;gap:8px;flex-wrap:wrap}
+.cross{display:inline-flex;margin-top:10px;font-weight:600;color:var(--ink);text-underline-offset:3px}
 .pin{font-size:11px;font-weight:700;background:var(--ink);color:var(--bg);border-radius:6px;padding:1px 6px}
 .eq{display:inline-flex;gap:2px;height:14px;align-items:flex-end}
 .eq i{width:3px;background:var(--ink);animation:eq .8s ease-in-out infinite alternate}
@@ -256,6 +257,7 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
       <div>
         <h1 id="title">okprettyboy loops</h1>
         <div class="meta" id="meta"></div>
+        <a class="cross" href="beats/">Looking for full beats? →</a>
       </div>
       <div class="ctl">
         <button class="sh" id="shuf" aria-label="Shuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
@@ -268,6 +270,7 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
       <p>Ok Pretty Boy is an ambient trap producer from Guatemala City. Inspired by Adrian, ADTurnUp, Pi'erre Bourne and Playboi Carti, he makes ethereal pads, violins and bells blended with nostalgic samples: emotional lofi melodies with soft trap drums, made for late nights, studying and long drives.</p>
       <p>His most played songs include Lone Rain, Star Appeal, astrophilia., Some Memories (with Zuurkey Beatz) and Calmness. He has collaborated with Zuurkey Beatz, Purplexed, Vita, Medusa KB and prod. night.</p>
       <p>These free ambient trap loops and MIDI files are for producers. If you use one, credit "prod. ok pretty boy".</p>
+      <p><a class="aboutLink" href="beats/">Looking for full beats? →</a></p>
       <p><a class="aboutLink" href="ambient-trap/">What is ambient trap? →</a></p>
     </section>
   </section>
@@ -307,10 +310,11 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
 <div class="modal" id="admList" role="dialog" aria-modal="true" aria-labelledby="lT">
   <div class="box wide">
     <div class="admHead"><h2 id="lT">Downloads</h2><button type="button" id="admClose">Close</button></div>
-    <div class="admTabs" role="tablist"><button type="button" role="tab" class="on" data-tab="who" aria-selected="true">Downloads</button><button type="button" role="tab" data-tab="tot" aria-selected="false">Per loop</button></div>
+    <div class="admTabs" role="tablist"><button type="button" role="tab" class="on" data-tab="who" aria-selected="true">Downloads</button><button type="button" role="tab" data-tab="tot" aria-selected="false">Per item</button></div>
+    <div class="admTabs" id="admKind"><button type="button" data-k="all">All</button><button type="button" data-k="loop" class="on">Loops</button><button type="button" data-k="beat">Beats</button></div>
     <p id="admSum"></p>
-    <div class="admScroll" data-pane="who"><table class="admT"><thead><tr><th>Date</th><th>Artist name</th><th>Email</th><th>Loop</th><th>File</th></tr></thead><tbody id="admRows"></tbody></table></div>
-    <div class="admScroll" data-pane="tot" hidden><table class="admT"><thead><tr><th>Loop</th><th class="r">Downloads</th><th class="r">People</th></tr></thead><tbody id="admTot"></tbody></table></div>
+    <div class="admScroll" data-pane="who"><table class="admT"><thead><tr><th>Date</th><th>Artist name</th><th>Email</th><th>Loop / Beat</th><th>File</th></tr></thead><tbody id="admRows"></tbody></table></div>
+    <div class="admScroll" data-pane="tot" hidden><table class="admT"><thead><tr><th>Loop / Beat</th><th class="r">Downloads</th><th class="r">People</th></tr></thead><tbody id="admTot"></tbody></table></div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -703,7 +707,7 @@ let pending = null;
 function download(i, url, file){
   const t = all[i];
   // primero se guarda el registro en la hoja (máx. 3 s) y después empieza la descarga
-  const saved = api({ action:"log", loop:t.nombre, file, name:user.name, email:user.email });
+  const saved = api({ action:"log", loop:t.nombre, file, name:user.name, email:user.email, tipo:"loop" });
   toast("Downloading " + file + "…");
   Promise.race([saved, new Promise(r => setTimeout(r, 3000))]).then(() => { location.href = url; });
 }
@@ -725,9 +729,23 @@ const admOpen = id => { $(id).classList.add("on"); };
 const admHide = id => { $(id).classList.remove("on"); };
 $("#adm").onclick = () => { $("#admErr").textContent = ""; $("#admPass").value = ""; admOpen("#admKey"); $("#admPass").focus(); };
 $("#admCancel").onclick = () => admHide("#admKey");
+// filtro Loops / Beats: una fila es beat si su columna "Tipo" dice beat (o si el archivo es MP3)
+let admData = [], admKind = "loop";
+const rowKind = r => (String(r[5] || "").toLowerCase() === "beat" || /^mp3/i.test(String(r[4] || ""))) ? "beat" : "loop";
+function admRender(){
+  const rows = admData.filter(r => admKind === "all" || rowKind(r) === admKind);
+  const people = new Set(rows.map(r => String(r[2]).toLowerCase())).size;
+  $("#admSum").textContent = rows.length + " downloads · " + people + " people";
+  const tot = {};
+  rows.forEach(r => { const k = String(r[3]); (tot[k] = tot[k] || { n:0, p:new Set() }).n++; tot[k].p.add(String(r[2]).toLowerCase()); });
+  const order = Object.keys(tot).sort((a,b) => tot[b].n - tot[a].n);
+  $("#admTot").innerHTML = order.map(k => "<tr><td>" + esc(k) + '</td><td class="r">' + tot[k].n + '</td><td class="r">' + tot[k].p.size + "</td></tr>").join("") || '<tr><td colspan="3">No downloads yet.</td></tr>';
+  $("#admRows").innerHTML = rows.map(r => { const dt = new Date(r[0]); return "<tr><td>" + esc(isNaN(dt) ? r[0] : dt.toLocaleString()) + "</td><td>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td><td>" + esc(r[3]) + "</td><td>" + esc(r[4]) + "</td></tr>"; }).join("") || '<tr><td colspan="5">No downloads yet.</td></tr>';
+}
+document.querySelectorAll("#admKind [data-k]").forEach(b => b.onclick = () => { admKind = b.dataset.k; document.querySelectorAll("#admKind [data-k]").forEach(x => x.classList.toggle("on", x === b)); admRender(); });
 function admTab(k){ document.querySelectorAll(".admTabs [data-tab]").forEach(b => { const on = b.dataset.tab === k; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); }); document.querySelectorAll("#admList [data-pane]").forEach(d => d.hidden = d.dataset.pane !== k); }
 document.querySelectorAll(".admTabs [data-tab]").forEach(b => b.onclick = () => admTab(b.dataset.tab));
-$("#admClose").onclick = () => { admHide("#admList"); $("#admRows").innerHTML = ""; };
+$("#admClose").onclick = () => { admHide("#admList"); $("#admRows").innerHTML = ""; admData = []; };
 ["#admKey", "#admList"].forEach(id => $(id).addEventListener("click", e => { if (e.target === $(id)) { admHide(id); if (id === "#admList") $("#admRows").innerHTML = ""; } }));
 $("#admForm").addEventListener("submit", e => {
   e.preventDefault();
@@ -740,16 +758,8 @@ $("#admForm").addEventListener("submit", e => {
     $("#admGo").disabled = false; $("#admPass").value = "";
     if (!d){ $("#admErr").textContent = "Couldn't reach the sheet."; return; }
     if (d.error){ $("#admErr").textContent = d.error === "bloqueado" ? "Too many tries. Wait 15 minutes." : d.error === "sin-clave" ? "No key set in the script yet." : "Wrong key."; return; }
-    const rows = d.rows || [];
-    const people = new Set(rows.map(r => String(r[2]).toLowerCase())).size;
-    $("#admSum").textContent = rows.length + " downloads · " + people + " people";
-    // totales por loop: descargas y personas distintas, en el orden de la lista
-    const tot = {};
-    rows.forEach(r => { const k = String(r[3]); (tot[k] = tot[k] || { n:0, p:new Set() }).n++; tot[k].p.add(String(r[2]).toLowerCase()); });
-    const order = all.filter(t => !t.pin || tot[t.nombre]).map(t => t.nombre).concat(Object.keys(tot).filter(k => !all.some(t => t.nombre === k)));
-    $("#admTot").innerHTML = order.map(k => { const v = tot[k] || { n:0, p:new Set() }; return "<tr><td>" + esc(k) + '</td><td class="r">' + v.n + '</td><td class="r">' + v.p.size + "</td></tr>"; }).join("");
-    admTab("who");
-    $("#admRows").innerHTML = rows.map(r => { const dt = new Date(r[0]); return "<tr><td>" + esc(isNaN(dt) ? r[0] : dt.toLocaleString()) + "</td><td>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td><td>" + esc(r[3]) + "</td><td>" + esc(r[4]) + "</td></tr>"; }).join("") || '<tr><td colspan="5">No downloads yet.</td></tr>';
+    admData = d.rows || [];
+    admTab("who"); admRender();
     admHide("#admKey"); admOpen("#admList");
   });
 });

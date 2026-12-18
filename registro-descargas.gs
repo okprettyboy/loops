@@ -18,7 +18,7 @@ function doGet(e) {
   } else {
     const sh = hoja();
     if (p.action === 'log' && p.loop) {
-      sh.appendRow([new Date(), limpio(p.name, 80), limpio(p.email, 120).toLowerCase(), limpio(p.loop, 120), limpio(p.file, 60)]);
+      sh.appendRow([new Date(), limpio(p.name, 80), limpio(p.email, 120).toLowerCase(), limpio(p.loop, 120), limpio(p.file, 60), limpio(p.tipo || 'loop', 10).toLowerCase()]);
     }
     res = { ok: true };   // los totales ya no son públicos: solo se ven en el panel de la llave
   }
@@ -44,13 +44,15 @@ function hoja() {
   let sh = ss.getSheetByName(HOJA);
   if (!sh) {
     sh = ss.insertSheet(HOJA);
-    sh.appendRow(['Fecha', 'Nombre artístico', 'Correo', 'Loop', 'Archivo']);
+    sh.appendRow(['Fecha', 'Nombre artístico', 'Correo', 'Loop / Beat', 'Archivo', 'Tipo']);
+  } else if (sh.getRange(1, 6).getValue() === '') {
+    sh.getRange(1, 6).setValue('Tipo');   // hojas creadas antes: agrega la columna "Tipo" (loop / beat)
   }
   return sh;
 }
 
 function filas(sh) {
-  return sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, 5).getValues() : [];
+  return sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, 6).getValues() : [];
 }
 
 // lista completa, solo con la clave correcta. Tras 10 intentos fallidos se bloquea 15 minutos.
@@ -67,7 +69,7 @@ function listar(key) {
   }
   cache.remove('fallos');
   const rows = filas(hoja()).map(function (r) {
-    return [r[0] instanceof Date ? r[0].toISOString() : String(r[0]), String(r[1]).replace(/^'/, ''), String(r[2]).replace(/^'/, ''), String(r[3]).replace(/^'/, ''), String(r[4]).replace(/^'/, '')];
+    return [r[0] instanceof Date ? r[0].toISOString() : String(r[0]), String(r[1]).replace(/^'/, ''), String(r[2]).replace(/^'/, ''), String(r[3]).replace(/^'/, ''), String(r[4]).replace(/^'/, ''), String(r[5] || '')];
   }).reverse();
   return { rows: rows };
 }

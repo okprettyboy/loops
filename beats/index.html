@@ -267,7 +267,11 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
 .admT th{position:sticky;top:0;background:var(--soft);font-size:12px;color:var(--mute)}
 .admErr{color:#d33;font-size:13px;min-height:18px;margin-top:8px}
 /* about: texto fijo en el HTML para que buscadores e IA lo lean */
-.about{margin:44px 4px 0;padding-top:22px;border-top:1px solid var(--line);color:var(--mute);font-size:15px;max-width:640px}
+.discCol{align-self:stretch;min-width:0}
+.about{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:start;margin:20px 0 0;padding-top:32px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+.aboutTxt{max-width:640px}
+.aboutImg{width:100%;max-width:380px;height:auto;aspect-ratio:1;border-radius:20px;display:block;margin:0 auto;object-fit:cover}
+@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr);gap:20px}.aboutImg{max-width:260px}}
 .about h2{color:var(--ink);font-size:18px;margin:0 0 8px}
 .about p{margin:0 0 10px}
 .about .aboutLink{color:var(--ink);font-weight:600;text-underline-offset:3px}
@@ -317,9 +321,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,[
 </header>
 
 <main class="wrap">
+  <div class="discCol">
   <div class="discBox" aria-hidden="true">
     <div class="disc" id="disc"><div class="label" id="lbl"></div></div>
     <div class="hole"></div>
+  </div>
   </div>
 
   <section>
@@ -345,15 +351,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,[
         <li class="row"><div class="line"><span class="n">3</span><div><div class="t">heaven falls</div><div class="st">ambient trap beat · 120 BPM · d major</div></div></div></li>
       </ul>
     </div>
-    <section class="about" aria-labelledby="aboutT">
+  </section>
+  <section class="about" aria-labelledby="aboutT">
+    <img class="aboutImg" src="../store/img/okpb_square.webp" alt="Ok Pretty Boy: astronaut with a blue helmet" width="800" height="800" loading="lazy">
+    <div class="aboutTxt">
       <h2 id="aboutT">About Ok Pretty Boy</h2>
       <p>Ok Pretty Boy is an ambient trap producer from Guatemala City. Inspired by Adrian, ADTurnUp, Pi'erre Bourne and Playboi Carti, he makes ethereal pads, violins and bells blended with nostalgic samples: emotional lofi melodies with soft trap drums, made for late nights, studying and long drives.</p>
-      <p>His most played songs include Lone Rain, Star Appeal, astrophilia., Some Memories (with Zuurkey Beatz) and Calmness. He has collaborated with ADTurnUp, Medusa KB, neiren!, Zuurkey Beatz, prod. night, Vita, Kitt Katt, nandooxz, MPM Beats, Purplexed and NIWA 亮.</p>
+      <p>His most played songs include Lone Rain, Star Appeal, astrophilia., Some Memories and Calmness. He has collaborated with ADTurnUp, Medusa KB, neiren!, Zuurkey Beatz, prod. night, Vita, Kitt Katt, nandooxz, MPM Beats, Purplexed and NIWA 亮.</p>
       <h2 style="font-size:18px;margin:18px 0 8px">Download ambient trap beats</h2>
       <p>These free ambient trap beats are for artists: download the MP3 (320 kbps, tagged) right from this page. Free for non-profit use with credit "prod. ok pretty boy"; for commercial releases, DM me on Instagram first.</p>
       <p><a class="aboutLink" href="../">Need loops &amp; MIDI? →</a></p>
       <p><a class="aboutLink" href="../ambient-trap/">What is ambient trap? →</a></p>
-    </section>
+    </div>
   </section>
 </main>
 

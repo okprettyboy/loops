@@ -124,6 +124,16 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
 .cross+.cross{margin-left:16px}
 @media(max-width:640px){.cross+.cross{display:flex;margin-left:0;width:max-content}}
 .pin{font-size:11px;font-weight:700;background:var(--ink);color:var(--bg);border-radius:6px;padding:1px 6px}
+/* estados: reservado / usado (solo avisos, la descarga sigue disponible) */
+.st{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;margin-top:2px}
+.st.res{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.st.used{background:var(--accent);color:#fff}
+.stNote{flex-basis:100%;font-size:14px;color:var(--mute);margin:0 0 2px}
+.dl a.lis{border-color:var(--accent);color:var(--accent)}
+.usedSec{margin-top:30px}
+.usedSec h2{font-size:13px;color:var(--mute);margin:0 4px 6px;font-weight:600}
+.credits{list-style:none;margin:0 4px 8px;padding:0;font-size:14px;color:var(--mute)}
+.credits li{margin:4px 0}.credits b{color:var(--ink)}.credits a{color:var(--accent);font-weight:600;text-underline-offset:3px}
 .eq{display:inline-flex;gap:2px;height:14px;align-items:flex-end}
 .eq i{width:3px;background:var(--ink);animation:eq .8s ease-in-out infinite alternate}
 .eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.55s}
@@ -304,6 +314,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,[
       </div>
     </div>
     <div id="lists"></div>
+    <!-- ✏️ LOOPS USADOS: cuando un loop tenga estado "usado", va aquí como texto fijo (para Google y las IA):
+    <section class="usedSec" id="usedSec" aria-labelledby="usedT">
+      <h2 id="usedT">Used in released songs</h2>
+      <ul class="credits">
+        <li><b>Artista</b> — “Canción” (Feb 2027), made with the loop “nombre” by Ok Pretty Boy. <a href="https://..." target="_blank" rel="noopener">Listen →</a></li>
+      </ul>
+      <ul class="list" id="usedRows"></ul>
+    </section>
+    y su MusicRecording en el JSON-LD de arriba. -->
   </section>
   <section class="about" aria-labelledby="aboutT">
     <img class="aboutImg" src="store/img/okpb_square.webp" alt="Ok Pretty Boy: astronaut with a blue helmet" width="800" height="800" loading="lazy">
@@ -360,6 +379,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,[
   </div>
 </div>
 <div class="toast" id="toast"></div>
+<div class="modal" id="warn" role="alertdialog" aria-modal="true" aria-labelledby="wT" aria-describedby="wP">
+  <div class="box">
+    <h2 id="wT">Heads up</h2>
+    <p id="wP"></p>
+    <div class="acts"><button type="button" class="no" id="wCancel">Cancel</button><button type="button" class="go" id="wOk">Download for practice</button></div>
+  </div>
+</div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT">
   <form class="box" id="form">
     <h2 id="mT">Before you download</h2>
@@ -410,6 +436,9 @@ const CONFIG = {
     { nombre: "MUST CREDIT AND SPLIT", nota: "If you use a loop: credit (prod. ok pretty boy) and split 50/50.", wav: "", preview: "" },
     { nombre: "ok pretty boy tag", nota: "How to use: 1) Load the WAV. 2) Set Mode to Stretch. 3) Optional: trim it so only the \"ok\" plays.", wav: "https://drive.google.com/file/d/1Hi-iJTtIpnCOcUvPEvpj05YgM8t8qsVO/view?usp=drive_link", preview: "" }
   ],
+  /* ESTADO (opcional) de cada loop. Sin "estado" = disponible. La descarga nunca se bloquea.
+     estado: { tipo: "reservado", artista: "Nombre" }
+     estado: { tipo: "usado", artista: "Nombre", cancion: "Título", link: "https://...", fecha: "2027-02" } */
   loops: [
     { nombre: "glow", bpm: 126, tono: "D# other lydian", fecha: "2026-12-22",
       preview: "https://drive.google.com/file/d/1ZZMuNkKPHaSgEUilgxF8m_pQqHCoQZY6/view?usp=drive_link",
@@ -498,7 +527,13 @@ const IC = {
 /* datos: tags fijados primero (sin número), luego loops numerados, más nuevos arriba.
    Con la misma fecha, manda el orden de la lista: agrega los nuevos ARRIBA en CONFIG.loops */
 const pins = CONFIG.tags.map(t => ({...t, pin:true, midis:[]}));
-const loops = [...CONFIG.loops].sort((a,b) => (b.fecha||"").localeCompare(a.fecha||""));
+const stOf = t => (t.estado && t.estado.tipo) || "";
+const stRank = t => ({ reservado:1, usado:2 })[stOf(t)] || 0;   // disponibles, luego reservados, luego usados
+const loops = [...CONFIG.loops].sort((a,b) => stRank(a) - stRank(b) || (b.fecha||"").localeCompare(a.fecha||""));
+const ST_NOTE = {
+  reservado: "This loop is being used in an upcoming song. You can download it to practice, but please don't release music with it.",
+  usado: "Already in a released song. Download for practice only: releasing music with it may get a copyright claim."
+};
 const all = [...pins, ...loops];
 const label = t => t.pin ? t.nombre : [t.nombre, t.bpm, t.tono && t.tono.toLowerCase()].filter(Boolean).join(" , ");
 
@@ -671,10 +706,15 @@ function rowHTML(t, i, n){
   (t.midis||[]).forEach(m => dl.push('<a href="' + esc(dlUrl(m.link)) + '" data-dl data-f="' + esc(("MIDI " + (m.nombre||"")).trim()) + '">' + IC.down + 'MIDI' + (m.nombre ? ' · ' + esc(m.nombre) : '') + '</a>'));
   if (!dl.length && !t.nota) dl.push('<span class="d">No files yet.</span>');
   if (t.nota) dl.unshift('<div class="d" style="flex-basis:100%;font-size:14px">' + esc(t.nota) + '</div>');
+  const st = stOf(t), ea = t.estado || {};
+  if (st === "usado" && ea.link) dl.push('<a class="lis" href="' + esc(ea.link) + '" target="_blank" rel="noopener">' + IC.play + 'Listen to the song</a>');
+  if (ST_NOTE[st]) dl.unshift('<p class="stNote">' + esc(ST_NOTE[st]) + '</p>');
+  const badge = st === "reservado" ? '<div class="d"><span class="st res">Reserved for ' + esc(ea.artista || "an artist") + '</span></div>'
+    : st === "usado" ? '<div class="d"><span class="st used">Used by ' + esc(ea.artista || "an artist") + '</span></div>' : '';
   return '<li class="row' + (i===cur?' playing':'') + (i===openIdx?' open':'') + (au.paused?' paused':'') + '" data-i="' + i + '">' +
     '<div class="line" data-row role="button" tabindex="0" aria-expanded="' + (i===openIdx) + '">' +
       '<span class="n">' + (i===cur ? '<span class="eq"><i></i><i></i><i></i></span>' : (t.pin ? '' : n)) + '</span>' +
-      '<div><div class="t">' + esc(label(t)) + '</div>' + (t.pin ? '<div class="d"><span class="pin">PINNED</span></div>' : '') + '</div>' +
+      '<div><div class="t">' + esc(label(t)) + '</div>' + (t.pin ? '<div class="d"><span class="pin">PINNED</span></div>' : badge) + '</div>' +
       '<span class="c hm dt">' + esc(fdate(t.fecha)) + '</span>' +
       '<span class="c hm">' + ((t.midis||[]).length ? t.midis.length + ' MIDI' : '') + '</span>' +
       '<span class="chev">' + IC.chev + '</span>' +
@@ -687,10 +727,18 @@ function render(){
   const match = t => !q || label(t).toLowerCase().includes(q);
   let html = "";
   const p = pins.map((t,i) => match(t) ? rowHTML(t, i, 0) : "").join("");
-  const l = loops.map((t,j) => match(t) ? rowHTML(t, pins.length + j, j + 1) : "").join("");
+  const l = loops.map((t,j) => match(t) && stOf(t) !== "usado" ? rowHTML(t, pins.length + j, j + 1) : "").join("");
+  const u = loops.map((t,j) => match(t) && stOf(t) === "usado" ? rowHTML(t, pins.length + j, j + 1) : "").join("");
   if (p) html += '<div class="sec">Pinned</div><ul class="list">' + p + '</ul>';
   if (l) html += colh + '<ul class="list">' + l + '</ul>';
-  $("#lists").innerHTML = html || '<div class="empty">Nothing matches “' + esc(query) + '”.</div>';
+  $("#lists").innerHTML = html || (u ? '' : '<div class="empty">Nothing matches “' + esc(query) + '”.</div>');
+  // sección "Used in released songs": si no está escrita en el HTML, se crea aquí (solo si hay loops usados)
+  let sec = $("#usedSec");
+  if (!sec && loops.some(t => stOf(t) === "usado")){
+    $("#lists").insertAdjacentHTML("afterend", '<section class="usedSec" id="usedSec"><h2>Used in released songs</h2><ul class="list" id="usedRows"></ul></section>');
+    sec = $("#usedSec");
+  }
+  if (sec){ $("#usedRows").innerHTML = u; sec.querySelector(".credits") || (sec.hidden = !u); }
 }
 
 function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 2600); }
@@ -756,10 +804,18 @@ let pending = null;
 function download(i, url, file){
   const t = all[i];
   // primero se guarda el registro en la hoja (máx. 3 s) y después empieza la descarga
-  const saved = api({ action:"log", loop:t.nombre, file, name:user.name, email:user.email, tipo:"loop" });
+  const st = { reservado:"reserved", usado:"used" }[stOf(t)] || "";
+  // loops reservados o usados se registran igual, con su estado (tipo "loop-res" / "loop-used")
+  const saved = api({ action:"log", loop:t.nombre, file: st ? file + " · " + st : file, name:user.name, email:user.email, tipo: st ? (st === "used" ? "loop-used" : "loop-res") : "loop" });
   toast("Downloading " + file + "…");
   Promise.race([saved, new Promise(r => setTimeout(r, 3000))]).then(() => { location.href = url; });
 }
+let warnCb = null;
+function warnOpen(msg, cb){ warnCb = cb; $("#wP").textContent = msg; $("#warn").classList.add("on"); $("#wOk").focus(); }
+function warnClose(){ $("#warn").classList.remove("on"); warnCb = null; }
+$("#wCancel").onclick = warnClose;
+$("#wOk").onclick = () => { const cb = warnCb; warnClose(); if (cb) cb(); };
+$("#warn").addEventListener("click", e => { if (e.target.id === "warn") warnClose(); });
 function openModal(){ $("#modal").classList.add("on"); $("#fName").focus(); }
 function closeModal(){ $("#modal").classList.remove("on"); pending = null; }
 $("#form").addEventListener("submit", e => {
@@ -814,7 +870,7 @@ $("#admForm").addEventListener("submit", e => {
     admHide("#admKey"); admOpen("#admList");
   });
 });
-document.addEventListener("keydown", e => { if (e.key === "Escape"){ admHide("#admKey"); if ($("#admList").classList.contains("on")){ admHide("#admList"); $("#admRows").innerHTML = ""; } } });
+document.addEventListener("keydown", e => { if (e.key === "Escape"){ warnClose(); admHide("#admKey"); if ($("#admList").classList.contains("on")){ admHide("#admList"); $("#admRows").innerHTML = ""; } } });
 
 /* eventos */
 function rowClick(row){
@@ -823,19 +879,22 @@ function rowClick(row){
   openIdx = openIdx === i ? -1 : i;
   render();
 }
-$("#lists").addEventListener("click", e => {
+document.querySelector("main").addEventListener("click", e => {
   const row = e.target.closest(".row"); if (!row) return;
   const a = e.target.closest("[data-dl]");
   if (a){
     e.preventDefault();
     const url = a.getAttribute("href"); if (!url){ toast("This file isn't available yet."); return; }
     const p = { i: +row.dataset.i, url, file: a.dataset.f };
-    if (!user){ pending = p; openModal(); } else download(p.i, p.url, p.file);
+    const go = () => { if (!user){ pending = p; openModal(); } else download(p.i, p.url, p.file); };
+    const st = stOf(all[p.i]), key = "opb_ack_" + all[p.i].nombre + "_" + st;
+    if (ST_NOTE[st] && !lsGet(key)){ warnOpen(ST_NOTE[st], () => { try { localStorage.setItem(key, "1"); } catch(e){} go(); }); return; }
+    go();
     return;
   }
   if (e.target.closest("[data-row]")) rowClick(row);
 });
-$("#lists").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-row]")){ e.preventDefault(); rowClick(e.target.closest(".row")); } });
+document.querySelector("main").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-row]")){ e.preventDefault(); rowClick(e.target.closest(".row")); } });
 $("#play").onclick = toggle; $("#bigPlay").onclick = toggle;
 $("#prev").onclick = () => au.currentTime > 3 ? (au.currentTime = 0) : step(-1);
 $("#next").onclick = () => step(1);

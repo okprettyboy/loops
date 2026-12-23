@@ -10,6 +10,7 @@
 <meta property="og:title" content="Free ambient trap drum kits &amp; wallpapers | Ok Pretty Boy">
 <meta property="og:description" content="Free downloads by Ok Pretty Boy: ambient trap drum kits with one-shots, loops, MIDI and presets, plus wallpapers from his albums.">
 <meta property="og:url" content="https://okprettyboy.github.io/loops/store/">
+<meta property="og:image" content="https://okprettyboy.github.io/loops/store/img/hl_square.webp">
 <!-- ✏️ Cuando agregues un producto, agrégalo también aquí para que Google lo lea -->
 <script type="application/ld+json">
 {
@@ -23,8 +24,17 @@
       "name": "Heavenly Language Drumkit",
       "description": "Free ambient trap drum kit by Ok Pretty Boy: 76 one-shots and loops, 39 MIDI files and 34 presets.",
       "brand": { "@type": "Brand", "name": "Ok Pretty Boy" },
+      "image": "https://okprettyboy.github.io/loops/store/img/hl_square.webp",
       "releaseDate": "2025-09-28",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://okprettyboy.github.io/loops/store/#heavenly-language-drumkit" }
+    } },
+    { "@type": "ListItem", "position": 2, "item": {
+      "@type": "Product",
+      "name": "Heavenly Language wallpapers",
+      "description": "Free phone and desktop wallpapers from the album Heavenly Language by Ok Pretty Boy.",
+      "brand": { "@type": "Brand", "name": "Ok Pretty Boy" },
+      "image": "https://okprettyboy.github.io/loops/store/img/hl_square.webp",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://okprettyboy.github.io/loops/store/#wallpapers" }
     } }
   ]
 }
@@ -32,20 +42,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e10);--ink:light-dark(#111114,#f2f2f4);--mute:light-dark(#7a7a82,#8d8d96);--soft:light-dark(#f1f1f3,#1b1b1f);--line:light-dark(#e7e7ea,#26262b);--acc:light-dark(#111114,#f2f2f4);--accInk:light-dark(#fff,#111);
-  --free:#1fa35c;--freeBg:light-dark(#e3f6ea,#123322);--sky1:light-dark(#dcebff,#2a1838);--sky2:light-dark(#ece4ff,#4a2a3f)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08121d);--ink:light-dark(#0b192a,#eaf2fa);--mute:light-dark(#5b7186,#9db0c3);--soft:light-dark(#f1f6fb,#112131);--line:light-dark(#e1e9f1,#1b2d40);--acc:light-dark(#13293d,#c0dffe);--accInk:light-dark(#fff,#0b192a);--hover:light-dark(#e3edf7,#17293c);--accent:light-dark(#2e6fb7,#7fb8ee);--accentSoft:light-dark(#e3f3fc,#12304a);--accHover:light-dark(#1e5976,#d8ecff);--sky:#53beec;
+  --free:light-dark(#1e5976,#9fdcf7);--freeBg:light-dark(#e3f3fc,#12304a);--sky1:#eaf6fd;--sky2:#c0dffe}
 *{box-sizing:border-box;min-width:0}
 html{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;padding-bottom:60px}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit}
-button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:8px}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-radius:8px}
 .wrap{max-width:1000px;margin:0 auto;padding:0 max(3vw,16px)}
 /* pestañas Loops / Beats / Store */
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 0}
-.tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tabs a{height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:12px;background:var(--soft);font-weight:600;font-size:15px;text-decoration:none}
-.tabs a[aria-current]{background:var(--ink);color:var(--bg)}
+.top{padding:18px 0 0}
+.tabs{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.tabs a{height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:12px;background:var(--soft);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
+.tabs a:hover{background:var(--hover)}
+.tabs a[aria-current]{background:var(--acc);color:var(--accInk)}
 .head{margin:26px 0 30px}
 h1{font-size:clamp(30px,5vw,42px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02em}
 .intro{color:var(--mute);margin:10px 0 0;max-width:620px}
@@ -53,7 +64,7 @@ h2.sec{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--
 /* producto */
 .item{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;border:1px solid var(--line);border-radius:20px;padding:20px;scroll-margin-top:16px}
 @media(max-width:760px){.item{grid-template-columns:1fr;gap:18px;padding:16px}.cover{max-width:260px}}
-.cover{aspect-ratio:1;border-radius:14px;overflow:hidden;position:relative;background:linear-gradient(160deg,var(--sky1),var(--sky2) 60%,#e8892b55);display:grid;place-items:center;text-align:center}
+.cover{aspect-ratio:1;border-radius:14px;overflow:hidden;position:relative;background:linear-gradient(160deg,var(--sky1),var(--sky2));display:grid;place-items:center;text-align:center}
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cover .ph{padding:20px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.15;font-size:clamp(20px,3vw,26px)}
 .cover .ph small{display:block;font-size:12px;letter-spacing:.2em;font-weight:600;color:var(--mute);margin-top:8px}
@@ -61,6 +72,7 @@ h2.sec{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--
 .item h3{font-size:clamp(22px,3vw,28px);line-height:1.15;margin:8px 0 6px;letter-spacing:-.01em}
 .meta{color:var(--mute);font-size:14px;display:flex;gap:6px 14px;flex-wrap:wrap}
 .desc{margin:14px 0 0;color:var(--mute)}
+.dlb:hover{background:var(--accHover)}
 .dlb{margin-top:18px;display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 22px;border-radius:14px;background:var(--acc);color:var(--accInk);font-weight:700;font-size:16px;text-decoration:none}
 .dlb svg{width:18px;height:18px}
 .note{color:var(--mute);font-size:13px;margin:8px 0 0}
@@ -76,9 +88,16 @@ summary::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:
 details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
 summary span{color:var(--mute);font-weight:500}
 details .chips{padding:0 14px 14px}
+.walls{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.wall{border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.wall .pic{border-radius:12px;overflow:hidden;background:var(--soft);display:grid;place-items:center;height:200px}
+.wall .pic img{max-width:100%;max-height:200px;width:auto;height:auto;display:block;border-radius:8px}
+.wall h3{font-size:16px;margin:0;line-height:1.25}
+.wall .meta{font-size:13px}
+.wall .dlb{margin-top:auto;height:42px;font-size:14px;padding:0 16px;justify-content:center;border-radius:12px}
 .soon{border:1px dashed var(--line);border-radius:20px;padding:22px;color:var(--mute)}
 .about{margin:44px 4px 0;padding-top:22px;border-top:1px solid var(--line);color:var(--mute);font-size:15px;max-width:640px}
-.about a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+.about a{color:var(--accent);font-weight:600;text-underline-offset:3px}
 /* formulario (el mismo de loops y beats: se pide una sola vez) */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;z-index:30;padding:16px}
 .modal.on{display:grid}
@@ -90,6 +109,7 @@ details .chips{padding:0 14px 14px}
 .box .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
 .box .acts button{height:44px;padding:0 18px;border-radius:12px;font-weight:600}
 .box .go{background:var(--acc);color:var(--accInk)}
+.box .go:hover{background:var(--accHover)}
 .box .no{background:var(--soft)}
 .toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:20;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -118,8 +138,7 @@ details .chips{padding:0 14px 14px}
          data-name = nombre que sale en el registro de descargas; data-file = tipo de archivo -->
     <article class="item" id="heavenly-language-drumkit">
       <div class="cover">
-        <!-- para poner la portada: <img src="https://drive.google.com/thumbnail?id=ID_DE_LA_IMAGEN&sz=w800" alt="Heavenly Language Drumkit cover" loading="lazy" width="800" height="800"> -->
-        <div class="ph">Heavenly<br>Language<small>Drumkit</small></div>
+        <img src="img/hl_square.webp" alt="Heavenly Language Drumkit cover: an astronaut with open arms over a blue planet, surrounded by white butterflies" width="800" height="800">
       </div>
       <div>
         <span class="free">FREE</span>
@@ -173,8 +192,35 @@ details .chips{padding:0 14px 14px}
       </div>
     </article>
 
-    <h2 class="sec">Wallpapers</h2>
-    <div class="soon">Coming soon: phone and desktop wallpapers from the albums, free to download.</div>
+    <h2 class="sec" id="wallpapers">Wallpapers</h2>
+    <!-- ✏️ WALLPAPER: copia un bloque <article class="wall">; la imagen completa va en wallpapers/ y la miniatura en img/ -->
+    <div class="walls">
+      <article class="wall">
+        <div class="pic"><img src="img/hl_square.webp" alt="Heavenly Language, album cover · square" loading="lazy"></div>
+        <div><span class="free">FREE</span><h3 style="margin-top:6px">Heavenly Language</h3><div class="meta">Album cover · square</div><div class="meta">PNG · 3000×3000 · 6.9 MB</div></div>
+        <a class="dlb" href="wallpapers/heavenly-language-square.png" download data-dl data-name="Heavenly Language — Album cover · square" data-file="Wallpaper HL square"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11m0 0 5-5m-5 5-5-5M5 20h14"/></svg>Download</a>
+      </article>
+      <article class="wall">
+        <div class="pic"><img src="img/hl_portrait.webp" alt="Heavenly Language, phone wallpaper · vertical" loading="lazy"></div>
+        <div><span class="free">FREE</span><h3 style="margin-top:6px">Heavenly Language</h3><div class="meta">Phone wallpaper · vertical</div><div class="meta">JPG · 576×1024 · 0.3 MB</div></div>
+        <a class="dlb" href="wallpapers/heavenly-language-portrait.jpg" download data-dl data-name="Heavenly Language — Phone wallpaper · vertical" data-file="Wallpaper HL portrait"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11m0 0 5-5m-5 5-5-5M5 20h14"/></svg>Download</a>
+      </article>
+      <article class="wall">
+        <div class="pic"><img src="img/hl_header.webp" alt="Heavenly Language, desktop wallpaper · wide" loading="lazy"></div>
+        <div><span class="free">FREE</span><h3 style="margin-top:6px">Heavenly Language</h3><div class="meta">Desktop wallpaper · wide</div><div class="meta">PNG · 2660×1140 · 2.3 MB</div></div>
+        <a class="dlb" href="wallpapers/heavenly-language-header.png" download data-dl data-name="Heavenly Language — Desktop wallpaper · wide" data-file="Wallpaper HL header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11m0 0 5-5m-5 5-5-5M5 20h14"/></svg>Download</a>
+      </article>
+      <article class="wall">
+        <div class="pic"><img src="img/okpb_square.webp" alt="Ok Pretty Boy · Dec 2026, profile picture · square" loading="lazy"></div>
+        <div><span class="free">FREE</span><h3 style="margin-top:6px">Ok Pretty Boy · Dec 2026</h3><div class="meta">Profile picture · square</div><div class="meta">PNG · 1254×1254 · 2.1 MB</div></div>
+        <a class="dlb" href="wallpapers/okprettyboy-dec-2026-square.png" download data-dl data-name="Ok Pretty Boy · Dec 2026 — Profile picture · square" data-file="Wallpaper OKPB square"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11m0 0 5-5m-5 5-5-5M5 20h14"/></svg>Download</a>
+      </article>
+      <article class="wall">
+        <div class="pic"><img src="img/okpb_header.webp" alt="Ok Pretty Boy · Dec 2026, desktop wallpaper · wide" loading="lazy"></div>
+        <div><span class="free">FREE</span><h3 style="margin-top:6px">Ok Pretty Boy · Dec 2026</h3><div class="meta">Desktop wallpaper · wide</div><div class="meta">PNG · 2660×1440 · 6.3 MB</div></div>
+        <a class="dlb" href="wallpapers/okprettyboy-dec-2026-header.png" download data-dl data-name="Ok Pretty Boy · Dec 2026 — Desktop wallpaper · wide" data-file="Wallpaper OKPB header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11m0 0 5-5m-5 5-5-5M5 20h14"/></svg>Download</a>
+      </article>
+    </div>
 
     <section class="about" aria-labelledby="aboutT">
       <h2 id="aboutT" style="color:var(--ink);font-size:18px;margin:0 0 8px">About these downloads</h2>
@@ -215,12 +261,16 @@ function download(p){
   const saved = log({ action:"log", loop:p.name, file:p.file, name:user.name, email:user.email, tipo:"store" });
   toast("Downloading " + p.name + "…");
   // primero se guarda el registro (máx. 3 s) y después empieza la descarga
-  Promise.race([saved, new Promise(r => setTimeout(r, 3000))]).then(() => { location.href = p.url; });
+  Promise.race([saved, new Promise(r => setTimeout(r, 3000))]).then(() => {
+    if (!p.save){ location.href = p.url; return; }
+    // imágenes: se guardan como archivo en vez de abrirse en otra pestaña
+    const a = document.createElement("a"); a.href = p.url; a.download = p.save; document.body.appendChild(a); a.click(); a.remove();
+  });
 }
 document.addEventListener("click", e => {
   const a = e.target.closest("[data-dl]"); if (!a) return;
   e.preventDefault();
-  const p = { url:a.href, name:a.dataset.name, file:a.dataset.file };
+  const p = { url:a.href, name:a.dataset.name, file:a.dataset.file, save:a.hasAttribute("download") ? a.href.split("/").pop() : "" };
   if (!user){ pending = p; $("#modal").classList.add("on"); $("#fName").focus(); } else download(p);
 });
 const closeModal = () => { $("#modal").classList.remove("on"); pending = null; };

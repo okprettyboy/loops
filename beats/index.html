@@ -52,7 +52,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Página de beats: igual que loops, con acento morado, MP3 320 con tag y video de YouTube por beat */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e10);--ink:light-dark(#111114,#f2f2f4);--mute:light-dark(#7a7a82,#8d8d96);--soft:light-dark(#f1f1f3,#1b1b1f);--line:light-dark(#e7e7ea,#26262b);--acc:light-dark(#111114,#f2f2f4);--accInk:light-dark(#fff,#111)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08121d);--ink:light-dark(#0b192a,#eaf2fa);--mute:light-dark(#5b7186,#9db0c3);--soft:light-dark(#f1f6fb,#112131);--line:light-dark(#e1e9f1,#1b2d40);--acc:light-dark(#13293d,#c0dffe);--accInk:light-dark(#fff,#0b192a);--hover:light-dark(#e3edf7,#17293c);--accent:light-dark(#2e6fb7,#7fb8ee);--accentSoft:light-dark(#e3f3fc,#12304a);--accHover:light-dark(#1e5976,#d8ecff);--sky:#53beec;--player:#0b192a}
 *{box-sizing:border-box;min-width:0}
 html{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:120px}
@@ -127,7 +127,7 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
 .keys .kr{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .keys .kl{width:44px;font-size:12px;color:var(--mute)}
 .keys button{min-width:36px;height:30px;padding:0 9px;border-radius:999px;background:var(--soft);font-weight:600;font-size:13px}
-.keys button.on{background:#7b4fd6;color:#fff}
+.keys button.on{background:var(--accentSoft);color:var(--accent)}
 .keys button:disabled{opacity:.3;cursor:default}
 .colh button{font:inherit;color:inherit;text-align:right;padding:0;background:none;cursor:pointer}
 .colh button.on{color:var(--ink);font-weight:700}
@@ -165,7 +165,7 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
 .dl a{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px;font-weight:600}
 .dl a:hover{border-color:var(--ink)}
 .dl a svg{width:16px;height:16px}
-.dl a.wav{background:#7b4fd6;color:#fff;border-color:#7b4fd6}
+.dl a.wav{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
 .empty{color:var(--mute);padding:30px 6px}
 @media(max-width:520px){.dl{padding-left:10px}}
 
@@ -268,6 +268,30 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
 .about .aboutLink{color:var(--ink);font-weight:600;text-underline-offset:3px}
 .toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:20;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ===== paleta azul (diseño dic 2026): azul noche + un solo acento cobalto ===== */
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,[data-row]:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.line:hover{background:var(--hover)}
+.big:hover,.box .go:hover{background:var(--accHover)}
+.soc button:hover,.ico:hover{background:var(--hover)}
+.cross,.about .aboutLink{color:var(--accent)}
+.pin{background:#13293d!important;color:#fff!important}
+.label{background:linear-gradient(135deg,#c0dffe,#53beec)}
+.bar{background:var(--player)!important}
+.bb:hover,.bb.on,.pit:hover,.pit.mod{background:#13293d!important}
+.vmode{background:#13293d!important;color:#c0dffe!important}
+.pitPop{background:#13293d!important;border-color:#1e5976!important}
+.pitRow button{background:#1e5976!important}
+.pitRow input{accent-color:var(--sky)}
+#vol::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--sky) var(--p),#2a3d52 var(--p))}
+#vol::-moz-range-track{background:#2a3d52}
+#vol::-moz-range-progress{background:var(--sky)}
+#vol:focus-visible{outline-color:var(--sky)}
+/* pestañas Loops / Beats / Store (centradas, iguales en las 3 páginas) */
+.tabs{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:4px auto 0;padding:0 16px}
+.tabs a{height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:12px;background:var(--soft);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
+.tabs a:hover{background:var(--hover)}
+.tabs a[aria-current]{background:var(--acc);color:var(--accInk)}
 </style>
 </head>
 <body>
@@ -283,6 +307,7 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
   <button class="ico" id="link" aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button>
   </div>
 </header>
+<nav class="tabs" aria-label="Sections"><a href="../">Loops</a><a href="../beats/" aria-current="page">Beats</a><a href="../store/">Store</a></nav>
 
 <main class="wrap">
   <div class="discBox" aria-hidden="true">
@@ -397,7 +422,7 @@ const CONFIG = {
   apiKey: "AIzaSyAM04OekSbwO1R4sxf5T95HFq8r1zPG5EA",             // clave de Google (para que suene el audio desde Drive)
   registro: "https://script.google.com/macros/s/AKfycbzC3Mc3QLvdCwULz1cnM4IFXf9CbRsA9qjAVz2QnCM515jJYcpy26O__HwCsw9Xn3Q1/exec",           // URL del Apps Script (registro de descargas + contadores)
   portada: "",            // enlace de Drive de una imagen (opcional)
-  vinilo: "Purple",       // color inicial del disco pequeño: Blue, Yellow, Red, Black, White, Purple, Green, Pink
+  vinilo: "Blue",         // color inicial del disco pequeño: Blue, Yellow, Red, Black, White, Purple, Green, Pink
   // botones bajo el título (reemplazan el linktree), en este orden
   redes: [
     { boton: "Listen to me", links: [
@@ -575,17 +600,17 @@ const VMODES = [
   // LINE: onda continua rellena (como en un DAW), en lugar del osciloscopio
   { id:"overview",   label:"LINE", name:"Line",        opts:{ waveStyle:"fill", metric:"peak", curve:1.4, dimAlpha:0.32, glow:0, alpha:1 } },
   // SPEC: espectrograma de todo el loop, se va pintando de blanco
-  { id:"sgOverview", label:"SPEC", name:"Spectrogram", opts:{ sgMap:"mono", bands:64, dimAlpha:0.35, glow:0, alpha:1, sgContrast:0.8 } }
+  { id:"sgOverview", label:"SPEC", name:"Spectrogram", opts:{ sgMap:"color", bands:64, dimAlpha:0.35, glow:0, alpha:1, sgContrast:0.8 } }
 ];
 const lsGet = k => { try { return localStorage.getItem(k); } catch(e){ return null; } };
 let vIdx = Math.max(0, VMODES.findIndex(m => m.label === lsGet("opb_vmode")));
-const vis = window.WaveKit ? WaveKit.createVisualizer($("#wave"), null, { color:"#f2f2f4", ...VMODES[vIdx].opts, mode:VMODES[vIdx].id }) : null;
+const vis = window.WaveKit ? WaveKit.createVisualizer($("#wave"), null, { color:"#53beec", ...VMODES[vIdx].opts, mode:VMODES[vIdx].id }) : null;
 function setVMode(i){
   vIdx = (i + VMODES.length) % VMODES.length; const m = VMODES[vIdx];
   if (vis) vis.set({ ...DEF_OPTS, ...m.opts, mode:m.id });
   $("#vmode").textContent = m.label; try { localStorage.setItem("opb_vmode", m.label); } catch(e){}
 }
-const DEF_OPTS = window.WaveKit ? { ...WaveKit.DEFAULTS, color:"#f2f2f4" } : {};
+const DEF_OPTS = window.WaveKit ? { ...WaveKit.DEFAULTS, color:"#53beec" } : {};
 setVMode(vIdx);
 $("#vmode").onclick = () => { setVMode(vIdx + 1); toast(VMODES[vIdx].name); };
 

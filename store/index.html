@@ -79,6 +79,12 @@ h2.sec{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--
 .meta{color:var(--mute);font-size:14px;display:flex;gap:6px 14px;flex-wrap:wrap}
 .desc{margin:14px 0 0;color:var(--mute)}
 .dlb:hover{background:var(--accHover)}
+.dlRow{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.dlRow .dlb{margin-top:0;height:auto;min-height:54px;padding:8px 20px;text-align:left}
+.dlb span{display:flex;flex-direction:column;line-height:1.2}
+.dlb small{font-weight:500;font-size:12px;opacity:.75;margin-top:2px}
+.dlb.alt{background:var(--soft);color:var(--ink)}
+.dlb.alt:hover{background:var(--hover)}
 .dlb{margin-top:18px;display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 22px;border-radius:14px;background:var(--acc);color:var(--accInk);font-weight:700;font-size:16px;text-decoration:none}
 .dlb svg{width:18px;height:18px}
 .note{color:var(--mute);font-size:13px;margin:8px 0 0}
@@ -149,10 +155,13 @@ details .chips{padding:0 14px 14px}
       <div>
         <span class="free">FREE</span>
         <h3>Heavenly Language Drumkit</h3>
-        <div class="meta"><span>Released Sep 28, 2025</span><span>RAR · 165 MB</span><span>149 files</span></div>
+        <div class="meta"><span>Released Sep 28, 2025</span><span>149 files (FL Studio)</span><span>121 files (FL Mobile)</span></div>
         <p class="desc">The drum kit made alongside the album <em>Heavenly Language</em>: soft 808s, airy hi-hats and claps, plus free loops, MIDI and synth presets to start ambient trap beats right away.</p>
-        <a class="dlb" href="https://github.com/okprettyboy/loops/releases/download/drumkit-heavenly-language/Heavenly.Language.Drumkit.@ok_pretty_boy.rar" data-dl data-name="Heavenly Language Drumkit" data-file="Drumkit (RAR)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11m0 0 5-5m-5 5-5-5M5 20h14"/></svg>Download free</a>
-        <p class="note">Unzip it with WinRAR or 7-Zip (Windows) or The Unarchiver (Mac).</p>
+        <div class="dlRow">
+          <a class="dlb" href="https://github.com/okprettyboy/loops/releases/download/drumkit-heavenly-language/Heavenly.Language.Drumkit.@ok_pretty_boy.rar" data-dl data-name="Heavenly Language Drumkit" data-file="Drumkit (RAR)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11m0 0 5-5m-5 5-5-5M5 20h14"/></svg><span>Download free<small>FL Studio · RAR · 165 MB</small></span></a>
+          <a class="dlb alt" href="https://drive.usercontent.google.com/download?id=1XCmZFTgp9rWeF37pt3WN0LvTT5wkKL7W&export=download&confirm=t" data-dl data-name="Heavenly Language Drumkit" data-file="Drumkit Mobile (ZIP)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11m0 0 5-5m-5 5-5-5M5 20h14"/></svg><span>FL Studio Mobile<small>ZIP · 91 MB · no presets</small></span></a>
+        </div>
+        <p class="note">PC / Mac: unzip the RAR with WinRAR, 7-Zip or The Unarchiver. FL Studio Mobile: the ZIP has the same sounds, loops and MIDIs, without presets (they don't work in FL Mobile).</p>
 
         <div class="inside">
           <h4>Sounds &amp; loops (76)</h4>

@@ -116,6 +116,8 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
 .t{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .d{color:var(--mute);font-size:13px;display:flex;gap:8px;flex-wrap:wrap}
 .cross{display:inline-flex;margin-top:10px;font-weight:600;color:var(--ink);text-underline-offset:3px}
+.cross+.cross{margin-left:16px}
+@media(max-width:640px){.cross+.cross{display:flex;margin-left:0;width:max-content}}
 .pin{font-size:11px;font-weight:700;background:var(--ink);color:var(--bg);border-radius:6px;padding:1px 6px}
 .eq{display:inline-flex;gap:2px;height:14px;align-items:flex-end}
 .eq i{width:3px;background:var(--ink);animation:eq .8s ease-in-out infinite alternate}
@@ -258,6 +260,7 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
         <h1 id="title">okprettyboy loops</h1>
         <div class="meta" id="meta"></div>
         <a class="cross" href="beats/">Looking for full beats? →</a>
+        <a class="cross" href="store/">Free drum kits →</a>
       </div>
       <div class="ctl">
         <button class="sh" id="shuf" aria-label="Shuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
@@ -311,10 +314,10 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0;font-weight:700;lett
   <div class="box wide">
     <div class="admHead"><h2 id="lT">Downloads</h2><button type="button" id="admClose">Close</button></div>
     <div class="admTabs" role="tablist"><button type="button" role="tab" class="on" data-tab="who" aria-selected="true">Downloads</button><button type="button" role="tab" data-tab="tot" aria-selected="false">Per item</button></div>
-    <div class="admTabs" id="admKind"><button type="button" data-k="all">All</button><button type="button" data-k="loop" class="on">Loops</button><button type="button" data-k="beat">Beats</button></div>
+    <div class="admTabs" id="admKind"><button type="button" data-k="all">All</button><button type="button" data-k="loop" class="on">Loops</button><button type="button" data-k="beat">Beats</button><button type="button" data-k="store">Store</button></div>
     <p id="admSum"></p>
-    <div class="admScroll" data-pane="who"><table class="admT"><thead><tr><th>Date</th><th>Artist name</th><th>Email</th><th>Loop / Beat</th><th>File</th></tr></thead><tbody id="admRows"></tbody></table></div>
-    <div class="admScroll" data-pane="tot" hidden><table class="admT"><thead><tr><th>Loop / Beat</th><th class="r">Downloads</th><th class="r">People</th></tr></thead><tbody id="admTot"></tbody></table></div>
+    <div class="admScroll" data-pane="who"><table class="admT"><thead><tr><th>Date</th><th>Artist name</th><th>Email</th><th>Item</th><th>File</th></tr></thead><tbody id="admRows"></tbody></table></div>
+    <div class="admScroll" data-pane="tot" hidden><table class="admT"><thead><tr><th>Item</th><th class="r">Downloads</th><th class="r">People</th></tr></thead><tbody id="admTot"></tbody></table></div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -738,7 +741,9 @@ $("#adm").onclick = () => { $("#admErr").textContent = ""; $("#admPass").value =
 $("#admCancel").onclick = () => admHide("#admKey");
 // filtro Loops / Beats: una fila es beat si su columna "Tipo" dice beat (o si el archivo es MP3)
 let admData = [], admKind = "loop";
-const rowKind = r => (String(r[5] || "").toLowerCase() === "beat" || /^mp3/i.test(String(r[4] || ""))) ? "beat" : "loop";
+const rowKind = r => { const t = String(r[5] || "").toLowerCase(), f = String(r[4] || "");
+  if (t === "store" || /^(drum ?kit|wallpaper)/i.test(f)) return "store";   // tienda gratis: drum kits y wallpapers
+  return (t === "beat" || /^mp3/i.test(f)) ? "beat" : "loop"; };
 function admRender(){
   const rows = admData.filter(r => admKind === "all" || rowKind(r) === admKind);
   const people = new Set(rows.map(r => String(r[2]).toLowerCase())).size;

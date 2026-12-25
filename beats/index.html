@@ -88,6 +88,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
  box-shadow:0 30px 60px -20px rgba(0,0,0,.45),inset 0 0 0 6px #0a0a0b}
 .disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 12%,rgba(255,255,255,.13) 17%,transparent 24% 60%,rgba(255,255,255,.08) 66%,transparent 74%)}
 .disc.on{animation-play-state:running}
+/* brillo detrás del disco: solo se ve con la música sonando; late una vez por compás (--bar) */
+.discBox::before{content:"";position:absolute;inset:-13%;border-radius:50%;background:radial-gradient(circle,rgba(83,190,236,.85) 0 56%,rgba(46,111,183,.34) 63%,transparent 71%);opacity:0;transition:opacity .8s}
+.discBox.on::before{opacity:.5;animation:glow var(--bar,2s) ease-in-out infinite}
+@keyframes glow{0%,100%{transform:scale(.95)}35%{transform:scale(1.03)}}
 .label{position:absolute;inset:31%;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#b79cff,#e6dcff);display:grid;place-items:center;z-index:1}
 .label img{width:100%;height:100%;object-fit:cover}
 .label span{font-weight:700;font-size:clamp(12px,2.4vw,17px);color:#222;text-align:center;padding:10px;line-height:1.1}
@@ -651,6 +655,8 @@ requestAnimationFrame(frame);
 
 /* pitch / velocidad estilo vinilo: ±5 semitonos cambian tono y velocidad juntos */
 let semis = 0;
+// duración de un compás del track que suena, con el pitch incluido
+function setBar(){ const b = cur >= 0 && all[cur] && all[cur].bpm; document.querySelector(".discBox").style.setProperty("--bar", (240 / ((b || 120) * Math.pow(2, semis / 12))).toFixed(3) + "s"); }
 function applyPitch(){
   const r = Math.pow(2, semis / 12);
   au.playbackRate = r;   // Web Audio: cambia sin cortar el sonido
@@ -659,6 +665,7 @@ function applyPitch(){
   $("#pit").classList.toggle("mod", semis !== 0);
   $("#pitVal").textContent = txt + " st";
   $("#pitR").value = semis;
+  setBar();
 }
 function setPitch(v){ semis = Math.max(-5, Math.min(5, Math.round(v))); applyPitch(); }
 let pitLast = 0, pitTimer = 0;
@@ -789,6 +796,7 @@ function step(d){
 }
 function sync(){
   const on = !au.paused;
+  document.querySelector(".discBox").classList.toggle("on", on); setBar();
   $("#disc").classList.toggle("on", on); $("#mini").classList.toggle("on", on);
   $("#play").innerHTML = on ? IC.pause : IC.play; $("#bigPlay").innerHTML = on ? IC.pause : IC.play;
   document.querySelectorAll(".row").forEach(r => r.classList.toggle("paused", !on));

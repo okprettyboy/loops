@@ -62,6 +62,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .tabs{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
 .tabs a{height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:12px;background:var(--soft);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
 .tabs a:hover{background:var(--hover)}
+@media(max-width:420px){.tabs{gap:5px}.tabs a{padding:0 clamp(9px,3.4vw,15px);font-size:14px}}
 .tabs a[aria-current]{background:var(--acc);color:var(--accInk)}
 /* cabecera: seda azul (la cabecera de Ok Pretty Boy, dic 2026) con un velo oscuro para que el texto se lea */
 .head{margin:22px 0 30px;position:relative;overflow:hidden;border-radius:24px;padding:clamp(34px,6vw,64px) clamp(20px,4vw,44px);background:#0b192a;color:#fff;isolation:isolate}
@@ -141,6 +142,7 @@ details .chips{padding:0 14px 14px}
       <a href="../">Loops</a>
       <a href="../beats/">Beats</a>
       <a href="./" aria-current="page">Store</a>
+      <a href="../playlists/">Playlists</a>
     </nav>
   </header>
 

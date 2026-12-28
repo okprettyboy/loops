@@ -62,8 +62,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17.5px/1.68 Figtree,sys
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
 .top{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 55%,var(--sky3) 100%);padding:22px 20px 56px}
-.nav{max-width:680px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600}
-.nav a{text-decoration:none;padding:8px 14px;border-radius:999px;background:color-mix(in srgb,var(--bg) 70%,transparent)}
+/* pestañas del sitio (iguales a las de loops, beats y store) */
+.tabs{position:relative;z-index:1;display:flex;justify-content:center;gap:6px;margin:0 auto}
+.tabs a{height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:12px;background:color-mix(in srgb,var(--bg) 72%,transparent);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
+.tabs a:hover{background:var(--bg)}
+@media(max-width:420px){.tabs{gap:5px}.tabs a{padding:0 clamp(9px,3.4vw,15px);font-size:14px}}
+.tabs a[aria-current]{background:light-dark(#13293d,#c0dffe);color:light-dark(#fff,#0b192a)}
 .hero{position:relative;z-index:1;max-width:680px;margin:56px auto 0}
 h1{font-size:clamp(36px,7vw,54px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px}
 .by{color:var(--mute);margin:0;font-size:17px}
@@ -73,6 +77,7 @@ h1{font-size:clamp(36px,7vw,54px);line-height:1.08;letter-spacing:-.02em;margin:
 .f1{width:46px;right:12%;top:26px;opacity:.35;transform:rotate(14deg)}
 .f2{width:30px;right:28%;top:92px;opacity:.22;transform:rotate(-12deg)}
 .f3{width:24px;left:6%;bottom:22px;opacity:.18;transform:rotate(8deg)}
+@media(max-width:480px){.f1{top:74px}.f2{top:82px;right:46%}}
 @media(prefers-reduced-motion:no-preference){.fly{animation:drift 9s ease-in-out infinite alternate}.f2{animation-duration:11s}.f3{animation-duration:13s}}
 @keyframes drift{to{translate:0 -8px}}
 main{max-width:680px;margin:0 auto;padding:8px 20px 80px}
@@ -122,9 +127,7 @@ details p{padding:0 2px 6px;color:var(--mute)}
   <span class="fly f1" aria-hidden="true"><svg viewBox="0 0 64 52"><path fill="currentColor" d="M32 14c-3-8-12-14-22-13C3 2 0 8 3 15c3 8 11 11 19 12-7 2-13 8-12 15 1 6 8 9 14 5 4-3 7-8 8-13 1 5 4 10 8 13 6 4 13 1 14-5 1-7-5-13-12-15 8-1 16-4 19-12 3-7 0-13-7-14-10-1-19 5-22 13z"/><path fill="var(--bg)" opacity=".55" d="M31 16h2v26h-2z"/></svg></span>
   <span class="fly f2" aria-hidden="true"><svg viewBox="0 0 64 52"><path fill="currentColor" d="M32 14c-3-8-12-14-22-13C3 2 0 8 3 15c3 8 11 11 19 12-7 2-13 8-12 15 1 6 8 9 14 5 4-3 7-8 8-13 1 5 4 10 8 13 6 4 13 1 14-5 1-7-5-13-12-15 8-1 16-4 19-12 3-7 0-13-7-14-10-1-19 5-22 13z"/></svg></span>
   <span class="fly f3" aria-hidden="true"><svg viewBox="0 0 64 52"><path fill="currentColor" d="M32 14c-3-8-12-14-22-13C3 2 0 8 3 15c3 8 11 11 19 12-7 2-13 8-12 15 1 6 8 9 14 5 4-3 7-8 8-13 1 5 4 10 8 13 6 4 13 1 14-5 1-7-5-13-12-15 8-1 16-4 19-12 3-7 0-13-7-14-10-1-19 5-22 13z"/></svg></span>
-  <nav class="nav" aria-label="Site">
-    <a href="../">← Ok Pretty Boy loops</a>
-  </nav>
+  <nav class="tabs" aria-label="Sections"><a href="../">Loops</a><a href="../beats/">Beats</a><a href="../store/">Store</a><a href="../playlists/">Playlists</a></nav>
   <div class="hero">
     <h1>What is ambient trap?</h1>
     <p class="by">A guide to the genre, by Ok Pretty Boy · <time datetime="2026-12-17">December 2026</time></p>

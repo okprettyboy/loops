@@ -66,7 +66,7 @@ a:hover{text-decoration-thickness:2px}
 .tabs{position:relative;z-index:1;display:flex;justify-content:center;gap:6px;margin:0 auto}
 .tabs a{height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:12px;background:color-mix(in srgb,var(--bg) 72%,transparent);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
 .tabs a:hover{background:var(--bg)}
-@media(max-width:420px){.tabs{gap:5px}.tabs a{padding:0 clamp(9px,3.4vw,15px);font-size:14px}}
+@media(max-width:480px){.tabs{gap:5px;flex-wrap:nowrap}.tabs a{height:38px;padding:0 clamp(8px,3.2vw,14px);font-size:13px;border-radius:11px}}
 .tabs a[aria-current]{background:light-dark(#13293d,#c0dffe);color:light-dark(#fff,#0b192a)}
 .hero{position:relative;z-index:1;max-width:680px;margin:56px auto 0}
 h1{font-size:clamp(36px,7vw,54px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px}
@@ -127,7 +127,7 @@ details p{padding:0 2px 6px;color:var(--mute)}
   <span class="fly f1" aria-hidden="true"><svg viewBox="0 0 64 52"><path fill="currentColor" d="M32 14c-3-8-12-14-22-13C3 2 0 8 3 15c3 8 11 11 19 12-7 2-13 8-12 15 1 6 8 9 14 5 4-3 7-8 8-13 1 5 4 10 8 13 6 4 13 1 14-5 1-7-5-13-12-15 8-1 16-4 19-12 3-7 0-13-7-14-10-1-19 5-22 13z"/><path fill="var(--bg)" opacity=".55" d="M31 16h2v26h-2z"/></svg></span>
   <span class="fly f2" aria-hidden="true"><svg viewBox="0 0 64 52"><path fill="currentColor" d="M32 14c-3-8-12-14-22-13C3 2 0 8 3 15c3 8 11 11 19 12-7 2-13 8-12 15 1 6 8 9 14 5 4-3 7-8 8-13 1 5 4 10 8 13 6 4 13 1 14-5 1-7-5-13-12-15 8-1 16-4 19-12 3-7 0-13-7-14-10-1-19 5-22 13z"/></svg></span>
   <span class="fly f3" aria-hidden="true"><svg viewBox="0 0 64 52"><path fill="currentColor" d="M32 14c-3-8-12-14-22-13C3 2 0 8 3 15c3 8 11 11 19 12-7 2-13 8-12 15 1 6 8 9 14 5 4-3 7-8 8-13 1 5 4 10 8 13 6 4 13 1 14-5 1-7-5-13-12-15 8-1 16-4 19-12 3-7 0-13-7-14-10-1-19 5-22 13z"/></svg></span>
-  <nav class="tabs" aria-label="Sections"><a href="../">Loops</a><a href="../beats/">Beats</a><a href="../store/">Store</a><a href="../playlists/">Playlists</a></nav>
+  <nav class="tabs" aria-label="Sections"><a href="../">Loops</a><a href="../beats/">Beats</a><a href="../store/">Store</a><a href="../playlists/" title="Playlists">Lists</a><a href="../museos/sa2/" title="3D album museum">Rooms</a></nav>
   <div class="hero">
     <h1>What is ambient trap?</h1>
     <p class="by">A guide to the genre, by Ok Pretty Boy · <time datetime="2026-12-17">December 2026</time></p>

@@ -317,6 +317,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,[
 .tabs a[aria-current]{background:var(--acc);color:var(--accInk)}
 
 /* detalles finos */
+.aboutImg,.cover{transition:transform .25s ease-out,box-shadow .25s}
+.aboutImg.tilt,.cover.tilt{transition:transform .08s linear,box-shadow .25s;box-shadow:0 18px 40px -18px rgba(19,41,61,.45)}
 body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 h1,h2,h3{text-wrap:balance}
 p{text-wrap:pretty}
@@ -960,6 +962,20 @@ document.addEventListener("keydown", e => {
 
 render(); sync();
 }
+</script>
+<script>
+/* la imagen se inclina en 3D al pasar el mouse (no en pantallas táctiles ni con "reducir movimiento") */
+if (matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches)
+  document.querySelectorAll(".aboutImg,.cover").forEach(c => {
+    let box = null;
+    c.addEventListener("pointerenter", () => { box = c.getBoundingClientRect(); c.classList.add("tilt"); });
+    c.addEventListener("pointermove", e => {
+      if (!box) return;
+      const x = (e.clientX - box.left) / box.width - .5, y = (e.clientY - box.top) / box.height - .5;
+      c.style.transform = "perspective(800px) rotateX(" + (-y * 9).toFixed(2) + "deg) rotateY(" + (x * 9).toFixed(2) + "deg)";
+    });
+    c.addEventListener("pointerleave", () => { box = null; c.classList.remove("tilt"); c.style.transform = ""; });
+  });
 </script>
 </body>
 </html>

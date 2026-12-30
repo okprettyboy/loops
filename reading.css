@@ -1,0 +1,84 @@
+/* Estilo "museo" para paginas de lectura (guias, noticias, blog).
+   Uso: poner class="reading" en <body> y cargar este archivo DESPUES del <style> de la pagina.
+   Cormorant Garamond italic = titulos y frases · Jost = burbujas y etiquetas · texto largo = el de la pagina */
+.reading{--serif:'Cormorant Garamond',Georgia,serif;--ui:Jost,system-ui,sans-serif;
+ --g1:light-dark(rgba(255,255,255,.78),rgba(255,255,255,.13));--g2:light-dark(rgba(255,255,255,.42),rgba(255,255,255,.05));
+ --gl:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.16));--gh:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.22));
+ --gs:light-dark(rgba(11,25,42,.34),rgba(0,0,0,.7));
+ /* paleta de Ok Pretty Boy: el degradado de 7 colores */
+ --n1:#0B192A;--n2:#143247;--n3:#1E5976;--n4:#008FA7;--n5:#53BEEC;--n6:#C0DFFE;--n7:#EAF6FD;
+ --bg:light-dark(#EAF6FD,#0B192A);--ink:light-dark(#0B192A,#EAF6FD);--mute:light-dark(#3A566A,#A9C8DC);
+ --soft:light-dark(#D6EAFB,#143247);--line:light-dark(rgba(20,50,71,.18),rgba(192,223,254,.18));
+ --sky1:light-dark(#C0DFFE,#143247);--sky2:light-dark(#A9DCF6,#17455d);
+ position:relative;background:none}
+html:has(.reading){background:light-dark(#EAF6FD,#0B192A)}
+.reading::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(60vmax 46vmax at 0% 34%,var(--sky1),transparent 70%),radial-gradient(56vmax 46vmax at 100% 72%,var(--sky2),transparent 70%),var(--bg)}
+.reading h1,.reading h2,.reading .card h3,.reading .sub,.reading summary h3{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0}
+.reading h1{font-size:clamp(50px,12vw,84px);line-height:.98}
+.reading h2{font-size:clamp(36px,8vw,48px);line-height:1.05;margin-top:76px}
+.reading .by{font-family:var(--ui);font-size:16px}
+.reading .top{background:none}
+/* cabecera: de la noche al casi blanco (en modo oscuro vuelve a la noche) */
+.reading::after{content:"";position:absolute;inset:0 0 auto;height:960px;z-index:-1;pointer-events:none;
+ background:linear-gradient(180deg,var(--n1),var(--n2) 17%,var(--n3) 33%,var(--n4) 50%,var(--n5) 67%,var(--n6) 83%,transparent)}
+.reading .hero h1{color:#fff}
+.reading .hero .by{color:var(--n6)}
+.reading .fly{opacity:.75}.reading .f3{opacity:.5}
+@media(prefers-color-scheme:dark){.reading::after{background:linear-gradient(180deg,var(--n1),var(--n2) 22%,var(--n3) 48%,var(--n2) 76%,transparent)}}
+/* vidrio */
+.reading .glass,.reading .one,.reading .card,.reading details{background:linear-gradient(140deg,var(--g1),var(--g2));border:1px solid var(--gl);
+ box-shadow:inset 0 1px 1px var(--gh),0 18px 45px -26px var(--gs)}
+/* frase de apertura */
+.reading .one{border-radius:28px;padding:26px 26px 28px}
+.reading .one h2{font:400 14px/1.4 var(--ui);text-transform:none;letter-spacing:0;color:var(--ink);opacity:.7;margin:0 0 8px}
+.reading .one p{font:italic 400 clamp(25px,5.6vw,33px)/1.24 var(--serif)}
+.reading .one strong{font-weight:400}
+/* dos ideas lado a lado */
+.reading .two{display:grid;gap:14px}
+.reading .two p{margin:0;padding:20px 22px;border-radius:24px;font-size:16.5px;line-height:1.6}
+@media(min-width:760px){.reading .two{grid-template-columns:1fr 1fr;margin-inline:-60px}}
+/* letra capital y parrafo destacado */
+.reading .lead::first-letter{font:italic 400 4.3em/.72 var(--serif);float:left;padding:.09em .1em 0 0}
+.reading .pull{font:italic 400 clamp(24px,5.4vw,31px)/1.28 var(--serif);margin:34px 0;padding-left:22px;border-left:1px solid var(--mute)}
+.reading .pull strong{font-weight:400;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+/* lista del sonido: el concepto grande, la explicacion chica */
+.reading .sound{gap:0;margin-bottom:26px}
+.reading .sound li{display:block;padding:16px 0;border-bottom:1px solid var(--line)}
+.reading .sound li::before{content:none}
+.reading .sound li span{font-family:var(--ui);font-size:16px;color:var(--mute)}
+.reading .sound strong{font:italic 400 27px/1.15 var(--serif);color:var(--ink)}
+/* tarjetas */
+.reading .card{border-radius:24px;padding:20px 20px 16px}
+.reading .card h3{font-size:30px;line-height:1.05}
+.reading .card.pillar h3{font-size:40px}
+.reading .card .tag{font:400 13px/1.3 var(--ui);letter-spacing:0;text-transform:none;background:var(--g1);border:1px solid var(--gl)}
+.reading .chips a{font:400 14px/1.5 var(--ui);background:var(--g1);box-shadow:inset 0 0 0 1px var(--line)}
+.reading .sub{font-size:30px;margin-top:44px}
+/* preguntas */
+.reading details,.reading details:first-of-type{border:1px solid var(--gl);border-radius:22px;margin-bottom:10px;padding:0 20px}
+.reading summary{padding:15px 34px 15px 0}
+.reading summary::after{font-family:var(--ui);font-weight:300;right:0}
+.reading summary h3{font-size:25px;line-height:1.15}
+.reading details p{padding:0 0 8px}
+/* burbuja "now reading" */
+#nowR{position:fixed;left:0;right:0;margin-inline:auto;width:max-content;bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;transform:translateY(12px);opacity:0;visibility:hidden;transition:opacity .3s,transform .3s,visibility .3s;
+ max-width:calc(100% - 24px);display:grid;justify-items:center;gap:8px;font-family:var(--ui)}
+#nowR.on{opacity:1;visibility:visible;transform:none}
+#nowR>button,#nowR ul{color:var(--ink);background:linear-gradient(140deg,light-dark(rgba(255,255,255,.72),rgba(40,40,48,.72)),light-dark(rgba(255,255,255,.42),rgba(20,20,26,.6)));
+ -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid var(--gl);
+ box-shadow:inset 0 1px 1px var(--gh),0 18px 45px -18px light-dark(rgba(19,35,45,.45),#000)}
+#nowR>button{min-height:44px;padding:7px 18px;border-radius:999px;font:400 14px/1.2 var(--ui);cursor:pointer;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#nowR i,#nowR li a{font:italic 400 19px/1.2 var(--serif)}
+#nowR ul{list-style:none;margin:0;padding:8px;border-radius:24px;display:none}
+#nowR.open ul{display:block}
+#nowR li a{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:16px;text-decoration:none;font-size:22px}
+#nowR li a:hover,#nowR li a[aria-current]{background:var(--g1)}
+#nowR button:focus-visible,#nowR a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.reading main{padding-bottom:120px}
+@media(prefers-reduced-motion:reduce){#nowR{transition:none}}
+/* pestañas y primera tarjeta sobre la parte oscura del degradado */
+.reading .top .tabs a{background:rgba(234,246,253,.14);color:#EAF6FD;box-shadow:inset 0 0 0 1px rgba(234,246,253,.22)}
+.reading .top .tabs a:hover{background:rgba(234,246,253,.26)}
+.reading .top .tabs a[aria-current]{background:#C0DFFE;color:#0B192A}
+.reading .one{background:linear-gradient(140deg,light-dark(rgba(234,246,253,.94),rgba(234,246,253,.14)),light-dark(rgba(234,246,253,.74),rgba(234,246,253,.06)))}

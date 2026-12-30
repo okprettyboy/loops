@@ -16,7 +16,11 @@
 <meta property="og:image:alt" content="Cover of Space Atmosphere, Vol. 2 by Ok Pretty Boy">
 <meta property="og:site_name" content="Ok Pretty Boy">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js">
+<link rel="preload" as="script" href="config.js">
+<link rel="preload" as="image" href="cover.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
@@ -260,6 +264,7 @@ canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-acti
 .card0 p{margin:0;font-size:14px;letter-spacing:.02em;opacity:.7}
 button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
 .go{margin-top:22px;background:var(--ink);color:#fff;padding:0 30px;height:50px;border-radius:999px;font-weight:400}
+.go:disabled{opacity:.55;cursor:default}
 button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .hint{font-size:13px;opacity:.6;margin-top:16px}
 #lang{position:fixed;top:calc(12px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));z-index:12;height:40px;min-width:52px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:500;letter-spacing:.04em}
@@ -430,8 +435,17 @@ html:not([lang=es]) .st-es,html[lang=es] .st-en{display:none}
   </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="config.js"></script>
+<script>/* pinta la entrada antes de que llegue el motor 3D */
+{let l='en';try{if(localStorage.getItem('museum-lang')==='es')l='es';}catch(e){}
+const A=AGP.ALBUM,T=AGP.TXT[l],r=document.documentElement.style,q=i=>document.getElementById(i);
+r.setProperty('--ink',A.palette.ink);A.palette.intro.forEach((c,i)=>r.setProperty('--i'+i,c));
+document.querySelectorAll('.aTitle').forEach(e=>e.textContent=A.title);
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t]||'');
+q('coverImg').src=A.cover;q('enter').disabled=true;q('enter').textContent=T.loading||'…';}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
 <script>
 {
 const SONGS=AGP.SONGS,TXT=AGP.TXT,AL=AGP.ARTIST_LINKS,ALB=AGP.ALBUM,LAY=AGP.LAYOUT,PAL=ALB.palette;
@@ -439,6 +453,7 @@ let lang='en';try{if(localStorage.getItem('museum-lang')==='es')lang='es';}catch
 const N=SONGS.length,WH=7.6,FW=2.1,FH=2.8,BD=.12,EYE=1.65,STAND=5.2;
 const FY=3.9,LABY=FY-FH/2-BD-.62,GC=(LABY-.45+FY+FH/2+BD)/2;
 const CLIP_DELAY=AGP.CLIP_DELAY||2.5,D2R=Math.PI/180;
+let ready=false;
 const $=id=>document.getElementById(id);
 const touch=matchMedia('(pointer:coarse)').matches;
 document.title=ALB.title+' — museum';
@@ -460,7 +475,7 @@ const onCircle=(r,a,rad)=>new THREE.Vector3(r.x+Math.sin(a*D2R)*rad,0,r.z-Math.c
 /* ---------- escena ---------- */
 const cv=$('gl');
 const ren=new THREE.WebGLRenderer({canvas:cv,antialias:true});
-ren.setPixelRatio(Math.min(devicePixelRatio,2));
+ren.setPixelRatio(Math.min(devicePixelRatio,touch?1.75:2));
 ren.outputEncoding=THREE.sRGBEncoding;
 ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=1.05;
 const scene=new THREE.Scene();
@@ -537,8 +552,8 @@ function pilaster(pos,look){
 
 /* ---------- cuadros ---------- */
 const loader=new THREE.TextureLoader();
-const cover=loader.load(ALB.cover);cover.encoding=THREE.sRGBEncoding;cover.anisotropy=8;
-const coverMat=new THREE.MeshBasicMaterial({map:cover,toneMapped:false});
+const cover=loader.load(ALB.cover,()=>{coverMat.map=cover;coverMat.color.set(0xffffff);coverMat.needsUpdate=true;});cover.encoding=THREE.sRGBEncoding;cover.anisotropy=8;
+const coverMat=new THREE.MeshBasicMaterial({color:new THREE.Color(PAL.wall),toneMapped:false});
 const edgeMat=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.9});
 function glassSlab(W,D,mat){
  const g=new THREE.Group();
@@ -584,8 +599,8 @@ function build(){
   const glow=new THREE.Mesh(new THREE.PlaneGeometry((FW+2*BD)/.46,(FH+2*BD)/.62),new THREE.MeshBasicMaterial({map:halo,transparent:true,depthWrite:false,toneMapped:false}));glow.position.set(0,FY,.04);
   const fr=new THREE.Mesh(new THREE.BoxGeometry(FW+2*BD,FH+2*BD,.1),frameMat);fr.position.set(0,FY,.22);
   const rv=new THREE.Mesh(new THREE.PlaneGeometry(FW+.05,FH+.05),revealMat);rv.position.set(0,FY,.2705);
-  const tex=loader.load(s.img||ALB.cover);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=8;
-  const art=new THREE.Mesh(new THREE.PlaneGeometry(FW,FH),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));art.position.set(0,FY,.272);
+  const tex=loader.load(s.img||ALB.cover,()=>{art.material.map=tex;art.material.color.set(0xffffff);art.material.needsUpdate=true;});tex.encoding=THREE.sRGBEncoding;tex.anisotropy=8;
+  const art=new THREE.Mesh(new THREE.PlaneGeometry(FW,FH),new THREE.MeshBasicMaterial({color:new THREE.Color(PAL.wall),toneMapped:false}));art.position.set(0,FY,.272);
   const clipM=new THREE.Mesh(new THREE.PlaneGeometry(FW,FH),new THREE.MeshBasicMaterial({transparent:true,opacity:0,toneMapped:false}));clipM.position.set(0,FY,.274);clipM.visible=false;
   const lab=new THREE.Mesh(new THREE.PlaneGeometry(3.4,1),new THREE.MeshBasicMaterial({map:labelTex(s,i),transparent:true,toneMapped:false}));lab.position.set(0,LABY,P.lz);
   const pool=new THREE.Mesh(new THREE.CircleGeometry(1.2,48),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false}));
@@ -639,6 +654,7 @@ function applyLang(){
  $('lang').textContent=T.langBtn;$('lang').setAttribute('aria-label',T.langAria);
  $('prev').setAttribute('aria-label',T.prev);$('next').setAttribute('aria-label',T.next);
  document.querySelectorAll('.x').forEach(b=>b.setAttribute('aria-label',T.close));
+ if(!ready)$('enter').textContent=T.loading||'…';
  if(shown>=0)fillInfo(shown);
  updEsc();
  if(frames.length)relabel();
@@ -652,7 +668,7 @@ function initAudio(){
  try{ac=AC?new AC():null;}catch(e){ac=null;}
  SONGS.forEach(s=>{
   if(!s.audio){tracks.push(null);return;}
-  const el=new Audio(s.audio);el.loop=true;el.preload='auto';el.playsInline=true;
+  const el=new Audio(s.audio);el.loop=true;el.preload='none';el.playsInline=true;
   let g=null;
   if(ac){const src=ac.createMediaElementSource(el);g=ac.createGain();g.gain.value=0;src.connect(g);g.connect(ac.destination);}
   else el.volume=0;
@@ -660,12 +676,13 @@ function initAudio(){
  });
  if(ac&&ac.state==='suspended')ac.resume().catch(()=>{});
 }
+function warm(i){const tr=tracks[(i+N)%N];if(tr&&!tr.warm){tr.warm=true;tr.el.preload='auto';if(tr.el.paused)tr.el.load();}}
 function setVol(i,v,tc){const tr=tracks[i];if(!tr)return;if(tr.g)tr.g.gain.setTargetAtTime(v,ac.currentTime,tc);else tr.el.volume=Math.max(0,Math.min(1,v));}
 function switchTo(i){
  if(i===playing)return;
  if(playing>=0&&tracks[playing]){const old=tracks[playing];setVol(playing,0,.08);const el=old.el;old.stopT=setTimeout(()=>el.pause(),350);}
  playing=i;
- if(i>=0&&tracks[i]){const tr=tracks[i];clearTimeout(tr.stopT);setVol(i,0,.01);const p=tr.el.play();if(p&&p.catch)p.catch(()=>{});}
+ if(i>=0&&tracks[i]){const tr=tracks[i];clearTimeout(tr.stopT);warm(i);setTimeout(()=>warm(i+1),1500);setVol(i,0,.01);const p=tr.el.play();if(p&&p.catch)p.catch(()=>{});}
 }
 
 /* ---------- caminar: zonas, choques y rutas entre salas ---------- */
@@ -696,7 +713,7 @@ function travel(p,y1,p1){
  tw={pts,cum,L,t:0,dur:Math.min(2.1,Math.max(.45,L/13)),y0:yaw,y1,p0:pitch,p1,multi:pts.length>2};
 }
 function faceYaw(from,to){return Math.atan2(-(to.x-from.x),-(to.z-from.z));}
-function goTo(i){i=(i+N)%N;cur=i;const f=frames[i];travel(f.stand,faceYaw(f.stand,f.g.position),f.pitch);}
+function goTo(i){i=(i+N)%N;cur=i;warm(i);const f=frames[i];travel(f.stand,faceYaw(f.stand,f.g.position),f.pitch);}
 function goCenter(){cur=-1;travel(SPAWN,SPAWN_YAW,.1);}
 const atCenter=()=>regionOf(pos)===0&&Math.hypot(pos.x-REG[0].x,pos.z-REG[0].z)<5.5;
 function nearestFrame(){let b=-1,bd=1e9;frames.forEach((f,i)=>{const d=Math.hypot(pos.x-f.stand.x,pos.z-f.stand.z);if(d<bd){bd=d;b=i;}});return{i:b,d:bd};}
@@ -857,10 +874,11 @@ function loop(t){
  ren.render(scene,cam);requestAnimationFrame(loop);
 }
 
-$('enter').onclick=()=>{initAudio();started=true;$('intro').classList.add('gone');updEsc();setTimeout(showTip,1200);setTimeout(()=>showLook(9000),500);};
+$('enter').onclick=()=>{initAudio();warm(0);started=true;$('intro').classList.add('gone');updEsc();setTimeout(showTip,1200);setTimeout(()=>showLook(9000),500);};
+ready=true;$('enter').disabled=false;
 applyLang();
 const fontsReady=document.fonts&&document.fonts.load?Promise.all([document.fonts.load('italic 400 100px "Cormorant Garamond"'),document.fonts.load('400 30px Jost')]).catch(()=>{}):Promise.resolve();
-Promise.race([fontsReady,new Promise(r=>setTimeout(r,1800))]).then(()=>{build();requestAnimationFrame(loop);});
+Promise.race([fontsReady,new Promise(r=>setTimeout(r,1200))]).then(()=>{build();requestAnimationFrame(loop);});
 }
 
 </script>

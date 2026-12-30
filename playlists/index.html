@@ -438,6 +438,12 @@ p{text-wrap:pretty}
 .tabs a::after,.chips a::after{content:"";position:absolute;inset:-3px}
 a:focus-visible,summary:focus-visible{outline:2px solid #2e6fb7;outline-offset:2px;border-radius:8px}
 @media(prefers-color-scheme:dark){a:focus-visible,summary:focus-visible{outline-color:#53beec}}
+/* portada de cada playlist junto a su nombre */
+.cardTop{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center;margin-bottom:14px}
+.cov{width:104px;height:104px;border-radius:18px;object-fit:cover;display:block;box-shadow:0 12px 26px -14px rgba(11,25,42,.6);transition:transform .3s ease-out}
+.reading .cardTop h3{font-size:27px;margin:0}
+@media(min-width:820px){main .cards{margin-inline:-60px}}
+@media(max-width:360px){.cardTop{grid-template-columns:84px minmax(0,1fr);gap:12px}.cov{width:84px;height:84px}.reading .cardTop h3{font-size:24px}}
 </style>
 <link rel="stylesheet" href="../reading.css">
 <link rel="stylesheet" href="../glass.css">
@@ -470,19 +476,19 @@ a:focus-visible,summary:focus-visible{outline:2px solid #2e6fb7;outline-offset:2
     <h2 id="time">By time of day</h2>
     <div class="cards">
       <section class="card">
-        <h3>early morning ambient trap</h3>
+        <div class="cardTop"><img class="cov" src="img/early-morning.webp" alt="early morning ambient trap, playlist cover" width="360" height="360" loading="lazy"><h3>early morning ambient trap</h3></div>
         <p>For sunrise to late morning. Smooth drums, soft pads and bright textures for a calm, focused start.</p>
         <p class="wk">Sorted by title every two weeks</p>
         <div class="chips"><a href="https://open.spotify.com/playlist/1eB18Mf1FknW3Sn92Pautl" target="_blank" rel="noopener">Spotify ↗</a><a href="https://music.apple.com/gt/playlist/early-morning-ambient-trap/pl.u-2aoqL3qCGWy7ZBK" target="_blank" rel="noopener">Apple Music ↗</a></div>
       </section>
       <section class="card">
-        <h3>sunsets ambient trap</h3>
+        <div class="cardTop"><img class="cov" src="img/sunsets.webp" alt="sunsets ambient trap, playlist cover" width="360" height="360" loading="lazy"><h3>sunsets ambient trap</h3></div>
         <p>For golden hour. Ethereal pads, celestial violins and mellow trap beats for unwinding or quiet reflection.</p>
         <p class="wk">New order every week</p>
         <div class="chips"><a href="https://open.spotify.com/playlist/1gNFK8jvHt8WPRxdJTpJhe" target="_blank" rel="noopener">Spotify ↗</a><a href="https://music.apple.com/gt/playlist/sunsets-ambient-trap/pl.u-xlyNjgXtJD6LWRY" target="_blank" rel="noopener">Apple Music ↗</a></div>
       </section>
       <section class="card">
-        <h3>late night ambient trap</h3>
+        <div class="cardTop"><img class="cov" src="img/late-night.webp" alt="late night ambient trap, playlist cover" width="360" height="360" loading="lazy"><h3>late night ambient trap</h3></div>
         <p>For the PM hours. Slow drums, soft pads and quiet textures after a long day.</p>
         <p class="wk">Sorted by title every two weeks</p>
         <div class="chips"><a href="https://open.spotify.com/playlist/0mww8LbF2PRb4oQEJc7XI5" target="_blank" rel="noopener">Spotify ↗</a><a href="https://music.apple.com/gt/playlist/late-night-ambient-trap/pl.u-jV89BKDFD1JLWY5" target="_blank" rel="noopener">Apple Music ↗</a></div>
@@ -492,25 +498,25 @@ a:focus-visible,summary:focus-visible{outline:2px solid #2e6fb7;outline-offset:2
     <h2 id="study">To study or focus</h2>
     <div class="cards">
       <section class="card">
-        <h3>1 exact hour of ambient trap beats</h3>
+        <div class="cardTop"><img class="cov" src="img/1-hour.webp" alt="1 exact hour of ambient trap beats, playlist cover" width="360" height="360" loading="lazy"><h3>1 exact hour of ambient trap beats</h3></div>
         <p>One hour, one work session. Enveloping pads, violins and trap rhythms you can leave running.</p>
         <p class="wk">New order every week</p>
         <div class="chips"><a href="https://open.spotify.com/playlist/57FOMhBetVGjUpzfx93MzU" target="_blank" rel="noopener">Spotify ↗</a><a href="https://music.apple.com/gt/playlist/1-exact-hour-of-ambient-trap-beats/pl.u-GgA52K5to1LBPqN" target="_blank" rel="noopener">Apple Music ↗</a></div>
       </section>
       <section class="card">
-        <h3>2 exact hours of ambient trap beats</h3>
+        <div class="cardTop"><img class="cov" src="img/2-hours.webp" alt="2 exact hours of ambient trap beats, playlist cover" width="360" height="360" loading="lazy"><h3>2 exact hours of ambient trap beats</h3></div>
         <p>The same idea for longer study blocks: two hours without having to choose the next song.</p>
         <p class="wk">New order every week</p>
         <div class="chips"><a href="https://open.spotify.com/playlist/02QsNK4ZsGyIFIo89ADN6x" target="_blank" rel="noopener">Spotify ↗</a><a href="https://music.apple.com/gt/playlist/2-exact-hours-of-ambien-trap-beats/pl.u-8aAVjebIvL52yR8" target="_blank" rel="noopener">Apple Music ↗</a></div>
       </section>
       <section class="card">
-        <h3>chill beats ambient trap by Ok Pretty Boy</h3>
+        <div class="cardTop"><img class="cov" src="img/chill-beats.webp" alt="chill beats ambient trap by Ok Pretty Boy, playlist cover" width="360" height="360" loading="lazy"><h3>chill beats ambient trap by Ok&nbsp;Pretty&nbsp;Boy</h3></div>
         <p>Mellow drums and warm textures. Easygoing instrumentals that stay out of the way.</p>
         <p class="wk">New order every week</p>
         <div class="chips"><a href="https://open.spotify.com/playlist/5nJwVGi2mM6vXl3oqa4wBR" target="_blank" rel="noopener">Spotify ↗</a><a href="https://music.apple.com/gt/playlist/chill-beats-ambient-trap-by-ok-pretty-boy/pl.u-xlyNA72IJD6LWRY" target="_blank" rel="noopener">Apple Music ↗</a></div>
       </section>
       <section class="card">
-        <h3>just ambient by Ok Pretty Boy</h3>
+        <div class="cardTop"><img class="cov" src="img/just-ambient.webp" alt="just ambient by Ok Pretty Boy, playlist cover" width="360" height="360" loading="lazy"><h3>just ambient by Ok&nbsp;Pretty&nbsp;Boy</h3></div>
         <p>No drums at all. Ethereal pads and soft textures for studying, sleeping and slow evenings.</p>
         <p class="wk">New order every week</p>
         <div class="chips"><a href="https://open.spotify.com/playlist/4Njw6UTUf4sYo4YAqpzhRK" target="_blank" rel="noopener">Spotify ↗</a><a href="https://music.apple.com/gt/playlist/just-ambient-ok-pretty-boy/pl.u-GgA5eNVio1LBPqN" target="_blank" rel="noopener">Apple Music ↗</a></div>
@@ -520,25 +526,25 @@ a:focus-visible,summary:focus-visible{outline:2px solid #2e6fb7;outline-offset:2
     <h2 id="sound">By sound</h2>
     <div class="cards">
       <section class="card">
-        <h3>vaportrap by Ok Pretty Boy</h3>
+        <div class="cardTop"><img class="cov" src="img/vaportrap.webp" alt="vaportrap by Ok Pretty Boy, playlist cover" width="360" height="360" loading="lazy"><h3>vaportrap by Ok&nbsp;Pretty&nbsp;Boy</h3></div>
         <p>Nostalgic samples, wide pads and slow trap drums, with slowed and sped up versions included.</p>
         <p class="wk">New order every week</p>
         <div class="chips"><a href="https://open.spotify.com/playlist/3gq3wOwqKFZcLPgOj4gjWn" target="_blank" rel="noopener">Spotify ↗</a><a href="https://music.apple.com/gt/playlist/vaportrap-by-ok-pretty-boy/pl.u-oZylYKgsGlLJrEz" target="_blank" rel="noopener">Apple Music ↗</a></div>
       </section>
       <section class="card">
-        <h3>ethereal ambient trap by Ok Pretty Boy</h3>
+        <div class="cardTop"><img class="cov" src="img/ethereal.webp" alt="ethereal ambient trap by Ok Pretty Boy, playlist cover" width="360" height="360" loading="lazy"><h3>ethereal ambient trap by Ok&nbsp;Pretty&nbsp;Boy</h3></div>
         <p>Floating pads, bells and soft trap drums. The dreamiest, most weightless side of the genre.</p>
         <p class="wk">New order every week</p>
         <div class="chips"><a href="https://open.spotify.com/playlist/0BlQCCgk7zSnFbpSR0jnlk" target="_blank" rel="noopener">Spotify ↗</a><a href="https://music.apple.com/gt/playlist/ethereal-ambient-trap-by-ok-pretty-boy/pl.u-GgA52R6so1LBPqN" target="_blank" rel="noopener">Apple Music ↗</a></div>
       </section>
       <section class="card">
-        <h3>neo jazz ambient trap by Ok Pretty Boy</h3>
+        <div class="cardTop"><img class="cov" src="img/neo-jazz.webp" alt="neo jazz ambient trap by Ok Pretty Boy, playlist cover" width="360" height="360" loading="lazy"><h3>neo jazz ambient trap by Ok&nbsp;Pretty&nbsp;Boy</h3></div>
         <p>Jazzy melodies over mellow trap drums, with a warm late night feel.</p>
         <p class="wk">New order every week</p>
         <div class="chips"><a href="https://open.spotify.com/playlist/6jVV3qKDHgq6yd4Ya0tIsR" target="_blank" rel="noopener">Spotify ↗</a><a href="https://music.apple.com/gt/playlist/neo-jazz-ambient-trap-by-ok-pretty-boy/pl.u-WabZ1b7Hel8213b" target="_blank" rel="noopener">Apple Music ↗</a></div>
       </section>
       <section class="card">
-        <h3>slowed ambient trap</h3>
+        <div class="cardTop"><img class="cov" src="img/slowed-ambient-trap.webp" alt="slowed ambient trap, playlist cover" width="360" height="360" loading="lazy"><h3>slowed ambient trap</h3></div>
         <p>Ambient tracks slowed down into something deeper, with languid rhythms and lush textures.</p>
         <p class="wk">New order every week</p>
         <div class="chips"><a href="https://open.spotify.com/playlist/34GVBDUIEGPWy1xUOLnAo2" target="_blank" rel="noopener">Spotify ↗</a><a href="https://music.apple.com/gt/playlist/slowed-ambient-trap/pl.u-KVXBxb1CLRYWbM8" target="_blank" rel="noopener">Apple Music ↗</a></div>
@@ -548,25 +554,25 @@ a:focus-visible,summary:focus-visible{outline:2px solid #2e6fb7;outline-offset:2
     <h2 id="catalog">New music and the full catalog</h2>
     <div class="cards">
       <section class="card">
-        <h3>ambient trap 2027</h3>
+        <div class="cardTop"><img class="cov" src="img/ambient-trap-2027.webp" alt="ambient trap 2027, playlist cover" width="360" height="360" loading="lazy"><h3>ambient trap 2027</h3></div>
         <p>The one to follow for new ambient trap: a mixed playlist for 2027, with the latest songs on top.</p>
         <p class="wk">Newest first, re-sorted every weekend</p>
         <div class="chips"><a href="https://open.spotify.com/playlist/1dNaUcJH6147WZAXqk1yZW" target="_blank" rel="noopener">Spotify ↗</a><a href="https://music.apple.com/gt/playlist/ambient-trap-2027/pl.u-gxblY9lTb0yjKVq" target="_blank" rel="noopener">Apple Music ↗</a></div>
       </section>
       <section class="card">
-        <h3>ambient trap by Ok Pretty Boy</h3>
+        <div class="cardTop"><img class="cov" src="img/ambient-trap-ok-pretty-boy.webp" alt="ambient trap by Ok Pretty Boy, playlist cover" width="360" height="360" loading="lazy"><h3>ambient trap by Ok&nbsp;Pretty&nbsp;Boy</h3></div>
         <p>Every ambient trap track I have released, from the newest back to the first.</p>
         <p class="wk">Newest first, re-sorted every weekend</p>
         <div class="chips"><a href="https://open.spotify.com/playlist/1RCnPgoonp0ZXdvyhs1fb5" target="_blank" rel="noopener">Spotify ↗</a><a href="https://music.apple.com/gt/playlist/ambient-trap-by-ok-pretty-boy/pl.u-gxblqkDTb0yjKVq" target="_blank" rel="noopener">Apple Music ↗</a></div>
       </section>
       <section class="card">
-        <h3>slowed versions by Ok Pretty Boy</h3>
+        <div class="cardTop"><img class="cov" src="img/slowed-versions.webp" alt="slowed versions by Ok Pretty Boy, playlist cover" width="360" height="360" loading="lazy"><h3>slowed versions by Ok&nbsp;Pretty&nbsp;Boy</h3></div>
         <p>All my slowed versions: same melodies, slower and deeper, with more reverb and more space.</p>
         <p class="wk">Newest first, re-sorted every weekend</p>
         <div class="chips"><a href="https://open.spotify.com/playlist/06dRHpJTog7fTrtZ7HbNkr" target="_blank" rel="noopener">Spotify ↗</a><a href="https://music.apple.com/gt/playlist/slowed-versions-by-ok-pretty-boy/pl.u-NpXmbkaC4gWKGMD" target="_blank" rel="noopener">Apple Music ↗</a></div>
       </section>
       <section class="card">
-        <h3>Produced by Ok Pretty Boy</h3>
+        <div class="cardTop"><img class="cov" src="img/produced-by.webp" alt="Produced by Ok Pretty Boy, playlist cover" width="360" height="360" loading="lazy"><h3>Produced by Ok&nbsp;Pretty&nbsp;Boy</h3></div>
         <p>Every production of mine in one place, whatever the profile or style.</p>
         <p class="wk">Newest first, re-sorted every weekend</p>
         <div class="chips"><a href="https://open.spotify.com/playlist/4EFKaG6N4QXxJAHyH6nyu4" target="_blank" rel="noopener">Spotify ↗</a><a href="https://music.apple.com/gt/playlist/produced-by-ok-pretty-boy/pl.u-GgA5xaRto1LBPqN" target="_blank" rel="noopener">Apple Music ↗</a></div>
@@ -576,13 +582,13 @@ a:focus-visible,summary:focus-visible{outline:2px solid #2e6fb7;outline-offset:2
     <h2 id="hand">Arranged by hand</h2>
     <div class="cards">
       <section class="card">
-        <h3>Adrian Playboi Carti 528 Hz</h3>
+        <div class="cardTop"><img class="cov" src="img/adrian-528.webp" alt="Adrian Playboi Carti 528 Hz, playlist cover" width="360" height="360" loading="lazy"><h3>Adrian Playboi Carti 528 Hz</h3></div>
         <p>Opens with Adrian's songs, newest to oldest, then alternates his slowed versions with other artists. My most saved playlist, with more than 3,800 saves.</p>
         <p class="wk">Ordered by hand</p>
         <div class="chips"><a href="https://open.spotify.com/playlist/5g83rdC0kOXjAgrtTy1q4h" target="_blank" rel="noopener">Spotify ↗</a><a href="https://music.apple.com/gt/playlist/adrian-playboi-carti-528-hz/pl.u-jV896pWTD1JLWY5" target="_blank" rel="noopener">Apple Music ↗</a></div>
       </section>
       <section class="card">
-        <h3>sampling process by Ok Pretty Boy</h3>
+        <div class="cardTop"><img class="cov" src="img/sampling-process.webp" alt="sampling process by Ok Pretty Boy, playlist cover" width="360" height="360" loading="lazy"><h3>sampling process by Ok&nbsp;Pretty&nbsp;Boy</h3></div>
         <p>The original song, then the ambient trap beat I made from it, in pairs. Hear how old records turn into new soundscapes.</p>
         <p class="wk">Ordered by hand</p>
         <div class="chips"><a href="https://open.spotify.com/playlist/15imGLwucfLl1CPCmvQpu2" target="_blank" rel="noopener">Spotify ↗</a><a href="https://music.apple.com/gt/playlist/sampling-process-by-ok-pretty-boy/pl.u-oZyl55YIGlLJrEz" target="_blank" rel="noopener">Apple Music ↗</a></div>

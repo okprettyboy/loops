@@ -2,7 +2,7 @@
    Un solo oyente para toda la pagina: sirve tambien para filas que se crean despues.
    Las burbujas grandes se inclinan menos, para que leer y hacer clic siga siendo comodo. */
 if (matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches) {
-  const SEL = ".tabs a,.soc button,.ico,.row,.item,.wall,.cover,.aboutImg,details,.glass,.one:not(.rep .one),.card,.tbl,.btn";
+  const SEL = ".tabs a,.soc button,.ico,.row,.item,.wall,.cover,.cov,.aboutImg,details,.glass,.one:not(.rep .one),.card,.tbl,.btn";
   let el = null, box = null;
   const off = () => { if (el) { el.classList.remove("tilt"); el.style.transform = ""; } el = box = null; };
   document.addEventListener("pointermove", e => {

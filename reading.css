@@ -19,7 +19,6 @@ html:has(.reading){background:light-dark(#EAF6FD,#0B192A)}
 .reading h2{font-size:clamp(36px,8vw,48px);line-height:1.05;margin-top:76px}
 .reading .by{font-family:var(--ui);font-size:16px}
 .reading .top{background:none}
-.reading .fly{opacity:.75}.reading .f3{opacity:.5}
 /* vidrio */
 .reading .glass,.reading .one,.reading .card,.reading details{background:linear-gradient(140deg,var(--g1),var(--g2));border:1px solid var(--gl);
  box-shadow:inset 0 1px 1px var(--gh),0 18px 45px -26px var(--gs)}

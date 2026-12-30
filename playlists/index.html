@@ -378,14 +378,6 @@ a:hover{text-decoration-thickness:2px}
 h1{font-size:clamp(36px,7vw,54px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px}
 .by{color:var(--mute);margin:0;font-size:17px}
 .by time{white-space:nowrap}
-.fly{position:absolute;color:var(--orange);pointer-events:none}
-.fly svg{display:block;width:100%;height:auto}
-.f1{width:46px;right:12%;top:26px;opacity:.35;transform:rotate(14deg)}
-.f2{width:30px;right:28%;top:92px;opacity:.22;transform:rotate(-12deg)}
-.f3{width:24px;left:6%;bottom:22px;opacity:.18;transform:rotate(8deg)}
-@media(max-width:480px){.f1{top:74px}.f2{top:82px;right:46%}}
-@media(prefers-reduced-motion:no-preference){.fly{animation:drift 9s ease-in-out infinite alternate}.f2{animation-duration:11s}.f3{animation-duration:13s}}
-@keyframes drift{to{translate:0 -8px}}
 main{max-width:680px;margin:0 auto;padding:8px 20px 80px}
 h2{font-size:26px;line-height:1.2;letter-spacing:-.01em;margin:56px 0 14px}
 h3{font-size:18px;margin:0}
@@ -451,10 +443,6 @@ a:focus-visible,summary:focus-visible{outline:2px solid #2e6fb7;outline-offset:2
 <body class="reading">
 
 <header class="top" id="top">
-  <!-- mariposas monarca: decorativas, sutiles -->
-  <span class="fly f1" aria-hidden="true"><svg viewBox="0 0 64 52"><path fill="currentColor" d="M32 14c-3-8-12-14-22-13C3 2 0 8 3 15c3 8 11 11 19 12-7 2-13 8-12 15 1 6 8 9 14 5 4-3 7-8 8-13 1 5 4 10 8 13 6 4 13 1 14-5 1-7-5-13-12-15 8-1 16-4 19-12 3-7 0-13-7-14-10-1-19 5-22 13z"/><path fill="var(--bg)" opacity=".55" d="M31 16h2v26h-2z"/></svg></span>
-  <span class="fly f2" aria-hidden="true"><svg viewBox="0 0 64 52"><path fill="currentColor" d="M32 14c-3-8-12-14-22-13C3 2 0 8 3 15c3 8 11 11 19 12-7 2-13 8-12 15 1 6 8 9 14 5 4-3 7-8 8-13 1 5 4 10 8 13 6 4 13 1 14-5 1-7-5-13-12-15 8-1 16-4 19-12 3-7 0-13-7-14-10-1-19 5-22 13z"/></svg></span>
-  <span class="fly f3" aria-hidden="true"><svg viewBox="0 0 64 52"><path fill="currentColor" d="M32 14c-3-8-12-14-22-13C3 2 0 8 3 15c3 8 11 11 19 12-7 2-13 8-12 15 1 6 8 9 14 5 4-3 7-8 8-13 1 5 4 10 8 13 6 4 13 1 14-5 1-7-5-13-12-15 8-1 16-4 19-12 3-7 0-13-7-14-10-1-19 5-22 13z"/></svg></span>
   <nav class="tabs" aria-label="Sections"><a href="../">Loops</a><a href="../beats/">Beats</a><a href="../store/">Store</a><a href="./" aria-current="page" title="Playlists">Lists</a><a href="../museum/sa2/" title="3D album museum">Museum</a></nav>
   <div class="hero">
     <h1>Ambient trap playlists</h1>

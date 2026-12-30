@@ -56,6 +56,18 @@ html:has(.shop){background:light-dark(#EAF6FD,#0B192A)}
 .reading .tbl{border-radius:24px;padding:6px 20px}
 .reading .tbl tr:last-child td{border-bottom:0}
 
+/* mariposas monarca del inicio de cada pagina (las coloca glass.js). Transparencia: --fly */
+.shop,.reading{--fly:.9}
+.shop .head,.shop h2.sec{position:relative}
+.mon{position:absolute;pointer-events:none;opacity:var(--fly);transform:translate(-50%,-50%) rotate(var(--r));animation:monFloat var(--t) ease-in-out infinite alternate;animation-delay:calc(var(--t) * -.4)}
+.mon img{display:block;width:100%;height:auto;outline:0;animation:monFlap calc(var(--t) * .22) ease-in-out infinite alternate}
+@keyframes monFloat{to{translate:3px -9px}}
+@keyframes monFlap{from{transform:scaleX(1)}to{transform:scaleX(.86)}}
+.mon{left:var(--x);top:var(--y);width:var(--w)}
+@media(max-width:820px){.mon{left:var(--mx,-99px);top:var(--my,0);width:var(--mw,0)}.mon.noM{display:none}}
+@media(min-width:481px) and (max-width:1240px){.reading .top .mon:nth-of-type(1){left:6%;top:94px;width:40px}.reading .top .mon:nth-of-type(2){left:25%;top:97px;width:32px}.reading .top .mon:nth-of-type(3){left:46%;top:93px;width:26px}.reading .top .mon:nth-of-type(4){left:74%;top:252px;width:32px}.reading .top .mon:nth-of-type(5){left:90%;top:92px;width:38px}.reading .top .mon:nth-of-type(6){left:67%;top:95px;width:30px}.reading .top .mon:nth-of-type(7){left:92%;top:250px;width:30px}}
+@media(prefers-reduced-motion:reduce){.mon,.mon img{animation:none!important}}
+
 /* movimiento 3D con el mouse (lo activa glass.js) */
 .shop .row,.shop .item,.shop .wall,.shop .cover,.shop .aboutImg,.shop details,.shop .soc button,.shop .ico,.shop .tabs a,
 .reading .tabs a,.reading .glass,.reading .one,.reading .card,.reading details,.reading .tbl,.reading .btn{transition:transform .3s ease-out,background-color .15s ease-out,scale .15s ease-out}

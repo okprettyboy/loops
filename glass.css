@@ -1,0 +1,63 @@
+/* Estilo compartido de todo el sitio: burbujas de vidrio + Cormorant Garamond italic.
+   Se carga DESPUES del <style> de cada pagina (y de reading.css en las de lectura).
+   <body class="reading"> = guia y playlists · <body class="shop"> = loops, beats y store */
+.shop,.reading{--serif:'Cormorant Garamond',Georgia,serif;--ui:Jost,system-ui,sans-serif;
+ --g1:light-dark(rgba(255,255,255,.78),rgba(255,255,255,.13));--g2:light-dark(rgba(255,255,255,.42),rgba(255,255,255,.05));
+ --gl:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.16));--gh:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.22));
+ --gs:light-dark(rgba(11,25,42,.34),rgba(0,0,0,.7))}
+.shop{--bg:light-dark(#EAF6FD,#0B192A);--ink:light-dark(#0B192A,#EAF6FD);--mute:light-dark(#3A566A,#A9C8DC);
+ --soft:light-dark(#D6EAFB,#143247);--hover:light-dark(#C9E2F8,#1a3d56);--line:light-dark(rgba(20,50,71,.18),rgba(192,223,254,.18));
+ --accent:light-dark(#1E5976,#8fd0f3);background:none}
+html:has(.shop){background:light-dark(#EAF6FD,#0B192A)}
+.shop::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(60vmax 46vmax at 0% 34%,light-dark(#C0DFFE,#143247),transparent 70%),radial-gradient(56vmax 46vmax at 100% 72%,light-dark(#A9DCF6,#17455d),transparent 70%),var(--bg)}
+
+/* vidrio */
+.shop .row,.shop .item,.shop .wall,.shop details,.shop .soon,.shop .note:not(.item .note),.shop .soc button,.shop .ico,.reading .tbl,
+.shop .tabs a,.reading .top .tabs a{background:linear-gradient(140deg,var(--g1),var(--g2));border:1px solid var(--gl);
+ box-shadow:inset 0 1px 1px var(--gh),0 18px 45px -26px var(--gs)}
+
+/* pestañas */
+.shop .tabs a,.reading .top .tabs a{height:46px;padding:0 20px;border-radius:999px;font:italic 500 22px/1 var(--serif);color:var(--ink)}
+.shop .tabs a:hover,.reading .top .tabs a:hover{background:var(--g1)}
+.shop .tabs a[aria-current],.reading .top .tabs a[aria-current]{background:light-dark(#13293d,#c0dffe);color:light-dark(#fff,#0b192a);border-color:transparent}
+@media(max-width:480px){.shop .tabs a,.reading .top .tabs a{height:40px;padding:0 clamp(8px,3.1vw,14px);font-size:clamp(17px,4.9vw,20px)}}
+
+/* letra elegante */
+.shop h1,.shop .about h2,.shop h2.sec,.shop .item h3,.shop .wall h3,.shop .usedSec h2,.shop .box h2{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0;text-transform:none;color:inherit}
+.shop h1{font-size:clamp(42px,6vw,64px);line-height:1}
+.shop .about h2{font-size:34px!important;line-height:1.05;color:var(--ink)!important}
+.shop h2.sec{font-size:clamp(34px,6vw,44px);line-height:1.05;color:var(--ink);margin:52px 0 16px}
+.shop .usedSec h2{font-size:30px;color:var(--ink)}
+.shop .item h3{font-size:clamp(34px,4.6vw,44px);line-height:1.02}
+.shop .wall h3{font-size:25px;line-height:1.08}
+.shop .box h2{font-size:32px}
+.shop .soc button{font:italic 500 19px/1 var(--serif)}
+@media(max-width:380px){.shop .soc button{font-size:16px}}
+.shop .soc button[aria-expanded="true"]{background:var(--acc);color:var(--accInk)}
+.shop .ico{border-radius:999px}
+.shop #q{background:var(--g1);border-radius:999px}
+
+/* loops y beats: cada fila es una burbuja */
+.shop .list{display:grid;gap:8px}
+.shop .row,.shop .line{border-radius:20px}
+.shop .line:hover{background:var(--g1)}
+.shop .t{font:italic 500 23px/1.2 var(--serif)}
+.shop .dl a:not(.wav){background:var(--g1)}
+.shop .keys button:not(.on){background:var(--g1)}
+.shop .big{border-radius:50%}
+.shop .bar{background:linear-gradient(140deg,rgba(20,50,71,.93),rgba(11,25,42,.95))!important;-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+ border:1px solid rgba(192,223,254,.2);box-shadow:inset 0 1px 1px rgba(255,255,255,.18),0 18px 45px -14px rgba(11,25,42,.6)}
+.shop .nm{font:italic 500 21px/1.15 var(--serif)}
+/* store */
+.shop .item{border-radius:28px}.shop .wall{border-radius:24px}.shop details{border-radius:20px}
+.shop .chips li{background:var(--g1);box-shadow:inset 0 0 0 1px var(--line);border-radius:999px;padding:6px 13px}
+.shop .dlb{border-radius:999px}
+.reading .tbl{border-radius:24px;padding:6px 20px}
+.reading .tbl tr:last-child td{border-bottom:0}
+
+/* movimiento 3D con el mouse (lo activa glass.js) */
+.shop .row,.shop .item,.shop .wall,.shop .cover,.shop .aboutImg,.shop details,.shop .soc button,.shop .ico,.shop .tabs a,
+.reading .tabs a,.reading .glass,.reading .one,.reading .card,.reading details,.reading .tbl,.reading .btn{transition:transform .3s ease-out,background-color .15s ease-out,scale .15s ease-out}
+.shop .tilt,.reading .tilt{transition:transform .08s linear,scale .15s ease-out!important}
+@media(prefers-reduced-motion:reduce){.shop *,.reading *{transition:none!important}}

@@ -61,7 +61,7 @@
 <link rel="manifest" href="../icons/site.webmanifest">
 <meta name="theme-color" content="#0b192a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Figtree:wght@400;500;600;700&family=Jost:wght@400&display=swap" rel="stylesheet">
 <style>
 /* Página de beats: igual que loops, con acento morado, MP3 320 con tag y video de YouTube por beat */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#08121d);--ink:light-dark(#0b192a,#eaf2fa);--mute:light-dark(#5b7186,#9db0c3);--soft:light-dark(#f1f6fb,#112131);--line:light-dark(#e1e9f1,#1b2d40);--acc:light-dark(#13293d,#c0dffe);--accInk:light-dark(#fff,#0b192a);--hover:light-dark(#e3edf7,#17293c);--accent:light-dark(#2e6fb7,#7fb8ee);--accentSoft:light-dark(#e3f3fc,#12304a);--accHover:light-dark(#1e5976,#d8ecff);--sky:#53beec;--player:#0b192a}
@@ -329,8 +329,9 @@ p{text-wrap:pretty}
 .vmode{position:relative}.vmode::after{content:"";position:absolute;inset:-6px 0}
 img{outline:1px solid light-dark(rgba(0,0,0,.08),rgba(255,255,255,.1));outline-offset:-1px}
 </style>
+<link rel="stylesheet" href="../glass.css">
 </head>
-<body>
+<body class="shop">
 
 <header class="top">
   <div class="socBox">
@@ -385,7 +386,7 @@ img{outline:1px solid light-dark(rgba(0,0,0,.08),rgba(255,255,255,.1));outline-o
       <p>Ok Pretty Boy is an ambient trap producer from Guatemala City. Inspired by Adrian, ADTurnUp, Pi'erre Bourne and Playboi Carti, he makes ethereal pads, violins and bells blended with nostalgic samples: emotional lofi melodies with soft trap drums, made for late nights, studying and long drives.</p>
       <p>His most played songs include Lone Rain, Star Appeal, astrophilia., Some Memories and Calmness. He has collaborated with ADTurnUp, Medusa KB, neiren!, Zuurkey Beatz, prod. night, Vita, Kitt Katt, nandooxz, MPM Beats, Purplexed and NIWA 亮.</p>
       <h2 style="font-size:18px;margin:18px 0 8px">Download ambient trap beats</h2>
-      <p>These free ambient trap beats are for artists: download the MP3 (320 kbps, tagged) right from this page. Free for non-profit use with credit "prod. ok pretty boy"; for commercial releases, DM me on Instagram first.</p>
+      <p>These free ambient trap beats are for artists: download the tagged 320 kbps MP3 right from this page. Free for non-profit use with credit "prod. ok pretty boy"; for commercial releases, DM me on Instagram first.</p>
       <p><a class="aboutLink" href="../">Need loops &amp; MIDI? →</a></p>
       <p><a class="aboutLink" href="../ambient-trap/">What is ambient trap? →</a></p>
       <p><a class="aboutLink" href="../playlists/">Ambient trap playlists →</a></p>
@@ -963,19 +964,6 @@ document.addEventListener("keydown", e => {
 render(); sync();
 }
 </script>
-<script>
-/* la imagen se inclina en 3D al pasar el mouse (no en pantallas táctiles ni con "reducir movimiento") */
-if (matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches)
-  document.querySelectorAll(".aboutImg,.cover").forEach(c => {
-    let box = null;
-    c.addEventListener("pointerenter", () => { box = c.getBoundingClientRect(); c.classList.add("tilt"); });
-    c.addEventListener("pointermove", e => {
-      if (!box) return;
-      const x = (e.clientX - box.left) / box.width - .5, y = (e.clientY - box.top) / box.height - .5;
-      c.style.transform = "perspective(800px) rotateX(" + (-y * 9).toFixed(2) + "deg) rotateY(" + (x * 9).toFixed(2) + "deg)";
-    });
-    c.addEventListener("pointerleave", () => { box = null; c.classList.remove("tilt"); c.style.transform = ""; });
-  });
-</script>
+<script src="../glass.js"></script>
 </body>
 </html>

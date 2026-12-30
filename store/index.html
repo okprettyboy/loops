@@ -66,7 +66,7 @@
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Figtree:wght@400;500;600;700&family=Jost:wght@400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#08121d);--ink:light-dark(#0b192a,#eaf2fa);--mute:light-dark(#5b7186,#9db0c3);--soft:light-dark(#f1f6fb,#112131);--line:light-dark(#e1e9f1,#1b2d40);--acc:light-dark(#13293d,#c0dffe);--accInk:light-dark(#fff,#0b192a);--hover:light-dark(#e3edf7,#17293c);--accent:light-dark(#2e6fb7,#7fb8ee);--accentSoft:light-dark(#e3f3fc,#12304a);--accHover:light-dark(#1e5976,#d8ecff);--sky:#53beec;
   --free:light-dark(#1e5976,#9fdcf7);--freeBg:light-dark(#e3f3fc,#12304a);--sky1:#eaf6fd;--sky2:#c0dffe}
@@ -166,8 +166,9 @@ p{text-wrap:pretty}
 .tabs a::after,.chips a::after{content:"";position:absolute;inset:-3px}
 img{outline:1px solid light-dark(rgba(0,0,0,.08),rgba(255,255,255,.1));outline-offset:-1px}
 </style>
+<link rel="stylesheet" href="../glass.css">
 </head>
-<body>
+<body class="shop">
 <div class="wrap">
   <header class="top">
     <nav class="tabs" aria-label="Sections">
@@ -196,13 +197,13 @@ img{outline:1px solid light-dark(rgba(0,0,0,.08),rgba(255,255,255,.1));outline-o
       <div>
         <span class="free">FREE</span>
         <h3>Heavenly Language Drumkit</h3>
-        <div class="meta"><span>Released Sep 28, 2025</span><span>149 files (FL Studio)</span><span>121 files (FL Mobile)</span></div>
+        <div class="meta"><span>Released Sep 28, 2025</span><span>FL Studio: 149 files</span><span>FL Mobile: 121 files</span></div>
         <p class="desc">The drum kit made alongside the album <em>Heavenly Language</em>: soft 808s, airy hi-hats and claps, plus free loops, MIDI and synth presets to start ambient trap beats right away.</p>
         <div class="dlRow">
           <a class="dlb" href="https://github.com/okprettyboy/loops/releases/download/drumkit-heavenly-language/Heavenly.Language.Drumkit.@ok_pretty_boy.rar" data-dl data-name="Heavenly Language Drumkit" data-file="Drumkit (RAR)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11m0 0 5-5m-5 5-5-5M5 20h14"/></svg><span>Download free<small>FL Studio · RAR · 165 MB</small></span></a>
           <a class="dlb alt" href="https://drive.usercontent.google.com/download?id=1XCmZFTgp9rWeF37pt3WN0LvTT5wkKL7W&export=download&confirm=t" data-dl data-name="Heavenly Language Drumkit" data-file="Drumkit Mobile (ZIP)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11m0 0 5-5m-5 5-5-5M5 20h14"/></svg><span>FL Studio Mobile<small>ZIP · 91 MB · no presets</small></span></a>
         </div>
-        <p class="note">PC / Mac: unzip the RAR with WinRAR, 7-Zip or The Unarchiver. FL Studio Mobile: the ZIP has the same sounds, loops and MIDIs, without presets (they don't work in FL Mobile).</p>
+        <p class="note">PC / Mac: unzip the RAR with WinRAR, 7-Zip or The Unarchiver. FL Studio Mobile: the ZIP has the same sounds, loops and MIDIs, without presets because they don't work in FL Mobile.</p>
 
         <div class="inside">
           <h4>Sounds &amp; loops (76)</h4>
@@ -347,38 +348,12 @@ $("#fCancel").onclick = closeModal;
 $("#modal").addEventListener("click", e => { if (e.target.id === "modal") closeModal(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 
-/* wallpapers: se inclinan un poco con el mouse (no en pantallas táctiles ni con "reducir movimiento") */
-if (matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches)
-  document.querySelectorAll(".wall").forEach(c => {
-    let box = null;
-    c.addEventListener("pointerenter", () => { box = c.getBoundingClientRect(); c.classList.add("tilt"); });
-    c.addEventListener("pointermove", e => {
-      if (!box) return;
-      const x = (e.clientX - box.left) / box.width - .5, y = (e.clientY - box.top) / box.height - .5;
-      c.style.transform = "perspective(800px) rotateX(" + (-y * 7).toFixed(2) + "deg) rotateY(" + (x * 7).toFixed(2) + "deg)";
-    });
-    c.addEventListener("pointerleave", () => { box = null; c.classList.remove("tilt"); c.style.transform = ""; });
-  });
-
 /* desplegables: al abrir uno se cierran los demás del mismo producto (respaldo para navegadores sin details[name]) */
 document.querySelectorAll("details[name]").forEach(d => d.addEventListener("toggle", () => {
   if (d.open) document.querySelectorAll('details[name="' + d.getAttribute("name") + '"]').forEach(o => { if (o !== d) o.open = false; });
 }));
 }
 </script>
-<script>
-/* la imagen se inclina en 3D al pasar el mouse (no en pantallas táctiles ni con "reducir movimiento") */
-if (matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches)
-  document.querySelectorAll(".aboutImg,.cover").forEach(c => {
-    let box = null;
-    c.addEventListener("pointerenter", () => { box = c.getBoundingClientRect(); c.classList.add("tilt"); });
-    c.addEventListener("pointermove", e => {
-      if (!box) return;
-      const x = (e.clientX - box.left) / box.width - .5, y = (e.clientY - box.top) / box.height - .5;
-      c.style.transform = "perspective(800px) rotateX(" + (-y * 9).toFixed(2) + "deg) rotateY(" + (x * 9).toFixed(2) + "deg)";
-    });
-    c.addEventListener("pointerleave", () => { box = null; c.classList.remove("tilt"); c.style.transform = ""; });
-  });
-</script>
+<script src="../glass.js"></script>
 </body>
 </html>

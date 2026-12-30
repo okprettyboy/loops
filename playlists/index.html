@@ -358,7 +358,7 @@
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Figtree:wght@400;500;600;700&family=Jost:wght@400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e10);--ink:light-dark(#111114,#f2f2f4);--mute:light-dark(#6b6b73,#9a9aa3);--soft:light-dark(#f1f1f3,#1b1b1f);--line:light-dark(#e7e7ea,#26262b);
   --sky1:light-dark(#dcebff,#2a1838);--sky2:light-dark(#ece4ff,#4a2a3f);--sky3:light-dark(#fff,#0e0e10);--orange:#e8892b}
@@ -439,8 +439,10 @@ p{text-wrap:pretty}
 a:focus-visible,summary:focus-visible{outline:2px solid #2e6fb7;outline-offset:2px;border-radius:8px}
 @media(prefers-color-scheme:dark){a:focus-visible,summary:focus-visible{outline-color:#53beec}}
 </style>
+<link rel="stylesheet" href="../reading.css">
+<link rel="stylesheet" href="../glass.css">
 </head>
-<body>
+<body class="reading">
 
 <header class="top" id="top">
   <!-- mariposas monarca: decorativas, sutiles -->
@@ -599,7 +601,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid #2e6fb7;outline-offset:2
     </table></div>
 
     <h2 id="tags">How the sound playlists are built</h2>
-    <p>Spotify shows small hashtags on some songs. In December 2026 I went through my catalog and wrote down every one. The most common was #vaportrap, on 95 tracks counting slowed and sped up versions, followed by #ethereal (48), #chill beats (44) and #neo jazz (23). Those four became playlists, so each one groups songs that Spotify itself hears as similar.</p>
+    <p>Spotify shows small hashtags on some songs. In December 2026 I went through my catalog and wrote down every one. The most common was #vaportrap, on 95 tracks counting slowed and sped up versions, followed by #ethereal with 48, #chill beats with 44 and #neo jazz with 23. Those four became playlists, so each one groups songs that Spotify itself hears as similar.</p>
 
     <h2 id="faq">FAQ</h2>
     <details>
@@ -619,7 +621,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid #2e6fb7;outline-offset:2
       <p>Ok Pretty Boy, an ambient trap producer from Guatemala City. I choose the songs myself. A scheduling tool only handles the weekly order.</p>
     </details>
 
-    <p style="margin-top:40px;font-size:19px;line-height:1.55">Whether people find these playlists or not, I'm happy with them. I really do care about what goes in each one and why.</p>
+    <p class="pull">Whether people find these playlists or not, I'm happy with them. I really do care about what goes in each one and why.</p>
 
     <div class="btns" style="margin-top:32px">
       <a class="btn main" href="../">Free loops &amp; MIDI →</a>
@@ -629,5 +631,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid #2e6fb7;outline-offset:2
     <a class="toTop" href="#top">↑ Back to top</a>
   </article>
 </main>
+<script src="../reading.js"></script>
+<script src="../glass.js"></script>
 </body>
 </html>

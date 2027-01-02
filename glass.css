@@ -73,3 +73,8 @@ html:has(.shop){background:light-dark(#EAF6FD,#0B192A)}
 .reading .tabs a,.reading .glass,.reading .one,.reading .card,.reading details,.reading .tbl,.reading .btn{transition:transform .3s ease-out,background-color .15s ease-out,scale .15s ease-out}
 .shop .tilt,.reading .tilt{transition:transform .08s linear,scale .15s ease-out!important}
 @media(prefers-reduced-motion:reduce){.shop *,.reading *{transition:none!important}}
+
+/* reproductor sin el disco pequeño (para mostrarlo otra vez, borra estas 3 lineas) */
+.shop .bar .mini{display:none}
+.shop .bar{grid-template-areas:"info info ctrls ok" "vm wave wave rep"}
+@media(min-width:701px){.shop .bar{grid-template-columns:auto auto minmax(0,1fr) auto auto auto;grid-template-areas:"ctrls vm info ok rep vol" "ctrls vm wave ok rep vol"}}

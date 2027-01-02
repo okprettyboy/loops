@@ -1,0 +1,11 @@
+[
+  {"date":"2027-01-01","title":"2027","type":"single","profile":"Ok Pretty Boy","with":null,"status":"released"},
+  {"date":"2027-01-08","title":"MAD CRAZY","type":"single","profile":"Cosmos Archive","with":"Ok Pretty Boy","status":"confirmed"},
+  {"date":"2027-01-21","title":"umbrella walk","type":"single","profile":"Ok Pretty Boy","with":"Martin Chmod","status":"confirmed"},
+  {"date":"2027-01-29","title":"far from you 2","type":"single","profile":"TBD","with":"nandooxz","status":"confirmed"},
+  {"date":"2027-02-12","title":"golden coast","type":"single","profile":"Ok Pretty Boy","with":"cheezmsk","status":"confirmed"},
+  {"date":"2027-03-05","title":null,"type":"single","profile":"Ok Pretty Boy","with":null,"status":"open"},
+  {"date":"2027-03-19","title":"a great perhaps","type":"album","profile":"Ok Pretty Boy","with":null,"status":"tentative"},
+  {"date":"2027-04-09","title":null,"type":"single","profile":"Ok Pretty Boy","with":null,"status":"open"},
+  {"date":"2027-04-30","title":null,"type":"single","profile":"Ok Pretty Boy","with":null,"status":"open"}
+]

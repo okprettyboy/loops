@@ -58,9 +58,9 @@ body{--released:light-dark(#5B7186,#9db0c3);--confirmed:light-dark(#13293D,#C0DF
 .nav:active{scale:.96}.nav:disabled{opacity:.35;cursor:default}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .wd{font:400 13px/1 var(--ui);color:var(--mute);text-align:center;padding:6px 0 8px}
-.day{min-height:56px;border-radius:14px;padding:5px 3px;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
+.day{min-height:58px;border-radius:14px;padding:5px 3px;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
 .day .num{font:400 15px/26px var(--ui);min-width:26px;height:26px;text-align:center;border-radius:999px;font-variant-numeric:tabular-nums}
-.day.past .num{opacity:.5}
+.day.past .num{opacity:.65}
 .day.today{box-shadow:inset 0 0 0 2px #53BEEC;background:var(--g1)}
 .day.today .num{background:light-dark(#13293d,#c0dffe);color:light-dark(#fff,#0b192a)}
 .ev{display:grid;place-items:center;width:100%;min-height:24px;text-align:center}
@@ -84,15 +84,32 @@ body{--released:light-dark(#5B7186,#9db0c3);--confirmed:light-dark(#13293D,#C0DF
 .turn{animation:turn .3s ease-out}@keyframes turn{from{opacity:0;transform:translateY(8px)}}
 
 /* how long each release stays new */
-.day{padding-bottom:12px}
-.run{position:absolute;left:-2px;right:-2px;bottom:3px;height:4px;background:#53BEEC;pointer-events:none}
-.run.a{left:5px;border-radius:9px 0 0 9px}.run.z{right:5px;border-radius:0 9px 9px 0}.run.a.z{border-radius:9px}
-.run[data-s=tentative]{background:repeating-linear-gradient(90deg,var(--tentative) 0 5px,transparent 5px 9px)}
+[data-t=sky]{--t1:light-dark(#53BEEC,#2876a0)}[data-t=cobalt]{--t1:light-dark(#2E6FB7,#3f7cc8)}[data-t=teal]{--t1:light-dark(#1E5976,#2a8099)}[data-t=gold]{--t1:light-dark(#d9ae3c,#9c7a30)}[data-t=monarch]{--t1:light-dark(#E3241F,#d8402c)}
+.band{position:relative;container-type:size;overflow:hidden;pointer-events:none;margin:0 -2px;background:color-mix(in srgb,var(--t1) 17%,transparent)}
+.band.a{border-radius:16px 0 0 16px;margin-left:1px}.band.z{border-radius:0 16px 16px 0;margin-right:1px}.band.a.z{border-radius:16px}
+.band.maybe{background:color-mix(in srgb,var(--t1) 8%,transparent);border:1.5px dashed color-mix(in srgb,var(--t1) 60%,transparent)}.band.maybe:not(.a){border-left:0}.band.maybe:not(.z){border-right:0}
+.bub,.dot{border-radius:50%;background:radial-gradient(circle at 32% 26%,light-dark(rgba(255,255,255,.75),rgba(255,255,255,.05)),transparent 26%),radial-gradient(circle at 50% 50%,light-dark(color-mix(in srgb,var(--t1) 22%,transparent),color-mix(in srgb,var(--t1) 16%,transparent)) 30%,light-dark(color-mix(in srgb,var(--t1) 52%,transparent),color-mix(in srgb,var(--t1) 31%,transparent)) 72%);box-shadow:inset 0 0 0 1px light-dark(rgba(255,255,255,.55),rgba(255,255,255,.05))}
+.bub{position:absolute;left:0;top:0;width:var(--w);height:var(--w);translate:var(--p0);animation:drift var(--t) ease-in-out infinite}
+@keyframes drift{0%,100%{translate:var(--p0)}33%{translate:var(--p1)}66%{translate:var(--p2)}}
+.band.maybe .bub{opacity:.6}
+.dot{display:inline-block;width:15px;height:15px;margin-right:7px;vertical-align:-2px}
+.day{z-index:1}
+@media(prefers-reduced-motion:reduce){.bub{animation:none}}
+/* search good slots */
+.nav.find{background:light-dark(#13293d,#c0dffe);color:light-dark(#fff,#0b192a);box-shadow:none;white-space:nowrap}
+.nav.find:hover{background:light-dark(#1e5976,#d8ecff)}
+.found:not(:empty){display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;margin:0 2px 16px;padding:14px 16px;border-radius:18px;background:var(--g1);box-shadow:inset 0 0 0 1.5px var(--open);animation:turn .3s ease-out}
+.fT{flex:1 1 200px;font:400 15px/1.45 var(--ui);color:var(--mute)}.fT span{display:block}.fT b{display:block;font:italic 500 25px/1.15 var(--serif);color:var(--ink)}
+.day.hit{background:light-dark(#fff,rgba(255,255,255,.2));animation:hit .7s ease-out 2}
+@keyframes hit{from{box-shadow:inset 0 0 0 1.5px var(--open),0 0 0 0 var(--open)}to{box-shadow:inset 0 0 0 1.5px var(--open),0 0 0 16px transparent}}
+@media(max-width:620px){.calH{flex-wrap:wrap}.nav.find{order:3;flex:1 0 100%}}
+@media(prefers-reduced-motion:reduce){.found,.day.hit{animation:none!important}}
 .slot{box-shadow:inset 0 0 0 1.5px var(--open);background:var(--g1)}
-.kRun{width:22px;height:4px;border-radius:9px;background:#53BEEC}
 .kSlot{width:18px;height:18px;border-radius:6px;box-shadow:inset 0 0 0 1.5px var(--open)}
 .legend>.st{color:var(--ink)}
-@media(min-width:760px){.run{left:-3px;right:-3px}.slot .ev{background:none;box-shadow:none}}
+@media(min-width:760px){.band{margin:0 -3px}
+ .ev{background:light-dark(rgba(255,255,255,.5),rgba(20,40,60,.45));-webkit-backdrop-filter:blur(7px) saturate(160%);backdrop-filter:blur(7px) saturate(160%);box-shadow:inset 0 1px 1px var(--gh),inset 0 0 0 1px var(--gl)}
+ .slot .ev{-webkit-backdrop-filter:none;backdrop-filter:none}.slot .ev{background:none;box-shadow:none}}
 /* out now */
 .reading .out{display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 14px;width:100%;text-align:left;margin-top:10px;padding:14px 26px}
 .out .k,.out .m{font:400 15px/1.4 var(--ui);color:var(--mute)}.out b{font:italic 500 25px/1.15 var(--serif);flex:1;overflow-wrap:anywhere}
@@ -156,11 +173,13 @@ dialog .ig{width:100%}
   <section class="cal" aria-labelledby="mT">
     <div class="calH">
       <h2 id="mT" aria-live="polite"></h2>
+      <button class="nav find" id="find" type="button">search good slots</button>
       <button class="nav ar" id="prev" type="button" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
       <button class="nav ar" id="fwd" type="button" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
     </div>
+    <div class="found" id="found" role="status"></div>
     <div class="grid" id="grid"></div>
-    <div class="foot"><ul class="legend" id="legend" aria-label="What each mark means"><li class="st"><span class="kRun"></span>new release</li><li class="st"><span class="kSlot"></span>good slot</li></ul><button class="nav" id="now" type="button" hidden>back to today</button></div>
+    <div class="foot"><ul class="legend" id="legend" aria-label="What each mark means"><li class="st"><i class="dot" data-t="sky" style="margin:0"></i>days it stays new</li><li class="st"><span class="kSlot"></span>good slot</li></ul><button class="nav" id="now" type="button" hidden>back to today</button></div>
   </section>
 
   <section class="card book" id="book" aria-labelledby="bT">
@@ -185,11 +204,14 @@ const MONTHS = ["January","February","March","April","May","June","July","August
 const DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const ICON = { released: "m5 12.5 4.5 4.5L19 7.5", confirmed: "M12 11.9v.2", tentative: "M6 13c2-3 4-3 6-1s4 2 6-1" };
 const MAX_NEW = 21; // days
+/* Each release gets its own color. Blues and warm tones take turns, so two similar colors are never side by side. */
+const COOL = ["sky", "cobalt", "teal"], WARM = ["gold", "monarch"];
 const $ = id => document.getElementById(id);
 const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter(k => k != null)); return e; };
 const svg = (paths, label) => { const s = el("span"); s.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`; return s.firstChild; };
 const icon = s => { const i = el("span", "ic", svg(`<path d="${ICON[s]}"${s === "confirmed" ? ' stroke-width="9"' : ""}/>`)); i.setAttribute("aria-hidden", "true"); return i; };
 const status = s => { const e = el("span", "st", icon(s), s); e.dataset.s = s; return e; };
+const dot = i => { const d = el("i", "dot"); d.dataset.t = i.tone; return d; };
 const igBtn = (t = "Message me on Instagram") => { const a = el("a", "ig", svg('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/>'), t); a.href = INSTAGRAM; a.target = "_blank"; a.rel = "noopener noreferrer"; return a; };
 
 /* Dates are plain year-month-day numbers: no time zone is ever applied, so a date can never move a day. */
@@ -209,7 +231,7 @@ function prepare() {
   }).filter(i => i && !(i.at.n < T.n && (i.status === "open" || i.status === "tentative"))).sort((a, b) => a.at.n - b.at.n);
   /* A release is "new" until the day before the next one, 3 weeks at most. */
   const rel = items.filter(i => i.status !== "open");
-  rel.forEach(i => { const nx = rel.find(x => x.at.n > i.at.n); i.end = Math.min(nx ? nx.at.n - 1 : Infinity, i.at.n + MAX_NEW - 1); });
+  rel.forEach((i, k) => { i.tone = k % 2 ? WARM[(k - 1) / 2 % 2] : COOL[k / 2 % 3]; const nx = rel.find(x => x.at.n > i.at.n); i.end = Math.min(nx ? nx.at.n - 1 : Infinity, i.at.n + MAX_NEW - 1); });
 }
 const fresh = i => { const a = i.at, e = new Date(i.end * 864e5), M = m => MONTHS[m].slice(0, 3), em = e.getUTCMonth(), ed = e.getUTCDate(); return i.end === a.n ? `${M(a.m)} ${a.d}` : `${M(a.m)} ${a.d} – ${em === a.m ? "" : M(em) + " "}${ed}`; };
 
@@ -222,19 +244,37 @@ function drawNext() {
   if (n > 1) count.append(el("b", "", String(n)), "days to go"); else count.append(el("b", "", n ? "1" : "today"), n ? "day to go" : "");
   const b = el("button", "one next", el("span", "k", "next release"), el("span", "g", el("span", "", el("span", "n", i.name), el("span", "m", [i.with && "with " + i.with, full(i.at)].filter(Boolean).join(" · "))), count));
   b.type = "button"; b.onclick = () => detail(i); box.replaceChildren(b);
-  if (out && out !== i) { const o = el("button", "card out", el("span", "k", "out now"), el("b", "", out.name), el("span", "m", "new " + fresh(out))); o.type = "button"; o.onclick = () => detail(out); box.append(o); }
+  if (out && out !== i) { const o = el("button", "card out", el("span", "k", "out now"), el("b", "", out.name), el("span", "m", dot(out), "new " + fresh(out))); o.type = "button"; o.onclick = () => detail(out); box.append(o); }
+}
+
+/* "New" days: one soft band per week, with see-through bubbles of the release color drifting from day to day. */
+function bubbles(box, days, seed) {
+  let s = seed * 7919 + 17; const R = (a, b) => { s = s * 16807 % 2147483647; return a + (b - a) * (s / 2147483647); };
+  for (let k = 0, n = Math.max(2, Math.round(days * 1.7)); k < n; k++) {
+    const b = el("i", "bub"), w = R(34, 78), mid = (k + .5) / n * 100;
+    b.style.setProperty("--w", w.toFixed(0) + "cqh"); b.style.setProperty("--t", R(13, 24).toFixed(1) + "s");
+    [0, 1, 2].forEach(q => { const x = Math.max(0, Math.min(100, mid + (q ? R(-1, 1) * 130 / days : 0))), y = R(0, 100); b.style.setProperty("--p" + q, `calc(${x.toFixed(1)}cqw - var(--w) * ${(x / 100).toFixed(3)}) calc(${y.toFixed(1)}cqh - var(--w) * ${(y / 100).toFixed(3)})`); });
+    b.style.animationDelay = "-" + R(0, 20).toFixed(1) + "s"; box.append(b);
+  }
+}
+function band(i, a, z, col, row) {
+  const e = el("span", "band" + (a === i.at.n ? " a" : "") + (z === i.end ? " z" : "") + (i.status === "tentative" ? " maybe" : ""));
+  e.dataset.t = i.tone; e.setAttribute("aria-hidden", "true"); e.style.gridArea = `${row} / ${col} / auto / span ${z - a + 1}`; bubbles(e, z - a + 1, a % 9973); return e;
 }
 
 function drawMonth(anim) {
   const { y, m } = view, g = $("grid"), first = new Date(Date.UTC(y, m, 1)).getUTCDay(), len = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
   $("mT").textContent = `${MONTHS[m]} ${y}`;
   g.replaceChildren(...DAYS.map(d => { const e = el("div", "wd", d.slice(0, 3)); e.setAttribute("aria-hidden", "true"); return e; }));
+  const n1 = Date.UTC(y, m, 1) / 864e5, nz = n1 + len - 1;
+  items.filter(i => i.end >= n1 && i.at.n <= nz).forEach(i => {
+    const last = Math.min(i.end, nz);
+    for (let a = Math.max(i.at.n, n1); a <= last;) { const col = (first + a - n1) % 7, z = Math.min(last, a + 6 - col); g.append(band(i, a, z, col + 1, Math.floor((first + a - n1) / 7) + 2)); a = z + 1; }
+  });
   for (let d = 1; d <= len; d++) {
     const n = Date.UTC(y, m, d) / 864e5, c = el("div", "day" + (n === T.n ? " today" : n < T.n ? " past" : ""), el("span", "num", String(d)));
-    if (d === 1) c.style.gridColumnStart = first + 1;
+    c.style.gridArea = `${Math.floor((first + d - 1) / 7) + 2} / ${(first + d - 1) % 7 + 1}`; c.dataset.n = n;
     if (n === T.n) c.setAttribute("aria-current", "date");
-    const f = items.find(i => i.end >= n && i.at.n <= n);
-    if (f) { const r = el("span", "run" + (f.at.n === n ? " a" : "") + (f.end === n ? " z" : "")); r.dataset.s = f.status; c.append(r); }
     items.filter(i => i.at.n === n).forEach(i => {
       if (i.status === "open") c.classList.add("slot");
       const b = el("button", "ev", i.status === "open" ? null : icon(i.status), el("span", "tx", el("b", "", i.name), i.with ? el("i", "", "with " + i.with) : null));
@@ -247,14 +287,27 @@ function drawMonth(anim) {
   const k = y * 12 + m, now = T.y * 12 + T.m, ks = items.map(i => i.at.y * 12 + i.at.m);
   $("prev").disabled = k <= Math.min(now, ...ks); $("fwd").disabled = k >= Math.max(now, ...ks) + 6; $("now").hidden = k === now;
 }
-const go = s => { const k = view.y * 12 + view.m + s; view = { y: Math.floor(k / 12), m: k % 12 }; drawMonth(true); };
+/* "search good slots": each tap jumps to the next recommended date */
+let hit = -1;
+const gap = d => d % 7 ? `${d} days` : d === 7 ? "1 week" : `${d / 7} weeks`;
+function find() {
+  const S = items.filter(i => i.status === "open"), box = $("found");
+  if (!S.length) { box.replaceChildren(el("span", "fT", el("b", "", "no good slots right now"), "Message me and we'll find a date."), igBtn("Message me")); return; }
+  hit = (hit + 1) % S.length; const i = S[hit], rel = items.filter(x => x.status !== "open");
+  const p = rel.filter(x => x.at.n < i.at.n).pop(), q = rel.find(x => x.at.n > i.at.n);
+  const why = [p && i.at.n - p.at.n <= 28 && `${gap(i.at.n - p.at.n)} after ${p.name}`, q && q.at.n - i.at.n <= 28 && `${gap(q.at.n - i.at.n)} before ${q.name}`].filter(Boolean).join(", ");
+  view = { y: i.at.y, m: i.at.m }; drawMonth(true);
+  $("grid").querySelector(`[data-n="${i.at.n}"]`).classList.add("hit");
+  box.replaceChildren(el("span", "fT", el("b", "", `${DAYS[i.at.w]}, ${MONTHS[i.at.m]} ${i.at.d}`), why ? el("span", "", why) : null, S.length > 1 ? el("span", "", `good slot ${hit + 1} of ${S.length}`) : null), igBtn("Message me"));
+}
+const go = s => { $("found").replaceChildren(); hit = -1; const k = view.y * 12 + view.m + s; view = { y: Math.floor(k / 12), m: k % 12 }; drawMonth(true); };
 
 function drawList() {
   $("list").replaceChildren(...items.map(i => {
     const open = i.status === "open", r = el(open ? "div" : "button", "card rel");
     r.append(el("span", "dt", el("b", "", String(i.at.d)), MONTHS[i.at.m].slice(0, 3)), el("span", "n", i.name),
       el("span", "m", open ? `${DAYS[i.at.w]} · ${away(i.at.n - T.n)}` : [i.with && "with " + i.with, i.type === "album" && "album", away(i.at.n - T.n)].filter(Boolean).join(" · ")));
-    if (!open) r.append(el("span", "fr", "new " + fresh(i)), status(i.status));
+    if (!open) r.append(el("span", "fr", dot(i), "new " + fresh(i)), status(i.status));
     if (open) r.append(el("span", "open", "message me if you want it", igBtn("Message me"))); else { r.type = "button"; r.onclick = () => detail(i); }
     return el("li", "", r);
   }));
@@ -278,7 +331,7 @@ $("dlg").addEventListener("click", e => { if (e.target !== $("dlg")) return; con
 
 function draw() { prepare(); drawNext(); drawMonth(); drawList(); }
 $("prev").onclick = () => go(-1); $("fwd").onclick = () => go(1);
-$("now").onclick = () => { view = { y: T.y, m: T.m }; drawMonth(true); };
+$("find").onclick = find; $("now").onclick = () => { $("found").replaceChildren(); hit = -1; view = { y: T.y, m: T.m }; drawMonth(true); };
 $("legend").prepend(...Object.keys(ICON).map(s => el("li", "", status(s))));
 $("book").append(igBtn());
 document.addEventListener("visibilitychange", () => { if (!document.hidden && raw.length && today().n !== T.n) draw(); });
